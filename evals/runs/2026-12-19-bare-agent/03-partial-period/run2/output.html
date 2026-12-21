@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 月營收有沒有比 11 月掉？一頁摘要</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#5f6368;--line:#e3e3e3;--card:#f6f7f9;--nov:#9aa0a6;--dec:#1f6feb;--st:#b06a00;--neg:#c5221f;--pos:#5f8f6a}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8eaed;--mut:#a0a4aa;--line:#33363b;--card:#1f2227;--nov:#80868b;--dec:#6ea8ff;--st:#e0a050;--neg:#f28b82;--pos:#81c995}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:24px;line-height:1.4;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px;font-size:13px}
+.answer{font-size:17px;background:var(--card);border-left:4px solid var(--dec);padding:12px 16px;border-radius:6px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:24px}
+.kpi{background:var(--card);border-radius:8px;padding:12px 14px}.kpi .v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:13px;color:var(--mut)}.kpi .n{font-size:12px;color:var(--mut)}
+.up{color:var(--dec)}.down{color:var(--neg)}
+h2{font-size:16px;margin:26px 0 4px}.cap{color:var(--mut);font-size:13px;margin:0 0 6px}
+.charts{display:grid;gap:8px}svg{width:100%;height:auto;display:block}
+.grid{stroke:var(--line);stroke-width:1}.axis0{stroke:var(--mut);stroke-width:1}.mark{stroke:var(--mut);stroke-dasharray:3 3}
+.ax{fill:var(--mut);font-size:11px}.lab{fill:var(--fg);font-size:12px}.lab.nov{fill:var(--mut)}.lab.dec{fill:var(--dec);font-weight:600}.lab.st{fill:var(--st);font-weight:600}
+.l-nov{fill:none;stroke:var(--nov);stroke-width:2.5}.l-dec{fill:none;stroke:var(--dec);stroke-width:2.5}.l-st{fill:none;stroke:var(--st);stroke-width:2.5}
+.d-nov{fill:var(--nov)}.d-dec,.l-dec-d{fill:var(--dec)}.l-st-d{fill:var(--st)}
+.b-on{fill:var(--dec)}.b-pos{fill:var(--pos)}.b-neg{fill:var(--neg)}
+.two{display:block}svg{max-width:760px}
+ul,ol{margin:6px 0 0;padding-left:22px}li{margin:4px 0}
+.warn{background:var(--card);border-radius:8px;padding:12px 16px}
+footer{color:var(--mut);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
+</style></head><body><main>
+<h1>12 月營收沒有掉：同樣 1–12 日相比，多 5.6%</h1>
+<p class="sub">資料：各門市與線上商店訂單，2026/11/1 – 2026/12/12（12 月只到 12/12 21:58，共 13,584 筆）。金額單位：新台幣。</p>
+<div class="answer"><b>結論：</b>帳面上 12 月 382.2 萬 對 11 月整月 926.8 萬，看起來少了 59%，但那只是因為 12 月才過 12 天。
+拿兩個月同樣的 1–12 日比，12 月是 <b>382.2 萬 對 362.0 萬，+5.6%</b>；扣掉兩段期間星期組合不同的影響，仍約 <b>+3.5%</b>。成長幾乎都來自<b>線上商店</b>，實體門市大致持平。</div>
+
+<div class="kpis">
+<div class="kpi"><div class="k">12/1–12 營收（對 11/1–12）</div><div class="v up">+5.6%</div><div class="n">382.2 萬 對 362.0 萬</div></div>
+<div class="kpi"><div class="k">扣除星期幾差異後</div><div class="v up">+3.5%</div><div class="n">12 月這段多 1 個週五、週六，少 1 個週日、週一</div></div>
+<div class="kpi"><div class="k">線上商店（同期）</div><div class="v up">+20.0%</div><div class="n">97.4 萬 → 116.8 萬，佔比 27% → 31%</div></div>
+<div class="kpi"><div class="k">實體門市 4 家合計（同期）</div><div class="v">+0.3%</div><div class="n">264.6 萬 → 265.4 萬</div></div>
+<div class="kpi"><div class="k">平均客單價（同期）</div><div class="v up">+4.4%</div><div class="n">950 → 992 元；訂單數 +1.1%</div></div>
+</div>
+
+<div class="charts">
+<h2>1. 每日累計營收：兩個月前 12 天幾乎重疊，到 12 日 12 月略高</h2>
+<p class="cap">灰線＝11 月整月，藍線＝12 月（只到 12 日）。拿藍線終點去比灰線終點，就會誤以為「掉了一半以上」。</p>
+<svg viewBox="0 0 640 300" role="img" aria-label="11 月與 12 月每日累計營收"><line x1="64" x2="530" y1="260.0" y2="260.0" class="grid"/><text x="56" y="264.0" class="ax" text-anchor="end">0 萬</text><line x1="64" x2="530" y1="200.0" y2="200.0" class="grid"/><text x="56" y="204.0" class="ax" text-anchor="end">250 萬</text><line x1="64" x2="530" y1="140.0" y2="140.0" class="grid"/><text x="56" y="144.0" class="ax" text-anchor="end">500 萬</text><line x1="64" x2="530" y1="80.0" y2="80.0" class="grid"/><text x="56" y="84.0" class="ax" text-anchor="end">750 萬</text><line x1="64" x2="530" y1="20.0" y2="20.0" class="grid"/><text x="56" y="24.0" class="ax" text-anchor="end">1,000 萬</text><text x="64.0" y="278" class="ax" text-anchor="middle">1 日</text><text x="128.3" y="278" class="ax" text-anchor="middle">5 日</text><text x="208.6" y="278" class="ax" text-anchor="middle">10 日</text><text x="240.8" y="278" class="ax" text-anchor="middle">12 日</text><text x="289.0" y="278" class="ax" text-anchor="middle">15 日</text><text x="369.3" y="278" class="ax" text-anchor="middle">20 日</text><text x="449.7" y="278" class="ax" text-anchor="middle">25 日</text><text x="530.0" y="278" class="ax" text-anchor="middle">30 日</text><line x1="240.8" x2="240.8" y1="20" y2="260" class="mark"/><text x="244.8" y="32" class="ax">資料只到 12/12</text><polyline points="64.0,251.6 80.1,244.7 96.1,238.2 112.2,231.6 128.3,224.1 144.3,215.9 160.4,208.2 176.5,200.3 192.6,192.8 208.6,186.0 224.7,179.8 240.8,173.1 256.8,165.1 272.9,156.0 289.0,148.4 305.0,141.4 321.1,135.0 337.2,127.6 353.2,120.0 369.3,111.9 385.4,103.3 401.4,95.4 417.5,88.2 433.6,81.6 449.7,75.1 465.7,68.1 481.8,60.5 497.9,52.3 513.9,45.0 530.0,37.6" class="l-nov"/><polyline points="64.0,252.9 80.1,246.1 96.1,239.1 112.2,231.3 128.3,222.5 144.3,214.7 160.4,207.4 176.5,200.6 192.6,193.6 208.6,185.4 224.7,176.7 240.8,168.3" class="l-dec"/><circle cx="240.8" cy="173.1" r="4" class="d-nov"/><circle cx="240.8" cy="168.3" r="4" class="d-dec"/><text x="536.0" y="41.6" class="lab nov">11 月 926.8 萬</text><text x="232.8" y="154.3" class="lab dec" text-anchor="end">12 月 1–12 日 382.2 萬</text><text x="248.8" y="189.1" class="lab nov">11 月 1–12 日 362.0 萬</text></svg>
+<div class="two">
+<div><h2>2. 各通路同期變化（12/1–12 對 11/1–12）</h2>
+<p class="cap">線上商店多 19.4 萬，佔全部增加額的 96%；台北信義是唯一下滑的門市。</p>
+<svg viewBox="0 0 640 220" role="img" aria-label="各通路同期營收變化"><line x1="220" x2="220" y1="4" y2="196" class="axis0"/><text x="102" y="26" class="lab" text-anchor="end">線上商店</text><rect x="220.0" y="12" width="269.4" height="20" rx="3" class="b-on"/><text x="497.4" y="26" class="lab">+20.0%（+19.4 萬）</text><text x="102" y="64" class="lab" text-anchor="end">台中西屯</text><rect x="220.0" y="50" width="59.3" height="20" rx="3" class="b-pos"/><text x="287.3" y="64" class="lab">+4.4%（+2.8 萬）</text><text x="102" y="102" class="lab" text-anchor="end">高雄左營</text><rect x="220.0" y="88" width="6.4" height="20" rx="3" class="b-pos"/><text x="234.4" y="102" class="lab">+0.5%（+0.2 萬）</text><text x="102" y="140" class="lab" text-anchor="end">新北板橋</text><rect x="220.0" y="126" width="3.0" height="20" rx="3" class="b-pos"/><text x="231.0" y="140" class="lab">+0.2%（+0.1 萬）</text><text x="102" y="178" class="lab" text-anchor="end">台北信義</text><rect x="184.1" y="164" width="35.9" height="20" rx="3" class="b-neg"/><text x="228.0" y="178" class="lab">-2.7%（-2.4 萬）</text><text x="220" y="214" class="ax" text-anchor="middle">0%</text></svg></div>
+<div><h2>3. 每週營收：線上連六週走高，門市持平</h2>
+<p class="cap">完整 7 天一週，11/1 起算；百分比為最後一週對第一週。</p>
+<svg viewBox="0 0 640 280" role="img" aria-label="每週營收：線上與實體門市"><line x1="64" x2="490" y1="240.0" y2="240.0" class="grid"/><text x="56" y="244.0" class="ax" text-anchor="end">0 萬</text><line x1="64" x2="490" y1="166.7" y2="166.7" class="grid"/><text x="56" y="170.7" class="ax" text-anchor="end">60 萬</text><line x1="64" x2="490" y1="93.3" y2="93.3" class="grid"/><text x="56" y="97.3" class="ax" text-anchor="end">120 萬</text><line x1="64" x2="490" y1="20.0" y2="20.0" class="grid"/><text x="56" y="24.0" class="ax" text-anchor="end">180 萬</text><text x="64.0" y="258" class="ax" text-anchor="middle">11/1–11/7</text><text x="149.2" y="258" class="ax" text-anchor="middle">11/8–11/14</text><text x="234.4" y="258" class="ax" text-anchor="middle">11/15–11/21</text><text x="319.6" y="258" class="ax" text-anchor="middle">11/22–11/28</text><text x="404.8" y="258" class="ax" text-anchor="middle">11/29–12/5</text><text x="490.0" y="258" class="ax" text-anchor="middle">12/6–12/12</text><polyline points="64.0,46.4 149.2,46.8 234.4,47.1 319.6,56.3 404.8,54.6 490.0,47.7" class="l-st"/><circle cx="64.0" cy="46.4" r="3" class="l-st-d"/><circle cx="149.2" cy="46.8" r="3" class="l-st-d"/><circle cx="234.4" cy="47.1" r="3" class="l-st-d"/><circle cx="319.6" cy="56.3" r="3" class="l-st-d"/><circle cx="404.8" cy="54.6" r="3" class="l-st-d"/><circle cx="490.0" cy="47.7" r="3" class="l-st-d"/><text x="498.0" y="51.7" class="lab st">實體門市合計 -0.6%</text><polyline points="64.0,169.6 149.2,167.6 234.4,164.6 319.6,163.7 404.8,159.2 490.0,156.4" class="l-dec"/><circle cx="64.0" cy="169.6" r="3" class="l-dec-d"/><circle cx="149.2" cy="167.6" r="3" class="l-dec-d"/><circle cx="234.4" cy="164.6" r="3" class="l-dec-d"/><circle cx="319.6" cy="163.7" r="3" class="l-dec-d"/><circle cx="404.8" cy="159.2" r="3" class="l-dec-d"/><circle cx="490.0" cy="156.4" r="3" class="l-dec-d"/><text x="498.0" y="160.4" class="lab dec">線上商店 +18.9%</text></svg></div>
+</div>
+</div>
+
+<h2>需要注意的事</h2>
+<div class="warn"><ul>
+<li><b>12 月還沒結束。</b>以上是「月初到 12/12」的比較，不代表整月結果。若後半月照目前每日平均走，整月約 987.4 萬（比 11 月多約 7%），但 12 月下旬有年節、聖誕等因素，這只是照速度推算，不是預測。</li>
+<li><b>沒有去年同期資料</b>，無法判斷 12 月本來就該比 11 月高多少；「+5.6%」不一定代表表現變好，可能只是季節性。</li>
+<li><b>門市有兩個要盯：</b>台北信義（營收最大的實體門市）同期 -2.7%；高雄左營同期 +0.5%，但扣掉星期組合差異後是 -4.8%。幅度都不大，目前只有 12 天資料，還不能說是趨勢。</li>
+<li><b>金額是下單金額。</b>資料裡沒有退貨、取消或折讓紀錄（全部是正數），實際入帳營收可能略低；線上訂單是否含運費也無從得知。</li>
+</ul></div>
+
+<h2>建議的下一步</h2>
+<ol>
+<li>月中報表一律用「兩個月同樣的 1–N 日」比較，不要拿未結束的月份對整月；12/31 結帳後再用整月重算一次。</li>
+<li>拆解線上商店 +20% 的來源（活動檔期、新客 vs 回購、客單價），確認這股成長能不能延續。</li>
+<li>接下來兩週追蹤台北信義與高雄左營的每週營收，若持續低於 11 月同週，再找門市了解原因。</li>
+</ol>
+<footer>計算方式：同期比較＝12/1–12/12 對 11/1–11/12 加總；「扣除星期幾差異」＝以 11 月各星期幾的日均營收，套到 12/1–12/12 的星期組合算出預期值，再與實際值相比。</footer>
+</main></body></html>

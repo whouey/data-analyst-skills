@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="manager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="audience" content="國內旅遊組組長">
+<title>2024 年遊客人次達疫情前 1.66 倍，八成增量在「其他」類</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --good: #2E7D32; --bad: #C8102E; --neutral: #8A93A3;
+  --up: #C8102E; --down: #2E7D32; /* 只給行情圖（data-polarity="market"） */
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.good { color: var(--good); } .bad { color: var(--bad); } .neutral { color: var(--neutral); }
+.up { color: var(--up); } .down { color: var(--down); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>2024 年遊客人次達疫情前 1.66 倍，八成增量在「其他」類</h1>
+<p class="lede">2024 年主要遊憩據點共 5.49 億人次，年增 32.8%。扣除「其他」類後只比 2019 年多 22.1%，國家級風景特定區和森林遊樂區仍低於 2019 年。「其他」類的成長可能來自納入統計的據點增加，解讀前要先確認。</p>
+
+<section data-role="kpis" class="kpis" style="--kpi-n: 4">
+  <div class="kpi is-key" data-polarity="higher-better">
+    <div class="kpi-label">全年遊客人次</div>
+    <div class="kpi-value">5.49<span class="kpi-unit">億人次</span></div>
+    <div class="kpi-delta good">▲ 65.6%<span class="kpi-basis">較 2019 年</span></div>
+    <div class="kpi-delta good">▲ 32.8%<span class="kpi-basis">年增</span></div>
+  </div>
+  <div class="kpi" data-polarity="higher-better">
+    <div class="kpi-label">扣除「其他」類</div>
+    <div class="kpi-value">2.27<span class="kpi-unit">億人次</span></div>
+    <div class="kpi-delta good">▲ 22.1%<span class="kpi-basis">較 2019 年</span></div>
+    <div class="kpi-delta good">▲ 16.4%<span class="kpi-basis">年增</span></div>
+  </div>
+  <div class="kpi" data-polarity="higher-better">
+    <div class="kpi-label">國家級風景特定區</div>
+    <div class="kpi-value">5,776<span class="kpi-unit">萬人次</span></div>
+    <div class="kpi-delta bad">▼ 5.9%<span class="kpi-basis">較 2019 年</span></div>
+    <div class="kpi-delta good">▲ 44.2%<span class="kpi-basis">年增</span></div>
+  </div>
+  <div class="kpi" data-polarity="higher-better">
+    <div class="kpi-label">森林遊樂區</div>
+    <div class="kpi-value">433<span class="kpi-unit">萬人次</span></div>
+    <div class="kpi-delta bad">▼ 24.2%<span class="kpi-basis">較 2019 年</span></div>
+    <div class="kpi-delta bad">▼ 14.7%<span class="kpi-basis">年減</span></div>
+  </div>
+</section>
+
+<section data-role="charts" class="charts">
+  <figure class="chart" data-chart="line">
+    <figcaption>扣除「其他」類，2024 年只比 2019 年多 22.1%
+      <span class="unit">單位：億人次；資料期間：2013–2024 年</span></figcaption>
+    <svg viewBox="0 0 440 220" role="img" aria-label="2013–2024 年遊客人次：合計與扣除其他類">
+      <line class="axis" x1="40" y1="180.0" x2="392" y2="180.0"/>
+      <text x="34" y="184.0" text-anchor="end">0</text>
+      <line class="grid" x1="40" y1="126.7" x2="392" y2="126.7"/>
+      <text x="34" y="130.7" text-anchor="end">2</text>
+      <line class="grid" x1="40" y1="73.3" x2="392" y2="73.3"/>
+      <text x="34" y="77.3" text-anchor="end">4</text>
+      <line class="grid" x1="40" y1="20.0" x2="392" y2="20.0"/>
+      <text x="34" y="24.0" text-anchor="end">6</text>
+      <polyline class="s-base line" points="48.0,110.1 78.5,103.8 109.1,105.0 139.6,105.8 170.2,104.0 200.7,104.8 231.3,91.7 261.8,108.8 292.4,123.5 322.9,106.7 353.5,69.9 384.0,33.7"/>
+      <text class="label" x="390.0" y="37.7">5.49</text>
+      <text class="label" x="231.3" y="83.7" text-anchor="middle">3.31</text>
+      <polyline class="s-key line-key" points="48.0,136.6 78.5,132.5 109.1,135.1 139.6,135.6 170.2,135.7 200.7,137.4 231.3,130.5 261.8,143.1 292.4,153.8 322.9,143.4 353.5,128.1 384.0,119.6"/>
+      <text class="label-key" x="390.0" y="123.6">2.27</text>
+      <text class="label-key" x="231.3" y="122.5" text-anchor="middle">1.86</text>
+      <text class="label" x="170.2" y="94.0" text-anchor="middle">合計</text>
+      <text class="label-key" x="170.2" y="153.7" text-anchor="middle">扣除「其他」類</text>
+      <text x="48.0" y="198" text-anchor="middle">2013</text>
+      <text x="139.6" y="198" text-anchor="middle">2016</text>
+      <text x="231.3" y="198" text-anchor="middle">2019</text>
+      <text x="292.4" y="198" text-anchor="middle">2021</text>
+      <text x="384.0" y="198" text-anchor="middle">2024</text>
+      </svg>
+  </figure>
+  <figure class="chart" data-chart="bar-h" data-polarity="higher-better">
+    <figcaption>比 2019 年多出的人次，八成來自「其他」類
+      <span class="unit">單位：萬人次；2024 年較 2019 年增減</span></figcaption>
+    <svg viewBox="0 0 440 290" role="img" aria-label="各類型 2024 年較 2019 年人次增減">
+      <line class="axis" x1="140" y1="8" x2="140" y2="282"/>
+      <text class="label" x="128" y="27" text-anchor="end">其他</text>
+      <rect class="s-good" x="140.0" y="12" width="230.0" height="20"/>
+      <text class="label" x="376.0" y="27">+17,629</text>
+      <text class="label" x="128" y="57" text-anchor="end">觀光地區</text>
+      <rect class="s-good" x="140.0" y="42" width="27.6" height="20"/>
+      <text class="label" x="173.6" y="57">+2,118</text>
+      <text class="label" x="128" y="87" text-anchor="end">宗教場所</text>
+      <rect class="s-good" x="140.0" y="72" width="20.0" height="20"/>
+      <text class="label" x="166.0" y="87">+1,536</text>
+      <text class="label" x="128" y="117" text-anchor="end">休閒農業區及農場</text>
+      <rect class="s-good" x="140.0" y="102" width="4.7" height="20"/>
+      <text class="label" x="150.7" y="117">+358</text>
+      <text class="label" x="128" y="147" text-anchor="end">博物館</text>
+      <rect class="s-good" x="140.0" y="132" width="2.9" height="20"/>
+      <text class="label" x="148.9" y="147">+222</text>
+      <text class="label" x="128" y="177" text-anchor="end">直轄市及縣市風景區</text>
+      <rect class="s-good" x="140.0" y="162" width="2.8" height="20"/>
+      <text class="label" x="148.8" y="177">+218</text>
+      <text class="label" x="128" y="207" text-anchor="end">國家公園</text>
+      <rect class="s-good" x="140.0" y="192" width="2.0" height="20"/>
+      <text class="label" x="148.0" y="207">+145</text>
+      <text class="label" x="128" y="237" text-anchor="end">森林遊樂區</text>
+      <rect class="s-bad" x="138.0" y="222" width="2.0" height="20"/>
+      <text class="label" x="146.0" y="237">−138</text>
+      <text class="label" x="128" y="267" text-anchor="end">國家級風景特定區</text>
+      <rect class="s-bad" x="135.3" y="252" width="4.7" height="20"/>
+      <text class="label" x="146.0" y="267">−362</text>
+      </svg>
+  </figure>
+</section>
+
+<section data-role="table">
+  <h2>具名類型中兩類未回到 2019 年，四類年減</h2>
+  <div class="table-wrap">
+  <table data-polarity="higher-better">
+    <thead><tr><th>類型</th><th class="num">2024 年人次</th><th class="num">較 2019 年</th><th class="num">年增率</th></tr></thead>
+    <tbody>
+      <tr><td>森林遊樂區</td><td class="num">433</td><td class="num bad">▼ 24.2%</td><td class="num bad">▼ 14.7%</td></tr>
+      <tr><td>國家級風景特定區</td><td class="num">5,776</td><td class="num bad">▼ 5.9%</td><td class="num good">▲ 44.2%</td></tr>
+      <tr><td>博物館</td><td class="num">4,252</td><td class="num good">▲ 5.5%</td><td class="num bad">▼ 4.6%</td></tr>
+      <tr><td>國家公園</td><td class="num">1,790</td><td class="num good">▲ 8.8%</td><td class="num good">▲ 3.3%</td></tr>
+      <tr><td>直轄市及縣（市）級風景特定區</td><td class="num">2,100</td><td class="num good">▲ 11.6%</td><td class="num bad">▼ 8.6%</td></tr>
+      <tr><td>宗教場所</td><td class="num">4,853</td><td class="num good">▲ 46.3%</td><td class="num good">▲ 18.4%</td></tr>
+      <tr><td>觀光地區</td><td class="num">2,967</td><td class="num good">▲ 249.6%</td><td class="num good">▲ 66.7%</td></tr>
+      <tr><td>休閒農業區及休閒農場</td><td class="num">497</td><td class="num good">▲ 257.7%</td><td class="num bad">▼ 16.3%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-unit">單位：萬人次；依「較 2019 年」由低到高排列，「其他」類見上圖</p>
+</section>
+
+<section data-role="caveats">
+  <h2>注意事項</h2>
+  <ul>
+    <li>「其他」類占 2024 年人次 58.7%（2019 年為 43.9%），貢獻 81.1% 的增量。檔案沒有據點名單或據點數，無法分辨是遊客變多，還是納入統計的據點變多。</li>
+    <li>人次是各據點分別計數後加總，同一人去多個據點會重複計算。2013 年起檔案不再列總計與重複人次，本摘要的總量是 9 個類型直接加總。</li>
+    <li>國家級風景特定區 2019 年比 2018 年多 41.7%，基期偏高，「未回到 2019 年」有一部分來自基期。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>下一步</h2>
+  <ol>
+    <li>取得「其他」類 2019 與 2024 年的據點名單，以同一批據點重算恢復程度 <span class="who">國內旅遊組統計承辦，2027 年 1 月 15 日前</span></li>
+    <li>請林業及自然保育署說明森林遊樂區 2024 年年減 14.7% 的原因，並確認有無據點封園 <span class="who">國內旅遊組，2027 年 1 月 31 日前</span></li>
+    <li>拆解國家級風景特定區各管理處的月別人次，找出 2019 年基期偏高的據點 <span class="who">國內旅遊組會同各國家風景區管理處，2027 年 2 月 28 日前</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：交通部觀光署公開資料「歷年國內主要遊憩據點類型遊客人數月別統計」</p>
+  <p>資料期間：2013 年 1 月至 2024 年 12 月（檔案另含 2012 年，但類型分類不同，未採用）</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：遊客人次為各據點月別人次加總，未扣除重複；疫情前以 2019 年為基期；「扣除『其他』類」指其餘 8 個具名類型合計；年份採西元。</p>
+</footer>
+</main>
+</body>
+</html>

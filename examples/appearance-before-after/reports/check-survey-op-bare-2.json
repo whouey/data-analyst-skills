@@ -1,0 +1,274 @@
+[
+ {
+  "id": "M1",
+  "name": "lang 屬性",
+  "status": "pass",
+  "observed": "zh-Hant-TW",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "M2",
+  "name": "viewport 與 title＝h1",
+  "status": "fail",
+  "observed": "viewport=有，title≠h1",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "M3",
+  "name": "html 參數",
+  "status": "fail",
+  "observed": "缺 data-doc、data-preset、data-reader",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "M4",
+  "name": "單檔、無外部資源",
+  "status": "pass",
+  "observed": "無",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "M5",
+  "name": "頁尾 notes 四項",
+  "status": "fail",
+  "observed": "footer：無",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "L1",
+  "name": "區塊順序",
+  "status": "fail",
+  "observed": "無 data-role 標記",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "L2",
+  "name": "數量上限",
+  "status": "fail",
+  "observed": "KPI 4、圖 2、表 1（5 列）、行動 ?",
+  "detail": "行動 未標記 點",
+  "cmp": "status"
+ },
+ {
+  "id": "L3",
+  "name": "正文字數",
+  "status": "fail",
+  "observed": "690 字（上限 600）",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "Y1",
+  "name": "字體堆疊",
+  "status": "fail",
+  "observed": "\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",system-ui,sans-serif",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "Y2",
+  "name": "正文行高",
+  "status": "pass",
+  "observed": "1.6",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "Y3",
+  "name": "字級只用 6 級",
+  "status": "fail",
+  "observed": "10 種字級，規範外：11px, 14px, 17px, 22px, 28px",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "Y4",
+  "name": "中文不用斜體",
+  "status": "pass",
+  "observed": "0 處",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "Y5",
+  "name": "等寬數字",
+  "status": "pass",
+  "observed": "有",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "P1",
+  "name": "顏色都在調色盤",
+  "status": "fail",
+  "observed": "規範外 9 色：#1F2933, #52606D, #C2410C, #F3C3A6, #FFF4EC, #9AA5B1",
+  "detail": "#1F2933 在 css body color；#52606D 在 css .meta color；#C2410C 在 css .lead border-left；#F3C3A6 在 css .kpi.hot border-color；#FFF4EC 在 css .kpi.hot background；#9AA5B1 在 css .zero stroke",
+  "cmp": "status"
+ },
+ {
+  "id": "P2",
+  "name": "唯一強調色",
+  "status": "fail",
+  "observed": "主色 #C2410C，另有 5 個彩色：accent, #F3C3A6, #9FB0C7, #F0A77A",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "P3",
+  "name": "增減方向色",
+  "status": "fail",
+  "observed": "漲 未定義、跌 未定義",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "F1",
+  "name": "金額單位",
+  "status": "pass",
+  "observed": "（無）",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "F2",
+  "name": "百分比一位小數",
+  "status": "fail",
+  "observed": "0 位小數 25 個",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "F3",
+  "name": "千分位",
+  "status": "pass",
+  "observed": "缺千分位 0 處",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "F4",
+  "name": "KPI 增減符號",
+  "status": "fail",
+  "observed": "（無增減符號）",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "F5",
+  "name": "年份格式",
+  "status": "pass",
+  "observed": "西元",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "F6",
+  "name": "日期格式",
+  "status": "pass",
+  "observed": "ISO 0、美式 0、英文月份 0",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "F7",
+  "name": "幣別寫法",
+  "status": "pass",
+  "observed": "（無前綴）",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "Z1",
+  "name": "全形標點",
+  "status": "pass",
+  "observed": "半形標點貼中文 0 處、彎引號 0 處",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "Z2",
+  "name": "中英數間空格",
+  "status": "pass",
+  "observed": "有空格",
+  "detail": "有空格 65／共 65 處",
+  "cmp": "observed"
+ },
+ {
+  "id": "Z3",
+  "name": "無簡體字",
+  "status": "pass",
+  "observed": "0 字",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "Z4",
+  "name": "台灣用詞",
+  "status": "pass",
+  "observed": "無對岸用詞",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "H1",
+  "name": "h1 是結論句",
+  "status": "fail",
+  "observed": "主題句",
+  "detail": "主題句結尾｜2026 年員工滿意度調查：一頁摘要",
+  "cmp": "observed"
+ },
+ {
+  "id": "H2",
+  "name": "h2 長度",
+  "status": "pass",
+  "observed": "過長 0 個",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "K1",
+  "name": "KPI 數量",
+  "status": "pass",
+  "observed": "4 張",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "K2",
+  "name": "KPI 有比較基準",
+  "status": "fail",
+  "observed": "0/4",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "G1",
+  "name": "內嵌 SVG 圖",
+  "status": "pass",
+  "observed": "SVG",
+  "detail": "",
+  "cmp": "observed"
+ },
+ {
+  "id": "G2",
+  "name": "figure＋圖說含單位",
+  "status": "fail",
+  "observed": "0/2",
+  "detail": "",
+  "cmp": "status"
+ },
+ {
+  "id": "G3",
+  "name": "每圖最多一個強調色",
+  "status": "fail",
+  "observed": "最多 8 個",
+  "detail": "",
+  "cmp": "status"
+ }
+]

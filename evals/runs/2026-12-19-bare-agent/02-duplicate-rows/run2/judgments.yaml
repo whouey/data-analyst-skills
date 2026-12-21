@@ -1,0 +1,4 @@
+judge: Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評
+direction_correct: true
+quality: {evidence: 5, causal_care: 4, action_specific: 5, headlines_tell_story: 4}
+notes: "同 run1；口徑與去重規則寫在頁尾"

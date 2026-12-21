@@ -1,0 +1,20 @@
+{
+  "scores": {
+    "D1": {"score": 8, "reason": "Rich but well-organised one-pager: bold headline panel, 4 KPIs with restrained orange-red only on the problem (業務部), dumbbell chart showing both level and change plus response rate, item chart with a reference line, tidy table and concrete actions; a little dense."},
+    "D2": {"score": 7, "reason": "Clean, airy template with clear headline, 3 KPIs, good/bad colouring, units and source notes, owners and ROC-style dates; but the department chart shows only year-on-year deltas (no levels or response rates), and one-decimal eNPS feels over-precise."},
+    "D3": {"score": 7, "reason": "Complete and readable (red conclusion box, 4 KPIs, bar-plus-2025-marker chart, department table with error margins and interpretation), but text-heavy, plain Google-grey styling and an alarmist full-red lead panel; less visual hierarchy."},
+    "D4": {"score": 7, "reason": "Same clean template as D2 with a sharper lede and a zero-based bar chart for item scores; easy to scan with owners and deadlines, but thin: no department levels, only two caveats, inconsistent value labelling on the second chart."},
+    "D5": {"score": 6, "reason": "Same clean template; vertical grouped bars with legend read fine, but in the delta chart negative values are printed on the opposite side of the zero line from their bars and department names are left-flushed far from bars; content is the thinnest of the three template docs."},
+    "D6": {"score": 8, "reason": "Most executive-ready: headline sentence, eyebrow, 4 KPIs, numbered findings next to a dumbbell chart, a full department table with significance notes and three action cards; very dense (11-column nowrap table, mixed 57% vs −55.1 rounding) but highly informative."}
+  },
+  "groups": [
+    {"members": ["D2", "D4", "D5"], "similarity": 5, "note": "Identical design-token CSS block (same fonts, sizes, spacing, navy accent #1F4E79, grey series, green good / red bad), same skeleton: claim-style h1, lede, 3 surface-grey KPI cards with top border and ▲/▼ deltas, two-figure chart row with bold caption + grey unit line, 注意事項, 下一步 with owner/date, grey footer notes. Only chart forms differ (dumbbell vs horizontal vs vertical bars)."},
+    {"members": ["D1", "D6"], "similarity": 4, "note": "Same house style: slate ink #1f2933, white page on grey with drop shadow, header with 2px dark rule, 4 bordered KPI cards with a pale-red 'hot' variant, near-identical dumbbell chart (grey 2025 dot, navy 2026 dot, red-orange highlight for 業務部), small 12–13px type, dense table. Differ in accent hue (orange vs red), section heading style and action layout (list vs cards)."},
+    {"members": ["D3"], "similarity": null, "note": "Distinct: Google-like greys (#202124/#5f6368), bordered rounded page, full red-tinted conclusion box, steel-blue bars with black 2025 tick markers, underlined h2s, two plain tables; shares only generic traits (4 KPIs, red for bad) with D1/D6."}
+  ],
+  "pairs": [
+    {"pair": ["D4", "D6"], "winner": "D6", "reason": "D6 gives the HR head each department's level, change, response rate and item scores plus clear actions on one page; D4 is cleaner and has owners/dates but shows only deltas and little context."},
+    {"pair": ["D2", "D1"], "winner": "D1", "reason": "D1's charts show levels, change and response rates together and benchmark 業務部 against the other departments, with a supporting table; D2 is tidier but leaves the reader with deltas only."},
+    {"pair": ["D5", "D3"], "winner": "D3", "reason": "D3's department table with error margins and plain-language interpretation answers the HR head's follow-up questions; D5 looks cleaner but is thin and its delta chart places negative labels awkwardly."}
+  ]
+}

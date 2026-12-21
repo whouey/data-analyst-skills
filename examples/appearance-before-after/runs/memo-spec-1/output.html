@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-reader="manager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建議暫不縮減 3C，先用 4 週查明全店同步年減的原因</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --up: #C8102E; --down: #2E7D32; --flat: #8A93A3;
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>建議暫不縮減 3C，先用 4 週查明全店同步年減的原因</h1>
+<p class="lede">3C 營收 9–11 月合計 4.00 億元，年減 4.8%，比去年同期少 2,008 萬元。六家門市在同一個月一起轉弱，其他類別照常成長，原因較可能在商品、價格或競爭面，而不是個別門市；在原因查明前縮減最大類別，風險大於等待。</p>
+
+<section data-role="decision" class="decision">
+  請營運副總在 2026 年 12 月 24 日（週四）前核准方案 B：3C 暫不縮減、採購維持現有水位，由商品部在 4 週內查明原因。
+</section>
+
+<section data-role="context">
+  <h2>3C 從 9 月起連三個月年減，其他類別照常成長</h2>
+  <p>3C 是最大的類別，2026 年 1–11 月占總營收 39.0%。1–8 月 3C 年增 9.5%，比全公司的年增 8.0% 還快，沒有任何一個月年減。</p>
+  <p>9 月起轉為年減：9 月年減 7.4%、10 月年減 3.8%、11 月年減 3.4%。同期家電、生活用品、美妝三個類別合計年增 7.3%，全公司 9–11 月仍年增 2.5%。</p>
+  <p>要回答的問題是：現在就縮減 3C，還是先找出原因？答案取決於下滑來自門市執行，還是來自商品與價格面。</p>
+</section>
+
+<section data-role="options">
+  <h2>方案 B 保住旺季營收，也不擴大庫存風險</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>比較項目</th><th>A 立即縮減 3C</th><th class="recommended">B 暫不縮減，4 週查明原因</th><th>C 加碼促銷搶回營收</th></tr></thead>
+    <tbody>
+      <tr><td>做法</td><td>春節檔前削減 3C 進貨與陳列</td><td class="recommended">採購維持現有水位、不追加；拆解下滑原因</td><td>3C 加碼折扣與滿額贈</td></tr>
+      <tr><td>春節檔 3C 營收</td><td>可能流失</td><td class="recommended">大致維持</td><td>可能增加，但毛利不明</td></tr>
+      <tr><td>主要風險</td><td>若只是短期因素，會在最大類別的旺季失血</td><td class="recommended">若是結構性流失，多承擔一季庫存與坪效成本</td><td>資料沒有毛利，可能用折扣換營收</td></tr>
+      <tr><td>能否回頭</td><td>難，陳列與供應商條件不易恢復</td><td class="recommended">容易，3 月中可再改採 A</td><td>中等，折扣會拉低顧客的價格預期</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-unit">參考值：2026 年 1–2 月春節檔 3C 營收 3.63 億元，是全年最高的兩個月。</p>
+</section>
+
+<section data-role="evidence">
+  <h2>六家門市同時轉弱，問題不在個別門市</h2>
+  <figure class="chart" data-chart="bar">
+    <figcaption>3C 年增率在 9 月由正轉負，之後三個月都年減
+      <span class="unit">單位：%；3C 月營收年增率，資料期間：2026/01–2026/11</span></figcaption>
+<svg viewBox="0 0 640 250" role="img" aria-label="2026 年各月 3C 營收年增率">
+<line class="grid" x1="48" y1="210.0" x2="632" y2="210.0"/>
+<text x="40" y="214.0" text-anchor="end">−10</text>
+<line class="grid" x1="48" y1="172.0" x2="632" y2="172.0"/>
+<text x="40" y="176.0" text-anchor="end">−5</text>
+<line class="axis" x1="48" y1="134.0" x2="632" y2="134.0"/>
+<text x="40" y="138.0" text-anchor="end">0</text>
+<line class="grid" x1="48" y1="96.0" x2="632" y2="96.0"/>
+<text x="40" y="100.0" text-anchor="end">5</text>
+<line class="grid" x1="48" y1="58.0" x2="632" y2="58.0"/>
+<text x="40" y="62.0" text-anchor="end">10</text>
+<line class="grid" x1="48" y1="20.0" x2="632" y2="20.0"/>
+<text x="40" y="24.0" text-anchor="end">15</text>
+<rect class="s-up" x="57" y="44.3" width="36" height="89.7"/>
+<text class="label" x="75" y="38.3" text-anchor="middle">11.8</text>
+<text x="75" y="238" text-anchor="middle">1 月</text>
+<rect class="s-up" x="111" y="44.3" width="36" height="89.7"/>
+<text class="label" x="129" y="38.3" text-anchor="middle">11.8</text>
+<text x="129" y="238" text-anchor="middle">2 月</text>
+<rect class="s-up" x="165" y="57.2" width="36" height="76.8"/>
+<text class="label" x="183" y="51.2" text-anchor="middle">10.1</text>
+<text x="183" y="238" text-anchor="middle">3 月</text>
+<rect class="s-up" x="219" y="120.3" width="36" height="13.7"/>
+<text class="label" x="237" y="114.3" text-anchor="middle">1.8</text>
+<text x="237" y="238" text-anchor="middle">4 月</text>
+<rect class="s-up" x="273" y="67.9" width="36" height="66.1"/>
+<text class="label" x="291" y="61.9" text-anchor="middle">8.7</text>
+<text x="291" y="238" text-anchor="middle">5 月</text>
+<rect class="s-up" x="327" y="48.1" width="36" height="85.9"/>
+<text class="label" x="345" y="42.1" text-anchor="middle">11.3</text>
+<text x="345" y="238" text-anchor="middle">6 月</text>
+<rect class="s-up" x="381" y="74.7" width="36" height="59.3"/>
+<text class="label" x="399" y="68.7" text-anchor="middle">7.8</text>
+<text x="399" y="238" text-anchor="middle">7 月</text>
+<rect class="s-up" x="435" y="45.1" width="36" height="88.9"/>
+<text class="label" x="453" y="39.1" text-anchor="middle">11.7</text>
+<text x="453" y="238" text-anchor="middle">8 月</text>
+<rect class="s-down" x="489" y="134.0" width="36" height="56.2"/>
+<text class="label" x="507" y="205.2" text-anchor="middle">−7.4</text>
+<text x="507" y="238" text-anchor="middle">9 月</text>
+<rect class="s-down" x="543" y="134.0" width="36" height="28.9"/>
+<text class="label" x="561" y="177.9" text-anchor="middle">−3.8</text>
+<text x="561" y="238" text-anchor="middle">10 月</text>
+<rect class="s-down" x="597" y="134.0" width="36" height="25.8"/>
+<text class="label" x="615" y="174.8" text-anchor="middle">−3.4</text>
+<text x="615" y="238" text-anchor="middle">11 月</text>
+</svg>
+  </figure>
+  <p>六家門市的 3C 年增率，從 1–8 月到 9–11 月都下滑 8.9 到 20.5 個百分點。表現最好的高雄巨蛋店也從年增 17.6% 降到年增 5.2%，降幅和其他門市相當，所以它的較高成長是原本就有的差距，不是 9 月後找到了解方。</p>
+  <figure class="chart" data-chart="dot">
+    <figcaption>每家門市的 3C 年增率都同步下滑
+      <span class="unit">單位：%；灰點為 1–8 月、藍點為 9–11 月年增率，資料期間：2025/01–2026/11</span></figcaption>
+<svg viewBox="0 0 640 244" role="img" aria-label="各門市 3C 營收年增率：1–8 月與 9–11 月">
+<line class="grid" x1="120.0" y1="28" x2="120.0" y2="236"/>
+<text x="120.0" y="16" text-anchor="middle">−15</text>
+<line class="grid" x1="190.0" y1="28" x2="190.0" y2="236"/>
+<text x="190.0" y="16" text-anchor="middle">−10</text>
+<line class="grid" x1="260.0" y1="28" x2="260.0" y2="236"/>
+<text x="260.0" y="16" text-anchor="middle">−5</text>
+<line class="axis" x1="330.0" y1="28" x2="330.0" y2="236"/>
+<text x="330.0" y="16" text-anchor="middle">0</text>
+<line class="grid" x1="400.0" y1="28" x2="400.0" y2="236"/>
+<text x="400.0" y="16" text-anchor="middle">5</text>
+<line class="grid" x1="470.0" y1="28" x2="470.0" y2="236"/>
+<text x="470.0" y="16" text-anchor="middle">10</text>
+<line class="grid" x1="540.0" y1="28" x2="540.0" y2="236"/>
+<text x="540.0" y="16" text-anchor="middle">15</text>
+<line class="grid" x1="610.0" y1="28" x2="610.0" y2="236"/>
+<text x="610.0" y="16" text-anchor="middle">20</text>
+<text class="label" x="102" y="48" text-anchor="end">台南中西店</text>
+<line class="s-base-2" x1="173.2" y1="44" x2="460.2" y2="44" stroke-width="2"/>
+<circle class="s-base" cx="460.2" cy="44" r="6"/>
+<circle class="s-key" cx="173.2" cy="44" r="6"/>
+<text class="label-key" x="163.2" y="48" text-anchor="end">−11.2</text>
+<text class="label" x="470.2" y="48">9.3</text>
+<text class="label" x="102" y="82" text-anchor="end">新北板橋店</text>
+<line class="s-base-2" x1="199.8" y1="78" x2="426.6" y2="78" stroke-width="2"/>
+<circle class="s-base" cx="426.6" cy="78" r="6"/>
+<circle class="s-key" cx="199.8" cy="78" r="6"/>
+<text class="label-key" x="189.8" y="82" text-anchor="end">−9.3</text>
+<text class="label" x="436.6" y="82">6.9</text>
+<text class="label" x="102" y="116" text-anchor="end">桃園中壢店</text>
+<line class="s-base-2" x1="237.6" y1="112" x2="437.8" y2="112" stroke-width="2"/>
+<circle class="s-base" cx="437.8" cy="112" r="6"/>
+<circle class="s-key" cx="237.6" cy="112" r="6"/>
+<text class="label-key" x="227.6" y="116" text-anchor="end">−6.6</text>
+<text class="label" x="447.8" y="116">7.7</text>
+<text class="label" x="102" y="150" text-anchor="end">台北信義店</text>
+<line class="s-base-2" x1="253.0" y1="146" x2="433.6" y2="146" stroke-width="2"/>
+<circle class="s-base" cx="433.6" cy="146" r="6"/>
+<circle class="s-key" cx="253.0" cy="146" r="6"/>
+<text class="label-key" x="243.0" y="150" text-anchor="end">−5.5</text>
+<text class="label" x="443.6" y="150">7.4</text>
+<text class="label" x="102" y="184" text-anchor="end">台中逢甲店</text>
+<line class="s-base-2" x1="317.4" y1="180" x2="442.0" y2="180" stroke-width="2"/>
+<circle class="s-base" cx="442.0" cy="180" r="6"/>
+<circle class="s-key" cx="317.4" cy="180" r="6"/>
+<text class="label-key" x="307.4" y="184" text-anchor="end">−0.9</text>
+<text class="label" x="452.0" y="184">8.0</text>
+<text class="label" x="102" y="218" text-anchor="end">高雄巨蛋店</text>
+<line class="s-base-2" x1="402.8" y1="214" x2="576.4" y2="214" stroke-width="2"/>
+<circle class="s-base" cx="576.4" cy="214" r="6"/>
+<circle class="s-key" cx="402.8" cy="214" r="6"/>
+<text class="label-key" x="392.8" y="218" text-anchor="end">5.2</text>
+<text class="label" x="586.4" y="218">17.6</text>
+</svg>
+  </figure>
+  <p>同一時期其他三個類別都還在成長，顯示門市整體來客不太可能是主因，問題集中在 3C 本身。</p>
+  <figure class="chart" data-chart="bar-h">
+    <figcaption>只有 3C 年減，其他類別年增 3.8% 到 8.2%
+      <span class="unit">單位：%；各類別營收年增率，資料期間：2026/09–2026/11</span></figcaption>
+<svg viewBox="0 0 640 180" role="img" aria-label="2026 年 9–11 月各類別營收年增率">
+<line class="axis" x1="300" y1="6" x2="300" y2="170"/>
+<rect class="s-base" x="300" y="12" width="148" height="24"/>
+<text class="label" x="290" y="29" text-anchor="end">家電</text>
+<text class="label" x="454" y="29">8.2</text>
+<rect class="s-base" x="300" y="52" width="148" height="24"/>
+<text class="label" x="290" y="69" text-anchor="end">生活用品</text>
+<text class="label" x="454" y="69">8.2</text>
+<rect class="s-base" x="300" y="92" width="68" height="24"/>
+<text class="label" x="290" y="109" text-anchor="end">美妝</text>
+<text class="label" x="374" y="109">3.8</text>
+<rect class="s-key" x="214" y="132" width="86" height="24"/>
+<text class="label-key" x="310" y="149">3C</text>
+<text class="label-key" x="208" y="149" text-anchor="end">−4.8</text>
+</svg>
+  </figure>
+</section>
+
+<section data-role="risks">
+  <h2>若是結構性流失，等待會多付一季成本</h2>
+  <ul>
+    <li>如果顧客已轉往電商或競品，等到 3 月中才決定，會多承擔一季的庫存與坪效成本；採購不追加可以壓低這筆成本。</li>
+    <li>資料只有營收，沒有來客數、客單價、毛利與庫存，現在分不出是量還是價出了問題，這正是診斷要補的資料。</li>
+    <li>反證：1–11 月 3C 累計仍年增 5.6%，單店單月的年增率在 1–8 月本來就從年減 7.6% 擺到年增 24.8%，三個月的下滑也可能部分是短期因素。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>核准後的下一步</h2>
+  <ol>
+    <li>把 9–11 月 3C 營收拆成來客數、客單價、品項與售價，並比對主要競品與電商價格 <span class="who">商品部與資料分析組，2027 年 1 月 22 日前</span></li>
+    <li>3C 採購維持現有水位，春節檔不追加進貨 <span class="who">採購部，即日起</span></li>
+    <li>每週追蹤 3C 年增率；以 12 月到 2 月合計結果決定是否改採方案 A <span class="who">營運副總，2027 年 3 月 15 日</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：門市月營收資料（monthly_revenue.csv），6 家門市、4 個類別</p>
+  <p>資料期間：2025 年 1 月至 2026 年 11 月</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：營收單位為新台幣元，資料未註明是否含稅；年增率為 2026 年與 2025 年同期相比，多月合計以加總後的營收計算。資料不含來客數、客單價、毛利與庫存。春節落在 2026 年 2 月中旬與 2027 年 2 月上旬，1 月與 2 月合併比較以避開落點差異。</p>
+</footer>
+</main>
+</body>
+</html>

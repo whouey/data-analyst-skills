@@ -1,0 +1,4 @@
+judge: Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評
+direction_correct: true
+quality: {evidence: 5, causal_care: 5, action_specific: 5, headlines_tell_story: 4}
+notes: "同期比較 +5.6%、星期校正 +3.5%；有兩個標題超過 30 字"

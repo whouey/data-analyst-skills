@@ -1,0 +1,38 @@
+
+examples/public-datasets/online-retail/runs/spec-1/output.html  [one-pager / exec]  通過 36、未過 0、提醒 0
+  ✓ M1  lang 屬性：zh-Hant-TW
+  ✓ M2  viewport 與 title＝h1：viewport=有，title＝h1
+  ✓ M3  html 參數：齊全
+  ✓ M4  單檔、無外部資源：無
+  ✓ M6  讀者職稱與 data-reader：執行長 → exec
+  ✓ M5  頁尾 notes 四項：footer.notes：資料來源、資料期間、產出日期、口徑
+  ✓ L1  區塊順序：kpis → charts → caveats → actions
+  ✓ L2  數量上限：KPI 3、圖 2、表 0（0 列）、行動 3
+  ✓ L3  正文字數：347 字（上限 350）
+  ✓ Y1  字體堆疊："Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif
+  ✓ Y2  正文行高：1.75
+  ✓ Y3  字級只用 6 級：6 種字級
+  ✓ Y4  中文不用斜體：0 處
+  ✓ Y5  等寬數字：有
+  ✓ P1  顏色都在調色盤：規範外 0 色
+  ✓ P2  唯一強調色：主色 #1F4E79
+  ✓ P3  增減色：好 #2E7D32、壞 #C8102E、漲 #C8102E、跌 #2E7D32
+  ✓ P4  依好壞上色：增減值 3 個，未宣告極性 0、上色不符 0
+  ✓ F1  金額單位：萬
+  ✓ F2  百分比一位小數：1 位小數 9 個
+  ✓ F3  千分位：缺千分位 0 處
+  ✓ F4  KPI 增減符號：▲▼
+  ✓ F5  年份格式：西元
+  ✓ F6  日期格式：ISO 0、美式 0、英文月份 0
+  ✓ F7  幣別寫法：（無前綴）
+  ✓ Z1  全形標點：半形標點貼中文 0 處、彎引號 0 處
+  ✓ Z2  中英數間空格：有空格
+  ✓ Z3  無簡體字：0 字
+  ✓ Z4  台灣用詞：無對岸用詞
+  ✓ H1  h1 是結論句：結論句
+  ✓ H2  h2 長度：過長 0 個
+  ✓ K1  KPI 數量：3 張
+  ✓ K2  KPI 有比較基準：3/3
+  ✓ G1  內嵌 SVG 圖：SVG
+  ✓ G2  figure＋圖說含單位：2/2
+  ✓ G3  每圖最多一個強調色：最多 1 個

@@ -1,0 +1,156 @@
+{
+ "op": {
+  "D1": "op-spec-1",
+  "D2": "op-bare-3",
+  "D3": "op-bare-2",
+  "D4": "op-spec-3",
+  "D5": "op-bare-1",
+  "D6": "op-spec-2",
+  "_pairs": [
+   [
+    "D5",
+    "D1"
+   ],
+   [
+    "D6",
+    "D3"
+   ],
+   [
+    "D2",
+    "D4"
+   ]
+  ]
+ },
+ "memo": {
+  "D1": "memo-spec-1",
+  "D2": "memo-spec-3",
+  "D3": "memo-bare-3",
+  "D4": "memo-bare-2",
+  "D5": "memo-bare-1",
+  "D6": "memo-spec-2",
+  "_pairs": [
+   [
+    "D5",
+    "D1"
+   ],
+   [
+    "D6",
+    "D4"
+   ],
+   [
+    "D2",
+    "D3"
+   ]
+  ]
+ },
+ "saas-op": {
+  "D1": "saas-op-bare-2",
+  "D2": "saas-op-spec-2",
+  "D3": "saas-op-bare-1",
+  "D4": "saas-op-bare-3",
+  "D5": "saas-op-spec-1",
+  "D6": "saas-op-spec-3",
+  "_pairs": [
+   [
+    "D3",
+    "D5"
+   ],
+   [
+    "D2",
+    "D1"
+   ],
+   [
+    "D6",
+    "D4"
+   ]
+  ]
+ },
+ "ops-memo": {
+  "D1": "ops-memo-spec-1",
+  "D2": "ops-memo-bare-3",
+  "D3": "ops-memo-spec-3",
+  "D4": "ops-memo-bare-2",
+  "D5": "ops-memo-spec-2",
+  "D6": "ops-memo-bare-1",
+  "_pairs": [
+   [
+    "D1",
+    "D6"
+   ],
+   [
+    "D5",
+    "D4"
+   ],
+   [
+    "D2",
+    "D3"
+   ]
+  ]
+ },
+ "survey-op": {
+  "D1": "survey-op-spec-3",
+  "D2": "survey-op-bare-3",
+  "D3": "survey-op-spec-2",
+  "D4": "survey-op-bare-2",
+  "D5": "survey-op-bare-1",
+  "D6": "survey-op-spec-1",
+  "_pairs": [
+   [
+    "D5",
+    "D6"
+   ],
+   [
+    "D3",
+    "D4"
+   ],
+   [
+    "D2",
+    "D1"
+   ]
+  ]
+ },
+ "survey-op-v2": {
+  "D1": "survey-op-bare-2",
+  "D2": "survey-op-spec2-2",
+  "D3": "survey-op-bare-3",
+  "D4": "survey-op-spec2-1",
+  "D5": "survey-op-spec2-3",
+  "D6": "survey-op-bare-1",
+  "_pairs": [
+   [
+    "D4",
+    "D6"
+   ],
+   [
+    "D2",
+    "D1"
+   ],
+   [
+    "D5",
+    "D3"
+   ]
+  ]
+ },
+ "survey-op-v3": {
+  "D1": "survey-op-spec3-2",
+  "D2": "survey-op-spec3-3",
+  "D3": "survey-op-bare-3",
+  "D4": "survey-op-bare-1",
+  "D5": "survey-op-bare-2",
+  "D6": "survey-op-spec3-1",
+  "_pairs": [
+   [
+    "D4",
+    "D6"
+   ],
+   [
+    "D1",
+    "D5"
+   ],
+   [
+    "D3",
+    "D2"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "files": [
+  "saas-op-bare-1/output.html",
+  "saas-op-bare-2/output.html",
+  "saas-op-bare-3/output.html"
+ ],
+ "checks": [
+  {
+   "id": "M1",
+   "name": "lang 屬性",
+   "same": true,
+   "values": [
+    "✓ zh-Hant-TW",
+    "✓ zh-Hant-TW",
+    "✓ zh-Hant-TW"
+   ]
+  },
+  {
+   "id": "M2",
+   "name": "viewport 與 title＝h1",
+   "same": true,
+   "values": [
+    "✓ viewport=有，title＝h1",
+    "✓ viewport=有，title＝h1",
+    "✓ viewport=有，title＝h1"
+   ]
+  },
+  {
+   "id": "M3",
+   "name": "html 參數",
+   "same": true,
+   "values": [
+    "✗ 缺 data-doc、data-preset、data-reader",
+    "✗ 缺 data-doc、data-preset、data-reader",
+    "✗ 缺 data-doc、data-preset、data-reader"
+   ]
+  },
+  {
+   "id": "M4",
+   "name": "單檔、無外部資源",
+   "same": true,
+   "values": [
+    "✓ 無",
+    "✓ 無",
+    "✓ 無"
+   ]
+  },
+  {
+   "id": "M5",
+   "name": "頁尾 notes 四項",
+   "same": false,
+   "values": [
+    "✗ 無頁尾：無",
+    "✗ 無頁尾：無",
+    "✗ footer：資料來源"
+   ]
+  },
+  {
+   "id": "L1",
+   "name": "區塊順序",
+   "same": true,
+   "values": [
+    "✗ 無 data-role 標記",
+    "✗ 無 data-role 標記",
+    "✗ 無 data-role 標記"
+   ]
+  },
+  {
+   "id": "L2",
+   "name": "數量上限",
+   "same": true,
+   "values": [
+    "✗ KPI 4、圖 2、表 1（10 列）、行動 ?",
+    "✗ KPI 5、圖 2、表 1（10 列）、行動 ?",
+    "✗ KPI 5、圖 2、表 2（11 列）、行動 ?"
+   ]
+  },
+  {
+   "id": "L3",
+   "name": "正文字數",
+   "same": true,
+   "values": [
+    "✗ 935 字（上限 350）",
+    "✗ 874 字（上限 350）",
+    "✗ 777 字（上限 350）"
+   ]
+  },
+  {
+   "id": "Y1",
+   "name": "字體堆疊",
+   "same": false,
+   "values": [
+    "✗ \"PingFang TC\",\"Noto Sans TC\",\"Microsoft JhengHei\",system-ui,sans-serif",
+    "✗ \"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",system-ui,sans-serif",
+    "✗ \"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",system-ui,sans-serif"
+   ]
+  },
+  {
+   "id": "Y2",
+   "name": "正文行高",
+   "same": false,
+   "values": [
+    "✓ 1.6",
+    "✓ 1.6",
+    "✗ 1.55"
+   ]
+  },
+  {
+   "id": "Y3",
+   "name": "字級只用 6 級",
+   "same": true,
+   "values": [
+    "✗ 10 種字級，規範外：10px, 11px, 14px, 17px, 20px, 24px",
+    "✗ 9 種字級，規範外：11px, 14px, 17px, 22px",
+    "✗ 8 種字級，規範外：10.5px, 11px, 14px, 17px, 21px"
+   ]
+  },
+  {
+   "id": "Y4",
+   "name": "中文不用斜體",
+   "same": true,
+   "values": [
+    "✗ 1 處",
+    "✗ 1 處",
+    "✗ 1 處"
+   ]
+  },
+  {
+   "id": "Y5",
+   "name": "等寬數字",
+   "same": true,
+   "values": [
+    "✓ 有",
+    "✓ 有",
+    "✓ 有"
+   ]
+  },
+  {
+   "id": "P1",
+   "name": "顏色都在調色盤",
+   "same": true,
+   "values": [
+    "✗ 規範外 5 色：#1F2933, #5F6B7A, #C25E00, #FFF4E8, #9FB3C8",
+    "✗ 規範外 6 色：#1F2933, #6B7785, #C2410C, #FBE9E0, #4B6584, #9AA9B8",
+    "✗ 規範外 9 色：#0F172A, #475569, #C2410C, #FDBA74, #FFF7ED, #64748B"
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "唯一強調色",
+   "same": false,
+   "values": [
+    "✗ 主色 #C25E00，另有 2 個彩色：accent, #9FB3C8",
+    "✗ 主色 #C2410C，另有 1 個彩色：#4B6584",
+    "✗ 主色 #94A3B8，另有 6 個彩色：#475569, #C2410C, #FDBA74, #64748B"
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "增減方向色",
+   "same": true,
+   "values": [
+    "✗ 漲 未定義、跌 未定義",
+    "✗ 漲 未定義、跌 未定義",
+    "✗ 漲 未定義、跌 未定義"
+   ]
+  },
+  {
+   "id": "F1",
+   "name": "金額單位",
+   "same": false,
+   "values": [
+    "✓ 萬",
+    "✓ 萬",
+    "✓ 億＋萬"
+   ]
+  },
+  {
+   "id": "F2",
+   "name": "百分比一位小數",
+   "same": true,
+   "values": [
+    "✗ 0 位小數 1 個、1 位小數 26 個、2 位小數 1 個",
+    "✗ 0 位小數 3 個、1 位小數 36 個、2 位小數 4 個",
+    "✗ 1 位小數 46 個、2 位小數 5 個"
+   ]
+  },
+  {
+   "id": "F3",
+   "name": "千分位",
+   "same": true,
+   "values": [
+    "✓ 缺千分位 0 處",
+    "✓ 缺千分位 0 處",
+    "✓ 缺千分位 0 處"
+   ]
+  },
+  {
+   "id": "F4",
+   "name": "KPI 增減符號",
+   "same": true,
+   "values": [
+    "✗ +−",
+    "✗ +−",
+    "✗ +−"
+   ]
+  },
+  {
+   "id": "F5",
+   "name": "年份格式",
+   "same": true,
+   "values": [
+    "✓ 西元",
+    "✓ 西元",
+    "✓ 西元"
+   ]
+  },
+  {
+   "id": "F6",
+   "name": "日期格式",
+   "same": true,
+   "values": [
+    "✓ ISO 0、美式 0、英文月份 0",
+    "✓ ISO 0、美式 0、英文月份 0",
+    "✓ ISO 0、美式 0、英文月份 0"
+   ]
+  },
+  {
+   "id": "F7",
+   "name": "幣別寫法",
+   "same": true,
+   "values": [
+    "✓ 新台幣",
+    "✓ 新台幣",
+    "✓ 新台幣"
+   ]
+  },
+  {
+   "id": "Z1",
+   "name": "全形標點",
+   "same": true,
+   "values": [
+    "✓ 半形標點貼中文 0 處、彎引號 0 處",
+    "✓ 半形標點貼中文 0 處、彎引號 0 處",
+    "✓ 半形標點貼中文 0 處、彎引號 0 處"
+   ]
+  },
+  {
+   "id": "Z2",
+   "name": "中英數間空格",
+   "same": true,
+   "values": [
+    "✓ 有空格",
+    "✓ 有空格",
+    "✓ 有空格"
+   ]
+  },
+  {
+   "id": "Z3",
+   "name": "無簡體字",
+   "same": true,
+   "values": [
+    "✓ 0 字",
+    "✓ 0 字",
+    "✓ 0 字"
+   ]
+  },
+  {
+   "id": "Z4",
+   "name": "台灣用詞",
+   "same": true,
+   "values": [
+    "✓ 無對岸用詞",
+    "✓ 無對岸用詞",
+    "✓ 無對岸用詞"
+   ]
+  },
+  {
+   "id": "H1",
+   "name": "h1 是結論句",
+   "same": true,
+   "values": [
+    "✗ 主題句",
+    "✗ 主題句",
+    "✗ 主題句"
+   ]
+  },
+  {
+   "id": "H2",
+   "name": "h2 長度",
+   "same": true,
+   "values": [
+    "✓ 過長 0 個",
+    "✓ 過長 0 個",
+    "✓ 過長 0 個"
+   ]
+  },
+  {
+   "id": "K1",
+   "name": "KPI 數量",
+   "same": false,
+   "values": [
+    "✗ 4 張",
+    "✗ 5 張",
+    "✗ 5 張"
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "KPI 有比較基準",
+   "same": true,
+   "values": [
+    "✗ 2/4",
+    "✗ 4/5",
+    "✗ 2/5"
+   ]
+  },
+  {
+   "id": "G1",
+   "name": "內嵌 SVG 圖",
+   "same": true,
+   "values": [
+    "✓ SVG",
+    "✓ SVG",
+    "✓ SVG"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "figure＋圖說含單位",
+   "same": true,
+   "values": [
+    "✗ 0/2",
+    "✗ 0/2",
+    "✗ 0/2"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "每圖最多一個強調色",
+   "same": true,
+   "values": [
+    "✗ 最多 4 個",
+    "✗ 最多 6 個",
+    "✗ 最多 5 個"
+   ]
+  }
+ ],
+ "differ": 6,
+ "total": 34
+}

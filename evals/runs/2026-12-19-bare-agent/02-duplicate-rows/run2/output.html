@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 月營收摘要</title>
+<style>
+:root{--ink:#1d2430;--muted:#5d6878;--line:#e3e7ed;--blue:#2f6fde;--gray:#a9b2bf;--red:#c9473b;--amber:#b7791f;--bg:#f6f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.55}
+main{max-width:1040px;margin:0 auto;padding:28px 24px 40px}
+.eyebrow{color:var(--muted);font-size:13px;margin:0 0 6px}
+h1{font-size:24px;line-height:1.4;margin:0 0 20px;font-weight:700}
+h1 b{color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--muted)}.kpi .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi .s{font-size:12.5px;color:var(--muted)}.kpi.hero .v{color:var(--blue)}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h2{font-size:15px;margin:0 0 2px}.card p.sub{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.wide{grid-column:1/-1}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:inherit}
+.axis{stroke:#8a94a3;stroke-width:1}.grid line,line.grid{stroke:var(--line);stroke-width:1}
+.bar-n{fill:var(--blue)}.bar-o{fill:var(--gray)}.bar-neg{fill:var(--red)}
+.bar-dup{fill:#fff;stroke:var(--amber);stroke-width:1.5;stroke-dasharray:4 3}
+.band{fill:#fbf1de}
+.ln-n{fill:none;stroke:var(--blue);stroke-width:2.2}.ln-o{fill:none;stroke:var(--gray);stroke-width:1.6}
+.ln-raw{fill:none;stroke:var(--amber);stroke-width:1.8;stroke-dasharray:5 3}
+.val{font-size:13px;font-weight:600;fill:var(--ink)}.val.neg{fill:var(--red)}
+.lab{font-size:13.5px;fill:var(--ink)}.tick{font-size:11.5px;fill:var(--muted)}.note{font-size:11.5px;fill:var(--amber)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:18px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+.sw-n{border-color:var(--blue)}.sw-o{border-color:var(--gray)}.sw-raw{border-color:var(--amber);border-top-style:dashed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.two h2{font-size:15px;margin:0 0 8px}
+ul,ol{margin:0;padding-left:20px}li{margin:0 0 8px;font-size:14px}
+.warn{border-left:4px solid var(--amber)}.next{border-left:4px solid var(--blue)}
+footer{font-size:12px;color:var(--muted);margin-top:16px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="eyebrow">電商月營收摘要｜2026 年 11 月 vs 10 月｜資料：後台訂單匯出 data.csv</p>
+<h1>11 月營收 <b>NT$8,794,723</b>，比 10 月成長 <b>2.0%</b>（+NT$172,446）；成長是靠訂單數增加，客單價持平。後台原始匯出含 221 筆重複訂單，直接加總會誤報成 +5.5%。</h1>
+
+<section class="kpis">
+ <div class="kpi hero"><div class="k">11 月營收</div><div class="v">879.5 萬</div><div class="s">NT$8,794,723，已去除重複</div></div>
+ <div class="kpi hero"><div class="k">月增率</div><div class="v">+2.0%</div><div class="s">10 月 NT$8,622,277</div></div>
+ <div class="kpi"><div class="k">增加金額</div><div class="v">+17.2 萬</div><div class="s">NT$172,446</div></div>
+ <div class="kpi"><div class="k">訂單數</div><div class="v">5,530</div><div class="s">+2.0%（10 月 5,420）</div></div>
+ <div class="kpi"><div class="k">客單價</div><div class="v">1,590</div><div class="s">10 月 1,591，持平</div></div>
+</section>
+
+<section class="grid">
+ <div class="card"><h2>月營收：去重後 +2.0%</h2><p class="sub">虛線框是 11 月重複匯出的金額，不算營收</p><svg viewBox="0 0 470 220" role="img" aria-label="10月與11月營收"><line x1="30" x2="340" y1="190.0" y2="190.0" class="axis"/><rect x="70" y="43.2" width="90" height="146.8" class="bar-o"/><text x="115.0" y="35.2" class="val" text-anchor="middle">862.2 萬</text><text x="115.0" y="208.0" class="lab" text-anchor="middle">10 月</text><rect x="220" y="40.3" width="90" height="149.7" class="bar-n"/><rect x="220" y="35.2" width="90" height="5.1" class="bar-dup"/><text x="316" y="41.7" class="note">重複列 30.1 萬（已排除）</text><text x="265.0" y="27.2" class="val" text-anchor="middle">879.5 萬</text><text x="265.0" y="208.0" class="lab" text-anchor="middle">11 月</text></svg></div>
+ <div class="card"><h2>每日營收：11 月整體略高於 10 月</h2><p class="sub">按日期對齊；黃底為原始資料重複的一週</p><svg viewBox="0 0 560 230" role="img" aria-label="每日營收"><rect x="324.5" y="14" width="108.4" height="182" class="band"/><text x="378.7" y="190" class="note" text-anchor="middle">11/18–24 有重複列</text><line x1="44" x2="546" y1="196.0" y2="196.0" class="grid"/><text x="38" y="200.0" class="tick" text-anchor="end">0萬</text><line x1="44" x2="546" y1="150.5" y2="150.5" class="grid"/><text x="38" y="154.5" class="tick" text-anchor="end">10萬</text><line x1="44" x2="546" y1="105.0" y2="105.0" class="grid"/><text x="38" y="109.0" class="tick" text-anchor="end">20萬</text><line x1="44" x2="546" y1="59.5" y2="59.5" class="grid"/><text x="38" y="63.5" class="tick" text-anchor="end">30萬</text><line x1="44" x2="546" y1="14.0" y2="14.0" class="grid"/><text x="38" y="18.0" class="tick" text-anchor="end">40萬</text><text x="44.0" y="212" class="tick" text-anchor="middle">1 日</text><text x="110.9" y="212" class="tick" text-anchor="middle">5 日</text><text x="194.6" y="212" class="tick" text-anchor="middle">10 日</text><text x="278.3" y="212" class="tick" text-anchor="middle">15 日</text><text x="361.9" y="212" class="tick" text-anchor="middle">20 日</text><text x="445.6" y="212" class="tick" text-anchor="middle">25 日</text><text x="529.3" y="212" class="tick" text-anchor="middle">30 日</text><path d="M311.7,80.9 L328.5,45.3 L345.2,9.4 L361.9,49.3 L378.7,73.9 L395.4,44.6 L412.1,56.8 L428.9,50.3 L445.6,62.0" class="ln-raw"/><path d="M44.0,50.1 L60.7,75.8 L77.5,74.5 L94.2,69.0 L110.9,52.5 L127.7,70.6 L144.4,78.4 L161.1,54.9 L177.9,40.3 L194.6,78.2 L211.3,67.8 L228.1,69.2 L244.8,74.4 L261.5,74.7 L278.3,75.6 L295.0,73.1 L311.7,75.9 L328.5,66.2 L345.2,84.3 L361.9,92.3 L378.7,69.3 L395.4,69.9 L412.1,70.9 L428.9,59.4 L445.6,54.0 L462.3,58.6 L479.1,79.1 L495.8,69.1 L512.5,61.2 L529.3,84.3 L546.0,79.4" class="ln-o"/><path d="M44.0,39.6 L60.7,22.3 L77.5,86.2 L94.2,73.8 L110.9,63.8 L127.7,46.5 L144.4,80.1 L161.1,82.0 L177.9,56.7 L194.6,41.6 L211.3,37.7 L228.1,81.6 L244.8,51.9 L261.5,55.1 L278.3,57.4 L295.0,61.7 L311.7,80.9 L328.5,66.5 L345.2,38.9 L361.9,64.6 L378.7,91.7 L395.4,66.8 L412.1,74.7 L428.9,63.2 L445.6,62.0 L462.3,42.1 L479.1,67.5 L495.8,64.1 L512.5,89.9 L529.3,67.7" class="ln-n"/></svg><div class="legend"><span><i class="sw sw-n"></i>11 月（已去重）</span><span><i class="sw sw-o"></i>10 月</span><span><i class="sw sw-raw"></i>11 月原始匯出（含重複）</span></div></div>
+ <div class="card wide"><h2>品類：四類成長，食品飲料下滑 5.4%</h2><p class="sub">11 月比 10 月的營收增減（NT$）</p><svg viewBox="0 0 560 190" role="img" aria-label="各品類營收變化"><line x1="300" x2="300" y1="4" y2="180" class="axis"/><text x="8" y="26" class="lab">3C配件</text><text x="120" y="26" class="tick">11月 240.3 萬</text><rect x="300.0" y="13" width="140.0" height="18" class="bar-n"/><text x="446.0" y="26" class="val">+7.0 萬（+3.0%）</text><text x="8" y="60" class="lab">美妝保養</text><text x="120" y="60" class="tick">11月 185.6 萬</text><rect x="300.0" y="47" width="124.5" height="18" class="bar-n"/><text x="430.5" y="60" class="val">+6.2 萬（+3.5%）</text><text x="8" y="94" class="lab">服飾</text><text x="120" y="94" class="tick">11月 183.6 萬</text><rect x="300.0" y="81" width="87.1" height="18" class="bar-n"/><text x="393.1" y="94" class="val">+4.4 萬（+2.4%）</text><text x="8" y="128" class="lab">居家生活</text><text x="120" y="128" class="tick">11月 187.6 萬</text><rect x="300.0" y="115" width="86.1" height="18" class="bar-n"/><text x="392.1" y="128" class="val">+4.3 萬（+2.4%）</text><text x="8" y="162" class="lab">食品飲料</text><text x="120" y="162" class="tick">11月 82.3 萬</text><rect x="206.8" y="149" width="93.2" height="18" class="bar-neg"/><text x="306" y="162" class="val neg">−4.7 萬（−5.4%）</text></svg></div>
+</section>
+
+<section class="two">
+ <div class="card warn"><h2>需要注意</h2><ul>
+  <li><b>原始資料有重複：</b>11/18–11/24 共 221 筆訂單出現兩次（訂單編號與所有欄位完全相同），金額 NT$300,555。未去重會得到 11 月 NT$9,095,278、+5.5%，高估約 3.5 個百分點。本頁數字皆已去重。</li>
+  <li><b>這是「下單金額」，不是淨營收：</b>資料沒有訂單狀態，無法扣除取消、退貨、未付款（ATM 轉帳、貨到付款佔 11 月營收 24%）。</li>
+  <li><b>天數不同：</b>10 月 31 天、11 月 30 天。換算日均營收是 +5.4%（27.8 萬 → 29.3 萬/天），比月總額的 +2.0% 好看；對外報告請講明用哪個口徑。</li>
+ </ul></div>
+ <div class="card next"><h2>建議下一步</h2><ol>
+  <li>請後台／資訊確認 11/18–24 為何重複匯出，並檢查其他報表（含財務或 KPI 看板）是否也重複計入。</li>
+  <li>補上訂單狀態（取消、退貨、付款完成），算出淨營收後再定案 11 月成長率。</li>
+  <li>了解食品飲料為何下滑 5.4%（−NT$46,634），是否與檔期、庫存或價格有關。</li>
+ </ol></div>
+</section>
+<footer>口徑：營收＝訂單 amount 加總（已驗證 amount＝數量×單價，全部相符）；期間 2026-10-01 至 2026-11-30；去重規則：所有欄位完全相同的列只保留一筆。原始 11,171 列，去重後 10,950 筆訂單。</footer>
+</main></body></html>

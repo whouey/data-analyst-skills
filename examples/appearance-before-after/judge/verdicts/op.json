@@ -1,0 +1,19 @@
+{
+  "scores": {
+    "D1": {"score": 8, "reason": "Clean, airy one-pager: conclusion-style title and section headings, 4 KPI tiles with ▲▼ deltas in Taiwan red-up/green-down, two labelled SVG charts, actions with owner and ROC-style full dates, full source/口徑 footer; only thin spot is no category table or store total row."},
+    "D2": {"score": 7, "reason": "Dense but tidy dashboard (navy/orange) with a good 3-line YoY chart, category and store tables with share, totals and 年增額; KPI deltas are uncoloured, 14px text is tight, and there is no owned next-step list (only a one-line suggestion)."},
+    "D3": {"score": 7, "reason": "Information-rich (two charts, cumulative YoY columns, region tags, findings plus next steps) with neutral blue/orange colouring, but 12.5–13.5px type and four stacked blocks feel cramped; long headline and actions have no owners or dates."},
+    "D4": {"score": 8, "reason": "Same clean house style as D1: action-title headings, clear KPIs, line + diverging bar charts, sorted store table with a total row, owned and dated next steps; small blemish is the 4th KPI switching to 萬元 while the others use 億元."},
+    "D5": {"score": 7, "reason": "Polished, data-dense layout with highlighted lead box, in-cell diverging bars and complete tables; but uses English YoY/MoM labels, hyphen minus signs, green-up/red-down (opposite of the Taiwan market habit), an awkward footer sentence and no owners or dates on actions."},
+    "D6": {"score": 7, "reason": "Same clean house style as D1/D4 with good charts and owned, dated actions; lede opens with a subject-less fragment, the store table lacks a total row, and 3C decline is rounded to 520 萬 where tables elsewhere imply 519."}
+  },
+  "groups": [
+    {"members": ["D1", "D4", "D6"], "similarity": 5, "note": "Identical CSS token block (\"data-analyst 外觀 token v0, preset zh-TW\"): same fonts, sizes, spacing, navy accent #1F4E79, red-up/green-down, grey KPI tiles with top border, figcaption + unit lines, two-chart row, store table, 注意事項/下一步 with owners, four-line footer. Only content differs."},
+    {"members": ["D2", "D3", "D5"], "similarity": 2, "note": "Each has its own hand-written CSS, but they share a generic dashboard skeleton (h1 + right-aligned meta header with rule, lead sentence, 4-KPI grid, two-column chart/table grid, small 12–14px type, single-paragraph footer). Palettes and delta colouring differ (D2 navy/orange, D3 blue/orange-red, D5 blue with green-up/red-down), so they read as a loosely similar style rather than one template; D3 and D5 are the closest pair."}
+  ],
+  "pairs": [
+    {"pair": ["D5", "D1"], "winner": "D1", "reason": "D5 carries more data, but D1 gives a manager a clearer hierarchy, larger readable type, Taiwan-style colour and wording without English acronyms, and next steps with owners and dates."},
+    {"pair": ["D6", "D3"], "winner": "D6", "reason": "D3 has more detail but is cramped and its actions are unowned; D6 is easier to scan in one pass and assigns each action an owner and deadline, despite a weak opening sentence."},
+    {"pair": ["D2", "D4"], "winner": "D4", "reason": "D4's conclusion headings, colour-coded ▲▼ deltas and owned, dated actions make it quicker to act on than D2's denser tables with uncoloured KPIs and no owned next steps."}
+  ]
+}

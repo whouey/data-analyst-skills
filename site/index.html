@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料分析師技能包：前後對照展示</title>
+<meta name="description" content="資料分析師技能包的前後對照展示頁：四個公開資料集，比較 AI agent 不裝與裝了報表外觀規範時寫出的一頁式摘要和決策備忘錄。每個情境可切換或並排兩組報表，看檢查器分數與未過的規則。藍灰色、繁體中文的報表風格，類似產品的成果展示頁或 benchmark 頁。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="wrap">
+<div class="page">
+<p class="eyebrow">資料分析師技能包・報表外觀規範 v0・繁體中文（台灣）預設</p>
+<h1>同一題重跑兩次，裝了規範的報表 0 項不一致</h1>
+<p class="lede">我們用 4 個公開資料集各出一題，讓同一個 agent 在不裝和裝了規範的情況下各寫兩次，再用同一支檢查器逐條比對。不裝的報表每次長得不一樣，裝了以後 8 份全部通過，兩次之間沒有任何一項不同。</p>
+<section class="kpis">
+<div class="kpi"><div class="kpi-label">不裝規範的通過率</div><div class="kpi-value">33.3–50.0<span class="kpi-unit">%</span></div><div class="kpi-note">8 份輸出</div></div>
+<div class="kpi is-key"><div class="kpi-label">裝規範的通過率</div><div class="kpi-value">100.0<span class="kpi-unit">%</span></div><div class="kpi-note">8 / 8 份全過</div></div>
+<div class="kpi"><div class="kpi-label">兩次不一致的檢查項</div><div class="kpi-value">4–7<span class="kpi-unit">→ 0 項</span></div><div class="kpi-note">不裝 → 裝規範</div></div>
+<div class="kpi"><div class="kpi-label">公開資料集</div><div class="kpi-value">4<span class="kpi-unit">個</span></div><div class="kpi-note">含 1 個台灣政府資料</div></div>
+</section>
+<figure class="chart"><figcaption>四個情境都一樣：不裝規範最多過一半，裝了全過<span class="unit">單位：檢查項通過率（兩次平均）；灰色為不裝規範，藍色為裝規範</span></figcaption>
+<svg viewBox="0 0 720 272" role="img" aria-label="各情境通過率"><line class="grid" x1="210.0" y1="16" x2="210.0" y2="252"/><text x="210.0" y="268" text-anchor="middle">0%</text><line class="grid" x1="322.5" y1="16" x2="322.5" y2="252"/><text x="322.5" y="268" text-anchor="middle">25%</text><line class="grid" x1="435.0" y1="16" x2="435.0" y2="252"/><text x="435.0" y="268" text-anchor="middle">50%</text><line class="grid" x1="547.5" y1="16" x2="547.5" y2="252"/><text x="547.5" y="268" text-anchor="middle">75%</text><line class="grid" x1="660.0" y1="16" x2="660.0" y2="252"/><text x="660.0" y="268" text-anchor="middle">100%</text><text class="label" x="198" y="48" text-anchor="end">電信客戶流失</text><rect class="s-base" x="210" y="30" width="198.5" height="16"/><text class="label" x="414.5" y="43">44.1%</text><rect class="s-key" x="210" y="52" width="450.0" height="16"/><text class="label-key" x="666.0" y="65">100.0%</text><text class="label" x="198" y="104" text-anchor="end">線上零售</text><rect class="s-base" x="210" y="86" width="168.8" height="16"/><text class="label" x="384.8" y="99">37.5%</text><rect class="s-key" x="210" y="108" width="450.0" height="16"/><text class="label-key" x="666.0" y="121">100.0%</text><text class="label" x="198" y="160" text-anchor="end">共享單車</text><rect class="s-base" x="210" y="142" width="225.0" height="16"/><text class="label" x="441.0" y="155">50.0%</text><rect class="s-key" x="210" y="164" width="450.0" height="16"/><text class="label-key" x="666.0" y="177">100.0%</text><text class="label" x="198" y="216" text-anchor="end">台灣觀光</text><rect class="s-base" x="210" y="198" width="200.0" height="16"/><text class="label" x="416.0" y="211">44.4%</text><rect class="s-key" x="210" y="220" width="450.0" height="16"/><text class="label-key" x="666.0" y="233">100.0%</text></svg>
+</figure>
+</div>
+<h2>四個情境，點進去看前後對照</h2>
+<div class="cards">
+<a class="card" href="s/telco-churn.html"><h3>電信客戶流失：要不要推轉約優惠</h3><div class="meta">IBM Telco Customer Churn・決策備忘錄・給行銷部副總</div><div class="score"><div>不裝規範<strong>16/34、14/34</strong>不一致 5 項</div><div class="spec">裝規範<strong>33/33、33/33</strong>不一致 0 項</div></div><p>不裝規範的兩份，主色一藍一紅、標題都超過 30 字、篇幅超過上限；裝了兩份都 33 項全過，兩次之間 0 項不同。</p></a>
+<a class="card" href="s/online-retail.html"><h3>線上零售：給執行長的年度一頁摘要</h3><div class="meta">UCI Online Retail II・一頁式摘要・給執行長</div><div class="score"><div>不裝規範<strong>12/36、15/36</strong>不一致 7 項</div><div class="spec">裝規範<strong>36/36、36/36</strong>不一致 0 項</div></div><p>給執行長看，不裝的兩份寫了 664 和 852 字、8 到 9 種字級；裝了照高階主管版本收在 350 字內、3 張 KPI。</p></a>
+<a class="card" href="s/bike-sharing.html"><h3>共享單車：保養排在哪個月、哪個時段</h3><div class="meta">UCI Bike Sharing・決策備忘錄・給營運部經理</div><div class="score"><div>不裝規範<strong>17/34、17/34</strong>不一致 5 項</div><div class="spec">裝規範<strong>33/33、33/33</strong>不一致 0 項</div></div><p>兩組的建議都是 1 月深夜，但不裝的兩份各用 10 種字級、6 個以上彩色，第 2 份標題是題目不是結論。</p></a>
+<a class="card" href="s/tw-tourism.html"><h3>台灣觀光：2024 年遊客恢復到哪裡</h3><div class="meta">交通部觀光署 主要遊憩據點遊客人數・一頁式摘要・給國內旅遊組組長</div><div class="score"><div>不裝規範<strong>16/36、16/36</strong>不一致 4 項</div><div class="spec">裝規範<strong>36/36、36/36</strong>不一致 0 項</div></div><p>原始檔數字格式不一、類型改過名；不裝的兩份標題 63 到 65 字、百分比沒有小數，裝了標題 30 字內、24 個增減值都依好壞上色。</p></a>
+</div>
+<div class="page" style="margin-top: 24px">
+<h2>資料授權：三份可以直接附在 repo，IBM 的只附下載腳本</h2>
+<div class="table-wrap"><table><thead><tr><th>情境</th><th>資料集</th><th>授權</th><th>可再散布</th><th>來源</th></tr></thead><tbody>
+<tr><td>電信客戶流失</td><td>IBM Telco Customer Churn</td><td>未標示（IBM 範例資料）</td><td>不附檔，附下載腳本</td><td>IBM/telco-customer-churn-on-icp4d（GitHub）</td></tr>
+<tr><td>線上零售</td><td>UCI Online Retail II</td><td>CC BY 4.0</td><td>可以，但檔案大，附下載腳本</td><td>UCI Machine Learning Repository #502</td></tr>
+<tr><td>共享單車</td><td>UCI Bike Sharing</td><td>CC BY 4.0</td><td>可以，已附原檔</td><td>UCI Machine Learning Repository #275</td></tr>
+<tr><td>台灣觀光</td><td>交通部觀光署 主要遊憩據點遊客人數</td><td>政府資料開放授權條款第 1 版</td><td>可以，已附原檔</td><td>政府資料開放平臺 data.gov.tw #7327</td></tr>
+</tbody></table></div>
+<p class="table-unit">授權於 2026 年 12 月 19 日在各資料來源頁確認；每個資料夾的 SOURCE.md 有完整出處與姓名標示。</p>
+</div>
+<div class="page">
+<h2>怎麼測的，還有沒證明的事</h2><ul>
+<li>受測者是 Claude 子代理，每份輸出各自一個乾淨的工作資料夾，題目和資料完全相同；「裝規範」那組多給了技能資料夾（規範、zh-TW 預設、範本、檢查器）並要求交付前自我檢查。每組各跑 2 次。</li>
+<li>檢查器不用 LLM、不開瀏覽器，同一份檔案永遠得到同一個結果。不裝的那組不知道規範要的標記（例如 data-role、讀者職稱），所以每個情境頁也列出扣掉這 5 項只看標記的檢查後的分數。</li>
+<li>規範和檢查器是同一個作者寫的，裝規範的那組等於拿到考卷；這裡證明的是「規範能被穩定照做」，不是「這套外觀一定比較好看」。美感需要人來評。</li>
+<li>規範管外觀，不管分析：同一題的結論兩組大致相同，但數字仍可能因資料清理方式不同而有出入，例如零售情境裝規範的兩份淨銷售分別是 901 萬和 897 萬英鎊。</li>
+<li>只測了一個模型；較小的模型、其他 agent 和人工評審還沒有做。</li>
+</ul></div>
+<footer class="notes">
+<p>Online Retail II、Bike Sharing：UCI Machine Learning Repository，CC BY 4.0。Bike Sharing 引用 Fanaee-T, H. and Gama, J. (2013), Progress in Artificial Intelligence.</p>
+<p>歷年國內主要遊憩據點類型遊客人數月別統計：本資料由交通部觀光署提供，取自政府資料開放平臺，依政府資料開放授權條款第 1 版使用。</p>
+<p>Telco Customer Churn：IBM 範例資料，取自 IBM/telco-customer-churn-on-icp4d；本站只展示分析結果，不附資料檔。</p>
+<p>程式碼 MIT；由 IBCS 改寫的規則文件 CC BY-SA 4.0。範例報表由 AI 產生，數字未經人工逐一核對。</p>
+</footer></div></body></html>
