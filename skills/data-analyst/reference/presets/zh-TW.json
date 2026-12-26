@@ -18,14 +18,14 @@
   "colors": {
     "accent": "#1F4E79",
     "accent_soft": "#E8EEF5",
-    "good": "#2E7D32",
+    "good": "#277230",
     "bad": "#C8102E",
-    "neutral": "#8A93A3",
+    "neutral": "#646C7B",
     "up": "#C8102E",
-    "down": "#2E7D32",
+    "down": "#277230",
     "ink": "#1A1D23",
     "ink_2": "#4A5160",
-    "muted": "#8A93A3",
+    "muted": "#646C7B",
     "series": "#B8C0CC",
     "series_2": "#D5DAE1",
     "line": "#E3E6EB",
@@ -153,5 +153,87 @@
     "執行長",
     "總經理",
     "CEO"
+  ],
+  "locale": "zh",
+  "colors_dark": {
+    "accent": "#7DB3E8",
+    "accent_soft": "#1D2D3F",
+    "good": "#5CBF62",
+    "bad": "#FF7373",
+    "neutral": "#8E97A7",
+    "up": "#FF7373",
+    "down": "#5CBF62",
+    "ink": "#E8EBF0",
+    "ink_2": "#B6BDC9",
+    "muted": "#8E97A7",
+    "series": "#566070",
+    "series_2": "#3C4350",
+    "line": "#2D333C",
+    "surface": "#1E2229",
+    "bg": "#16191E"
+  },
+  "footer_labels": [
+    "資料來源",
+    "資料期間",
+    "產出日期",
+    "口徑"
+  ],
+  "money_units": [
+    [
+      "億",
+      "億",
+      true
+    ],
+    [
+      "萬",
+      "萬元|\\d\\s*萬",
+      true
+    ],
+    [
+      "百萬",
+      "百萬",
+      false
+    ],
+    [
+      "千萬",
+      "千萬",
+      false
+    ],
+    [
+      "千元",
+      "千元",
+      "finance"
+    ],
+    [
+      "M/K/B",
+      "\\d(?:\\.\\d+)?[MKB](?![A-Za-z])",
+      false
+    ],
+    [
+      "million/billion",
+      "(?i)\\b(million|billion|bn)\\b",
+      false
+    ]
+  ],
+  "metric_words": "(年增|年減|月增|月減|季增|季減|成長|下滑|衰退|增加|減少|占|佔|比重|率|達成|毛利)",
+  "metric_tail": "[^，。；\\d]{0,5}$",
+  "approx_before": "(約|近|逾|超過|不到)\\s*$",
+  "approx_after": "\\s*(以上|以下|以內)",
+  "date_forbid": [
+    [
+      "ISO",
+      "\\b20\\d\\d-\\d\\d(?:-\\d\\d)?\\b"
+    ],
+    [
+      "美式",
+      "\\b\\d{1,2}/\\d{1,2}/20\\d\\d\\b"
+    ],
+    [
+      "英文月份",
+      "\\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\b"
+    ]
+  ],
+  "unit_words": [
+    "單位"
   ]
 }

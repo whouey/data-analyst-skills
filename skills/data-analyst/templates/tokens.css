@@ -1,18 +1,48 @@
-/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+/* data-analyst 外觀 token v0.2（雙語 zh-TW + en-US、淺色與深色）。不要改這段；品牌值寫在 brand 區塊。 */
 :root {
+  color-scheme: light dark;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
   --lh-body: 1.75; --lh-tight: 1.35;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
   --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
-  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B;
   --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
   --series: #B8C0CC; --series-2: #D5DAE1;
   --accent: #1F4E79; --accent-soft: #E8EEF5;
-  --good: #2E7D32; --bad: #C8102E; --neutral: #8A93A3;
-  --up: #C8102E; --down: #2E7D32; /* 只給行情圖（data-polarity="market"） */
-  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+  --good: #277230; --bad: #C8102E; --neutral: #646C7B;
+  --up: #C8102E; --down: #277230; /* 只給行情圖（data-polarity="market"） */
+  /* brand：品牌檔的淺色值寫在這裡，例如 --accent: #0B6E4F; */
 }
+/* 深色：跟系統（沒有手動選淺色時），或手動選深色。兩段的值要一樣。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+    --series: #566070; --series-2: #3C4350;
+    --accent: #7DB3E8; --accent-soft: #1D2D3F;
+    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+    --up: #FF7373; --down: #5CBF62;
+    /* brand-dark：品牌檔的深色值寫在這裡 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+  --series: #566070; --series-2: #3C4350;
+  --accent: #7DB3E8; --accent-soft: #1D2D3F;
+  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+  --up: #FF7373; --down: #5CBF62;
+  /* brand-dark：品牌檔的深色值寫在這裡 */
+}
+:root[data-theme="light"] { color-scheme: light; }
+/* 雙語：同一份文件放兩種語言，用 lang 標記成對；沒選英文時只顯示中文。 */
+html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
+html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
+nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
+[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
+nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
 * { box-sizing: border-box; }
 html { background: var(--surface); }
 body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
@@ -69,6 +99,12 @@ footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); paddi
 footer.notes p { margin: 0; }
 @page { size: A4 portrait; margin: 14mm; }
 @media print {
+  :root, :root[data-theme="dark"] {
+    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
+    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
+  }
+  nav.doc-tools { display: none; }
   html, body { background: var(--bg); }
   .page { margin: 0; padding: 0; max-width: none; }
   figure, .kpi, tr, .decision { break-inside: avoid; }

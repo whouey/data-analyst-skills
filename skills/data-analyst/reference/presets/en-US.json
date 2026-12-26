@@ -1,0 +1,193 @@
+{
+  "id": "en-US",
+  "locale": "en",
+  "lang": [
+    "en-US",
+    "en"
+  ],
+  "font_stack": "\"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+  "min_line_height": 1.5,
+  "type_scale_px": [
+    12,
+    13,
+    15,
+    18,
+    26,
+    30
+  ],
+  "colors": {
+    "accent": "#1F4E79",
+    "accent_soft": "#E8EEF5",
+    "good": "#277230",
+    "bad": "#C8102E",
+    "neutral": "#646C7B",
+    "up": "#C8102E",
+    "down": "#277230",
+    "ink": "#1A1D23",
+    "ink_2": "#4A5160",
+    "muted": "#646C7B",
+    "series": "#B8C0CC",
+    "series_2": "#D5DAE1",
+    "line": "#E3E6EB",
+    "surface": "#F6F7F9",
+    "bg": "#FFFFFF"
+  },
+  "colors_dark": {
+    "accent": "#7DB3E8",
+    "accent_soft": "#1D2D3F",
+    "good": "#5CBF62",
+    "bad": "#FF7373",
+    "neutral": "#8E97A7",
+    "up": "#FF7373",
+    "down": "#5CBF62",
+    "ink": "#E8EBF0",
+    "ink_2": "#B6BDC9",
+    "muted": "#8E97A7",
+    "series": "#566070",
+    "series_2": "#3C4350",
+    "line": "#2D333C",
+    "surface": "#1E2229",
+    "bg": "#16191E"
+  },
+  "delta_color": "sentiment",
+  "year_style": "gregorian",
+  "money_units": [
+    [
+      "K/M/B",
+      "\\d(?:\\.\\d+)?\\s?[KMB](?![A-Za-z])",
+      true
+    ],
+    [
+      "million/billion",
+      "(?i)\\b(thousand|million|billion)\\b",
+      true
+    ],
+    [
+      "萬／億",
+      "[萬億]",
+      false
+    ],
+    [
+      "百萬",
+      "百萬",
+      false
+    ]
+  ],
+  "metric_words": "(?i)(growth|grew|up|down|rose|fell|increase[ds]?|decrease[ds]?|decline[ds]?|share|rate|margin|YoY|MoM|QoQ|ratio|conversion|churn)",
+  "metric_tail": "[^,.;\\d]{0,14}$",
+  "approx_before": "(?i)(about|around|nearly|roughly|almost|over|under|more than|less than|~)\\s*$",
+  "approx_after": "(?i)\\s*(or more|or less|and above|and below|or higher|or lower)",
+  "date_forbid": [
+    [
+      "ISO",
+      "\\b20\\d\\d-\\d\\d(?:-\\d\\d)?\\b"
+    ],
+    [
+      "numeric",
+      "\\b\\d{1,2}/\\d{1,2}/20\\d\\d\\b"
+    ],
+    [
+      "中文日期",
+      "\\d\\s*[年月日]"
+    ]
+  ],
+  "cjk_latin_space": false,
+  "h1_max_chars": 80,
+  "h2_max_chars": 60,
+  "h1_direction_words": [
+    "grow",
+    "grew",
+    "growth",
+    "rise",
+    "rose",
+    "up",
+    "down",
+    "fell",
+    "fall",
+    "drop",
+    "decline",
+    "flat",
+    "recover",
+    "slow",
+    "recommend",
+    "should",
+    "reach",
+    "exceed",
+    "beat",
+    "miss",
+    "below",
+    "above",
+    "ahead",
+    "behind",
+    "double",
+    "record",
+    "widen",
+    "narrow",
+    "drive",
+    "drove",
+    "lead",
+    "led",
+    "cut",
+    "raise",
+    "keep",
+    "hold"
+  ],
+  "h1_topic_endings": [
+    "summary",
+    "report",
+    "analysis",
+    "overview",
+    "dashboard",
+    "update",
+    "review",
+    "briefing",
+    "memo"
+  ],
+  "kpi_basis_words": [
+    "YoY",
+    "MoM",
+    "QoQ",
+    "vs",
+    "versus",
+    "last year",
+    "last month",
+    "prior",
+    "budget",
+    "target",
+    "plan",
+    "of goal"
+  ],
+  "word_limits": {
+    "one-pager": 380,
+    "decision-memo": 760,
+    "exec_one-pager": 220
+  },
+  "mainland_terms": {},
+  "simplified_chars": "",
+  "polarity_values": [
+    "higher-better",
+    "lower-better",
+    "neutral",
+    "market"
+  ],
+  "exec_audiences": [
+    "CEO",
+    "Chair",
+    "Chairman",
+    "Chairwoman",
+    "Chairperson",
+    "President",
+    "Board",
+    "Managing Director"
+  ],
+  "footer_labels": [
+    "Source",
+    "Period",
+    "Generated",
+    "Definitions"
+  ],
+  "unit_words": [
+    "Unit",
+    "Units"
+  ]
+}

@@ -1,6 +1,6 @@
 """檢查器的回歸測試：範本必須全過；已知的裸 agent 輸出必須抓到特定問題。
 用法：python3 test_check_appearance.py"""
-import json, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,12 +45,12 @@ for name, (old, new, cid) in cases.items():
 
 # 依好壞上色（P4）
 p4 = {
-    "成本年減標綠應通過": ('<div class="kpi" data-polarity="higher-better">\n    <div class="kpi-label">平均客單價</div>',
-                       '<div class="kpi" data-polarity="lower-better">\n    <div class="kpi-label">平均成本</div>', "pass",
+    "成本年減標綠應通過": ('<div class="kpi" data-polarity="higher-better">\n    <div class="kpi-label"><span lang="zh-Hant-TW">平均客單價</span>',
+                       '<div class="kpi" data-polarity="lower-better">\n    <div class="kpi-label"><span lang="zh-Hant-TW">平均成本</span>', "pass",
                        ('<div class="kpi-delta good">▲ 1.4%', '<div class="kpi-delta good">▼ 1.4%')),
     "營收下降卻標綠應不通過": ('<div class="kpi-delta good">▲ 12.4%', '<div class="kpi-delta good">▼ 12.4%', "fail", None),
-    "沒宣告極性應不通過": ('<div class="kpi" data-polarity="higher-better">\n    <div class="kpi-label">訂單數</div>',
-                        '<div class="kpi">\n    <div class="kpi-label">訂單數</div>', "fail", None),
+    "沒宣告極性應不通過": ('<div class="kpi" data-polarity="higher-better">\n    <div class="kpi-label"><span lang="zh-Hant-TW">訂單數</span>',
+                        '<div class="kpi">\n    <div class="kpi-label"><span lang="zh-Hant-TW">訂單數</span>', "fail", None),
     "非行情圖用 s-up 應不通過": ('class="s-good" x="120" y="34"', 'class="s-up" x="120" y="34"', "fail", None),
 }
 for name, (old, new, want, extra) in p4.items():
@@ -66,18 +66,51 @@ for name, (old, new, want, extra) in p4.items():
 
 # 讀者職稱（M6）
 m6 = {
-    "人資長用 exec 應不通過": [('content="電商事業部主管"', 'content="人資長"'), ('data-reader="manager"', 'data-reader="exec"')],
-    "執行長用 manager 應不通過": [('content="電商事業部主管"', 'content="執行長"')],
-    "執行長用 exec 應通過": [('content="電商事業部主管"', 'content="執行長"'), ('data-reader="manager"', 'data-reader="exec"')],
+    "人資長用 exec 應不通過": [('content="電商事業部主管"', 'content="人資長"'), ('content="Head of e-commerce"', 'content="CHRO"'),
+                         ('data-reader="manager"', 'data-reader="exec"')],
+    "執行長用 manager 應不通過": [('content="電商事業部主管"', 'content="執行長"'), ('content="Head of e-commerce"', 'content="CEO"')],
+    "執行長用 exec 應通過": [('content="電商事業部主管"', 'content="執行長"'), ('content="Head of e-commerce"', 'content="CEO"'),
+                        ('data-reader="manager"', 'data-reader="exec"')],
 }
 for name, subs in m6.items():
     h = tpl
     for a, b in subs:
+        assert a in h, (name, a)
         h = h.replace(a, b, 1)
+    if "exec" in h[:400]:   # exec 版：一頁式不能有明細表，先拿掉
+        h = re.sub(r'<section data-role="table">.*?</section>', '', h, flags=re.S)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(h)
     st = run(Path(f.name))["M6"]["status"]
     want = "pass" if name.endswith("應通過") else "fail"
     print(("ok  " if st == want else "BAD ") + name, st)
     ok &= st == want
+
+# 雙語（B）與深色（D）
+bd = {
+    "漏翻一段應不通過 B1": ('<span lang="en">Caveats</span>', '', "B1", "fail"),
+    "英文數字和中文不同應不通過 B2": ('<span lang="en">NT$186<span class="kpi-unit">M</span></span>',
+                                  '<span lang="en">NT$168<span class="kpi-unit">M</span></span>', "B2", "pass_fail"),
+    "沒有切換鈕應不通過 B3": ('data-toggle="theme"', 'data-x="theme"', "B3", "fail"),
+    "深色少一個 token 應不通過 D1": (':root[data-theme="dark"] {\n  color-scheme: dark;\n  --ink: #E8EBF0;',
+                                   ':root[data-theme="dark"] {\n  color-scheme: dark;', "D1", "fail"),
+    "淺色灰字太淡應不通過 D2": ('--muted: #646C7B;', '--muted: #9AA2B0;', "D2", "fail"),
+}
+for name, (old, new, cid, want) in bd.items():
+    assert old in tpl, name
+    h = tpl.replace(old, new, 1)
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+        f.write(h)
+    st = run(Path(f.name))[cid]["status"]
+    want = "fail" if want == "pass_fail" else want
+    print(("ok  " if st == want else "BAD ") + name, st)
+    ok &= st == want
+
+# 英文版也要跑既有檢查：英文 h1 改成主題句，H1 應不通過
+h = tpl.replace("Q3 online revenue NT$186M, up 12.4% YoY, nearly 70% from new customers</span></h1>", "Online revenue summary</span></h1>", 1)
+with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+    f.write(h)
+st = run(Path(f.name))["H1"]["status"]
+print(("ok  " if st == "fail" else "BAD ") + "英文 h1 是主題句應不通過 H1", st)
+ok &= st == "fail"
 sys.exit(0 if ok else 1)

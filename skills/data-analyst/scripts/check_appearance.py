@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""報表外觀檢查器 v0：讀最終 HTML，逐條回報 reference/appearance.md 的規則。
+"""報表外觀檢查器 v0.2：讀最終 HTML，逐條回報 reference/appearance.md 的規則。
 
 不用 LLM、不開瀏覽器、只用標準函式庫，同一份檔案永遠得到同一個結果。
+雙語報表（<html data-langs="zh-TW en-US">）會對每種語言 × 淺色／深色各跑一次，
+每項取最差的結果；另外檢查雙語成對與數字一致（B）、深色 token 與對比度（D）。
 
 用法：
   python3 check_appearance.py output.html [--doc one-pager] [--reader exec]
@@ -209,20 +211,50 @@ def px(v, base=15.0):
 
 
 # ---------------------------------------------------------------- document model
+def lang_matches(value, preset):
+    v = (value or "").strip().lower()
+    codes = [c.lower() for c in preset["lang"]]
+    return v in codes or v.split("-")[0] == codes[0].split("-")[0]
+
+
+def is_dark_rule(media, sel):
+    return ("prefers-color-scheme" in media and "dark" in media) or re.search(r"data-theme\s*=\s*['\"]?dark", sel)
+
+
+def split_vars(rules):
+    """回傳（淺色 vars、深色 vars）。列印用的規則不算。"""
+    light, dark = {}, {}
+    for media, sel, decls in rules:
+        if "print" in media:
+            continue
+        target = dark if is_dark_rule(media, sel) else (light if not media else None)
+        if target is None:
+            continue
+        for p, v in decls:
+            if p.startswith("--"):
+                target[p] = v
+    return light, dark
+
+
 class Doc:
-    def __init__(self, path, preset, brand, doc_kind=None, reader=None):
+    def __init__(self, path, preset, brand, doc_kind=None, reader=None, lang=None, theme="light",
+                 font_stack=None, exec_audiences=None):
         self.path = Path(path)
         raw = self.path.read_text(encoding="utf-8", errors="replace")
         tb = TreeBuilder()
         tb.feed(raw)
         self.raw, self.root = raw, tb.root
         self.html = next((n for n in self.root.iter() if n.tag == "html"), self.root)
-        self.preset = preset
-        self.colors = dict(preset["colors"])
+        self.preset, self.theme, self.lang = preset, theme, lang
+        if lang:
+            self._prune(preset)
+        self.colors = dict(preset["colors_dark"] if theme == "dark" else preset["colors"])
         for k in ("accent", "accent_soft"):
-            if brand.get(k):
-                self.colors[k] = brand[k]
-        self.font_stack = brand.get("font_stack") or preset["font_stack"]
+            bk = k + ("_dark" if theme == "dark" else "")
+            if brand.get(bk):
+                self.colors[k] = brand[bk]
+        self.exec_audiences = exec_audiences or preset.get("exec_audiences", [])
+        self.font_stack = brand.get("font_stack") or font_stack or preset["font_stack"]
         self.year_style = brand.get("year_style") or preset["year_style"]
         self.delta_color = brand.get("delta_color") or preset["delta_color"]
         self.doc_kind = doc_kind or self.html.attrs.get("data-doc") or "one-pager"
@@ -231,12 +263,10 @@ class Doc:
         styles = [n.get_text(skip=()) for n in self.root.iter() if n.tag == "style"]
         self.css_text = "\n".join(styles)
         self.rules = parse_css(self.css_text)
-        self.vars = {}
-        for media, sel, decls in self.rules:
-            if not media:
-                for p, v in decls:
-                    if p.startswith("--"):
-                        self.vars[p] = v
+        self.light_vars, self.dark_vars = split_vars(self.rules)
+        self.vars = dict(self.light_vars)
+        if theme == "dark":
+            self.vars.update(self.dark_vars)
         self.inline = []  # (node, [(prop, value)])
         for n in self.root.iter():
             if n.attrs.get("style"):
@@ -252,11 +282,32 @@ class Doc:
         self.footers = [n for n in self.root.iter() if n.tag == "footer"]
         self.svgs = [n for n in self.root.iter() if n.tag == "svg"]
 
+    def _prune(self, preset):
+        """只留這個語言：拿掉 lang 屬性屬於其他語言的元素（html 本身除外）。"""
+        def walk(n):
+            keep = []
+            for c in n.children:
+                if c.tag != "#text" and c.tag != "html" and c.attrs.get("lang") and not lang_matches(c.attrs["lang"], preset):
+                    continue
+                if c.tag != "#text":
+                    walk(c)
+                keep.append(c)
+            n.children = keep
+        walk(self.root)
+        code = preset["lang"][0]
+        alt_title = self.html.attrs.get("data-title-" + code.split("-")[0])
+        if alt_title and not lang_matches(self.html.attrs.get("lang", ""), preset):
+            for n in self.root.iter():
+                if n.tag == "title":
+                    n.children = [Node("#text", parent=n, text=alt_title)]
+        self.html.attrs["lang"] = code if not lang_matches(self.html.attrs.get("lang", ""), preset) \
+            else self.html.attrs["lang"]
+
     # 用到的顏色（只算「使用」，不算自訂屬性的定義）
     def used_colors(self):
         used = []
         for media, sel, decls in self.rules:
-            if sel.startswith("@"):
+            if sel.startswith("@") or "print" in media:
                 continue
             for p, v in decls:
                 if p.startswith("--"):
@@ -367,8 +418,8 @@ def check(d):
                  "無" if not ext else "、".join(sorted(set(ext)))))
     aud = next((n.attrs.get("content", "").strip() for n in d.root.iter()
                 if n.tag == "meta" and n.attrs.get("name") == "audience"), "")
-    execs = P.get("exec_audiences", [])
-    is_top = any(w in aud for w in execs) and not re.search(r"副總(?!裁)|特助|秘書", aud)
+    execs = d.exec_audiences
+    is_top = any(w in aud for w in execs) and not re.search(r"副總(?!裁)|特助|秘書|(?i:vice|assistant)", aud)
     declared = A.get("data-reader", "")
     if not aud:
         st, why = "fail", "缺 meta audience"
@@ -380,9 +431,9 @@ def check(d):
         st, why = "pass", ""
     out.append(R("M6", "讀者職稱與 data-reader", st, f"{aud or '（無）'} → {declared or '（無）'}", why))
     notes = [n for n in d.footers if "notes" in n.classes()] or d.footers
-    labels = ["資料來源", "資料期間", "產出日期", "口徑"]
+    labels = P["footer_labels"]
     ftext = "".join(n.get_text() for n in notes)
-    found = [l for l in labels if l in ftext]
+    found = [l for l in labels if l.lower() in ftext.lower()]
     ok = bool([n for n in d.footers if "notes" in n.classes()]) and len(found) == 4
     out.append(R("M5", "頁尾 notes 四項", "pass" if ok else "fail",
                  ("footer.notes" if any("notes" in n.classes() for n in d.footers) else ("footer" if d.footers else "無頁尾"))
@@ -429,12 +480,14 @@ def check(d):
     out.append(R("L2", "數量上限", "pass" if not probs else "fail", obs, "；".join(probs)))
 
     main_nodes = []
-    for t in visible_text_nodes(d, ("table", "svg", "figure", "footer", "figcaption")):
+    for t in visible_text_nodes(d, ("table", "svg", "figure", "footer", "figcaption", "nav")):
         main_nodes.append(t.text)
     body = " ".join(main_nodes)
     words = len(CJK_RE.findall(body)) + len(re.findall(r"[A-Za-z]+|\d[\d,.]*", body))
     limit = P["word_limits"]["exec_one-pager"] if (d.reader == "exec" and d.doc_kind == "one-pager") \
         else P["word_limits"][d.doc_kind]
+    if P.get("locale") == "en":
+        words = len(re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|\d[\d,.]*", body))
     out.append(R("L3", "正文字數", "pass" if words <= limit else "fail", f"{words} 字（上限 {limit}）"))
 
     # ---- Y 字體
@@ -589,28 +642,27 @@ def check(d):
     txt_body = "\n".join(t.text for t in tn_body)
 
     # ---- F 數字
-    units = []
-    for u, pat in [("億", r"億"), ("萬", r"萬元|\d\s*萬"), ("百萬", r"百萬"), ("千萬", r"千萬"), ("千元", r"千元"),
-                   ("M/K/B", r"\d(?:\.\d+)?[MKB](?![A-Za-z])"), ("million/billion", r"(?i)\b(million|billion|bn)\b")]:
+    units, bad = [], []
+    for u, pat, rule in P["money_units"]:
         if re.search(pat, txt_all):
             units.append(u)
-    bad = [u for u in units if u in ("百萬", "千萬", "M/K/B", "million/billion")]
-    if "千元" in units and d.reader != "finance":
-        bad.append("千元")
+            if rule is False or (rule == "finance" and d.reader != "finance"):
+                bad.append(u)
     out.append(R("F1", "金額單位", "pass" if not bad else "fail", "＋".join(units) or "（無）",
                  ("不允許：" + "、".join(bad)) if bad else "", cmp="observed"))
     # 只檢查「算出來的指標」：KPI、表格裡的百分比，以及正文中緊跟在指標詞後面的百分比。
     # 「約 28%」「3% 以下」和方案參數（縮減 20%）不檢查。
-    metric_words = r"(年增|年減|月增|月減|季增|季減|成長|下滑|衰退|增加|減少|占|佔|比重|率|達成|毛利)"
+    metric_words = P["metric_words"]
     dec, fw = {}, 0
     for t in tn_body:
         in_cell = any(a.tag == "td" or "kpi" in a.classes() for a in t.ancestors())
         for m in re.finditer(r"(\d+(?:\.(\d+))?)\s*([%％])", t.text):
             before, after = t.text[max(0, m.start() - 8):m.start()], t.text[m.end():m.end() + 2]
             after = t.text[m.end():m.end() + 4]
-            if re.search(r"(約|近|逾|超過|不到)\s*$", before) or re.match(r"\s*(以上|以下|以內)", after):
+            before = t.text[max(0, m.start() - 16):m.start()]
+            if re.search(P["approx_before"], before) or re.match(P["approx_after"], after):
                 continue
-            if not (in_cell or re.search(metric_words + r"[^，。；\d]{0,5}$", before)):
+            if not (in_cell or re.search(metric_words + P["metric_tail"], before)):
                 continue
             fw += m.group(3) == "％"
             k = len(m.group(2)) if m.group(2) else 0
@@ -640,11 +692,10 @@ def check(d):
     want = "西元" if d.year_style == "gregorian" else "民國"
     ok = kinds in ([want], []) if want == "西元" else kinds == ["民國"]
     out.append(R("F5", "年份格式", "pass" if ok else "fail", "＋".join(kinds) or "（無年份）", cmp="observed"))
-    iso = re.findall(r"\b20\d\d-\d\d(?:-\d\d)?\b", txt_body)
-    us = re.findall(r"\b\d{1,2}/\d{1,2}/20\d\d\b", txt_body)
-    en = re.findall(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b", txt_body)
-    out.append(R("F6", "日期格式", "pass" if not (iso or us or en) else "fail",
-                 f"ISO {len(iso)}、美式 {len(us)}、英文月份 {len(en)}", "、".join((iso + us)[:5])))
+    hits = [(label, re.findall(pat, txt_body)) for label, pat in P["date_forbid"]]
+    out.append(R("F6", "日期格式", "pass" if not any(h for _, h in hits) else "fail",
+                 "、".join(f"{label} {len(h)}" for label, h in hits),
+                 "、".join(str(x) for _, h in hits for x in h[:3])))
     marks = []
     for k, pat in (("NT$", r"NT\$"), ("US$", r"US\$"), ("新台幣", r"新(台|臺)幣"), ("美元", r"美元"),
                    ("裸 $", r"(?<![A-Z])\$\s*\d")):
@@ -653,30 +704,34 @@ def check(d):
     out.append(R("F7", "幣別寫法", "pass" if "裸 $" not in marks else "fail", "＋".join(marks) or "（無前綴）",
                  cmp="observed"))
 
-    # ---- Z 在地語言
-    punct = 0
-    for t in tn_all:
-        punct += len(re.findall(f"[{CJK}][,;:?!()]|[,;:?!()][{CJK}]", t.text))
-    quotes = len(re.findall(r"[“”‘’]", txt_all))
-    out.append(R("Z1", "全形標點", "pass" if not punct and not quotes else "fail",
-                 f"半形標點貼中文 {punct} 處、彎引號 {quotes} 處"))
-    sp = nosp = 0
-    for t in tn_all:
-        s = t.text
-        nosp += len(re.findall(f"[{CJK}][A-Za-z0-9]|[A-Za-z0-9][{CJK}]", s))
-        sp += len(re.findall(f"[{CJK}] [A-Za-z0-9]|[A-Za-z0-9] [{CJK}]", s))
-    ratio = sp / (sp + nosp) if (sp + nosp) else 1.0
-    if P["cjk_latin_space"]:
-        st = "pass" if ratio >= 0.9 else "fail"
+    # ---- Z 在地語言（只給中文預設）
+    if P.get("locale") != "zh":
+        for zid, zname in (("Z1", "全形標點"), ("Z2", "中英數間空格"), ("Z3", "無簡體字"), ("Z4", "台灣用詞")):
+            out.append(R(zid, zname, "na", f"{P['id']} 不適用"))
     else:
-        st = "pass" if ratio <= 0.1 else "fail"
-    style = "有空格" if ratio >= 0.9 else ("無空格" if ratio <= 0.1 else "混用")
-    out.append(R("Z2", "中英數間空格", st, style, f"有空格 {sp}／共 {sp + nosp} 處", cmp="observed"))
-    simp = sorted({c for c in txt_all if c in P["simplified_chars"]})
-    out.append(R("Z3", "無簡體字", "pass" if not simp else "fail", f"{len(simp)} 字" + (f"：{''.join(simp[:10])}" if simp else "")))
-    terms = [k for k in P["mainland_terms"] if k in txt_all]
-    out.append(R("Z4", "台灣用詞", "pass" if not terms else "fail", "、".join(terms) or "無對岸用詞",
-                 "；".join(f"{k}→{P['mainland_terms'][k]}" for k in terms)))
+        punct = 0
+        for t in tn_all:
+            punct += len(re.findall(f"[{CJK}][,;:?!()]|[,;:?!()][{CJK}]", t.text))
+        quotes = len(re.findall(r"[“”‘’]", txt_all))
+        out.append(R("Z1", "全形標點", "pass" if not punct and not quotes else "fail",
+                     f"半形標點貼中文 {punct} 處、彎引號 {quotes} 處"))
+        sp = nosp = 0
+        for t in tn_all:
+            s = t.text
+            nosp += len(re.findall(f"[{CJK}][A-Za-z0-9]|[A-Za-z0-9][{CJK}]", s))
+            sp += len(re.findall(f"[{CJK}] [A-Za-z0-9]|[A-Za-z0-9] [{CJK}]", s))
+        ratio = sp / (sp + nosp) if (sp + nosp) else 1.0
+        if P["cjk_latin_space"]:
+            st = "pass" if ratio >= 0.9 else "fail"
+        else:
+            st = "pass" if ratio <= 0.1 else "fail"
+        style = "有空格" if ratio >= 0.9 else ("無空格" if ratio <= 0.1 else "混用")
+        out.append(R("Z2", "中英數間空格", st, style, f"有空格 {sp}／共 {sp + nosp} 處", cmp="observed"))
+        simp = sorted({c for c in txt_all if c in P["simplified_chars"]})
+        out.append(R("Z3", "無簡體字", "pass" if not simp else "fail", f"{len(simp)} 字" + (f"：{''.join(simp[:10])}" if simp else "")))
+        terms = [k for k in P["mainland_terms"] if k in txt_all]
+        out.append(R("Z4", "台灣用詞", "pass" if not terms else "fail", "、".join(terms) or "無對岸用詞",
+                     "；".join(f"{k}→{P['mainland_terms'][k]}" for k in terms)))
 
     # ---- H 標題
     if len(h1s) != 1:
@@ -684,16 +739,22 @@ def check(d):
     else:
         core = re.sub(r"[。！？\s]+$", "", h1)
         probs = []
-        if char_len(h1) > P["h1_max_chars"]:
-            probs.append(f"{char_len(h1)} 字")
-        if not (re.search(r"\d", h1) or any(w in h1 for w in P["h1_direction_words"])):
+        hlen = len(h1) if P.get("locale") == "en" else char_len(h1)
+        if hlen > P["h1_max_chars"]:
+            probs.append(f"{hlen} 字")
+        if P.get("locale") == "en":
+            has_dir = any(re.search(r"\b" + re.escape(w), h1, re.I) for w in P["h1_direction_words"])
+        else:
+            has_dir = any(w in h1 for w in P["h1_direction_words"])
+        if not (re.search(r"\d", h1) or has_dir):
             probs.append("沒有數字或方向詞")
-        if any(core.endswith(e) for e in P["h1_topic_endings"]):
+        if any(core.lower().endswith(e.lower()) for e in P["h1_topic_endings"]):
             probs.append("主題句結尾")
         kind = "結論句" if not probs else ("主題句" if "主題句結尾" in probs or "沒有數字或方向詞" in probs else "過長")
         out.append(R("H1", "h1 是結論句", "pass" if not probs else "fail", kind, "；".join(probs) + f"｜{h1}",
                      cmp="observed"))
-    long_h2 = [re.sub(r"\s+", "", n.get_text()) for n in d.root.iter() if n.tag == "h2"]
+    long_h2 = [(re.sub(r"\s+", " ", n.get_text()).strip() if P.get("locale") == "en" else re.sub(r"\s+", "", n.get_text()))
+               for n in d.root.iter() if n.tag == "h2"]
     long_h2 = [h for h in long_h2 if len(h) > P["h2_max_chars"]]
     out.append(R("H2", "h2 長度", "pass" if not long_h2 else "warn", f"過長 {len(long_h2)} 個", "、".join(long_h2[:3])))
 
@@ -701,7 +762,7 @@ def check(d):
     if d.doc_kind == "one-pager":
         lo, hi = (3, 3) if d.reader == "exec" else ((2, 4) if d.reader == "mobile" else (3, 5))
         out.append(R("K1", "KPI 數量", "pass" if lo <= n_kpi <= hi else "fail", f"{n_kpi} 張", cmp="observed"))
-        withb = sum(1 for n in kpis if any(w in n.get_text() for w in P["kpi_basis_words"]))
+        withb = sum(1 for n in kpis if any(w.lower() in n.get_text().lower() for w in P["kpi_basis_words"]))
         out.append(R("K2", "KPI 有比較基準", "pass" if n_kpi and withb == n_kpi else "fail", f"{withb}/{n_kpi}"))
     else:
         out.append(R("K1", "KPI 數量", "na", "備忘錄不檢查"))
@@ -715,7 +776,8 @@ def check(d):
     out.append(R("G1", "內嵌 SVG 圖", "pass" if d.svgs and not canv and not libs else "fail",
                  tech.strip() or "（無圖）", cmp="observed"))
     figs = charts
-    good = sum(1 for f in figs if any(c.tag == "figcaption" and "單位" in c.get_text() for c in f.iter()))
+    good = sum(1 for f in figs if any(c.tag == "figcaption" and any(w.lower() in c.get_text().lower() for w in P["unit_words"])
+                                      for c in f.iter()))
     total = max(len(figs), len(d.svgs))
     out.append(R("G2", "figure＋圖說含單位", "pass" if figs and good == len(figs) else "fail",
                  f"{good}/{total}"))
@@ -744,16 +806,243 @@ def check(d):
     return out
 
 
+
+# ---------------------------------------------------------------- 雙語（B）與深色（D）
+MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
+MONTH_RE = re.compile(r"\b(?:(Jan)(?:uary)?|(Feb)(?:ruary)?|(Mar)(?:ch)?|(Apr)(?:il)?|(May)(?=\s+\d)|(Jun)e?|(Jul)y?|"
+                      r"(Aug)(?:ust)?|(Sep)(?:t|tember)?|(Oct)(?:ober)?|(Nov)(?:ember)?|(Dec)(?:ember)?)\b\.?")
+TOKEN_KEYS = ["accent", "accent_soft", "good", "bad", "neutral", "up", "down", "ink", "ink_2", "muted",
+              "series", "series_2", "line", "surface", "bg"]
+TEXT_TOKENS = ["ink", "ink_2", "muted", "neutral", "accent", "good", "bad", "up", "down"]
+BG_TOKENS = ["bg", "surface", "accent_soft"]
+
+
+def number_keys(text, en):
+    """抽出數字，轉成「有效數字」比對用的 key：單位（萬、億、K、M）只差 10 的次方，所以只比前 3 位有效數字。"""
+    t = text
+    if en:
+        t = MONTH_RE.sub(lambda m: f" {MONTHS[next(g for g in m.groups() if g)]} ", t)
+    else:
+        t = re.sub(r"第([一二三四])季", lambda m: f" {'一二三四'.index(m.group(1)) + 1} ", t)
+    keys = []
+    for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", t):
+        raw = m.group(0).rstrip(",").replace(",", "")
+        try:
+            v = float(raw)
+        except ValueError:
+            continue
+        if v == 0:
+            keys.append(0.0)
+            continue
+        while v >= 10:
+            v /= 10
+        while v < 1:
+            v *= 10
+        keys.append(round(v, 2))
+    return keys
+
+
+def same_numbers(a, b):
+    a, b = sorted(a), list(b)
+    left = []
+    for x in a:
+        hit = next((i for i, y in enumerate(b) if abs(x - y) <= 0.011), None)
+        if hit is None:
+            left.append(x)
+        else:
+            b.pop(hit)
+    return left, b
+
+
+def lum(rgb):
+    c = [x / 255 for x in rgb]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contrast(a, b):
+    la, lb = sorted([lum(a), lum(b)], reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def css_name(key):
+    return "--" + key.replace("_", "-")
+
+
+def check_global(d, langs, presets, brand):
+    """不分語言、主題的檢查：B1–B3 雙語，D1–D2 深色。d 是沒剪過語言的完整文件。"""
+    out = []
+    A = d.html.attrs
+    multi = len(langs) >= 2
+    pairs, orphans, wrong, unpaired = [], [], [], []
+    if multi:
+        p0, p1 = presets[langs[0]], presets[langs[1]]
+
+        def which(n):
+            v = n.attrs.get("lang")
+            if not v or n.tag == "html":
+                return None
+            return 0 if lang_matches(v, p0) else (1 if lang_matches(v, p1) else None)
+
+        def in_nav(n):
+            return any(a.tag == "nav" for a in [n, *n.ancestors()])
+
+        seen = set()
+        for parent in d.root.iter():
+            sib = [c for c in parent.children if c.tag != "#text" and which(c) is not None and not in_nav(c)]
+            allsib = [c for c in parent.children if c.tag != "#text"]
+            i = 0
+            while i < len(sib):
+                a = sib[i]
+                b = sib[i + 1] if i + 1 < len(sib) else None
+                adjacent = b is not None and allsib.index(b) == allsib.index(a) + 1
+                if b is not None and adjacent and which(b) == 1 - which(a):
+                    pairs.append((a, b) if which(a) == 0 else (b, a))
+                    i += 2
+                else:
+                    orphans.append(a.get_text().strip()[:20] or f"<{a.tag}>")
+                    i += 1
+        for n in d.root.iter():
+            k = which(n)
+            if k is None or in_nav(n):
+                continue
+            txt = n.get_text()
+            has_cjk = bool(CJK_RE.search(txt))
+            side = p0 if k == 0 else p1
+            if side.get("locale") == "zh" and re.search(r"[A-Za-z]", txt) and not has_cjk:
+                wrong.append(f"{txt.strip()[:16]}（應為中文）")
+            if side.get("locale") == "en" and has_cjk:
+                wrong.append(f"{txt.strip()[:16]}（英文段落含中文）")
+        for t in d.root.text_nodes(("style", "script", "title", "head")):
+            if any(which(a) is not None for a in t.ancestors()):
+                continue
+            s = t.text.strip()
+            if CJK_RE.search(s) or re.search(r"[a-z]{2,}", s):
+                unpaired.append(s[:16])
+        st = "pass" if pairs and not orphans and not wrong and not unpaired else "fail"
+        obs = f"{len(pairs)} 組成對、單邊 {len(orphans)}、語言錯置 {len(wrong)}、未翻譯文字 {len(unpaired)}"
+        out.append(R("B1", "雙語成對、沒有漏翻", st, obs, "；".join((orphans + wrong + unpaired)[:4])))
+        mism = []
+        for a, b in pairs:
+            la, lb = same_numbers(number_keys(a.get_text(), p0.get("locale") == "en"),
+                                  number_keys(b.get_text(), p1.get("locale") == "en"))
+            if la or lb:
+                mism.append(f"{a.get_text().strip()[:14]}｜{b.get_text().strip()[:14]}")
+        out.append(R("B2", "兩種語言的數字一致", "pass" if pairs and not mism else "fail",
+                     f"{len(pairs) - len(mism)}/{len(pairs)} 組數字相同", "；".join(mism[:4])))
+        tog = {n.attrs.get("data-toggle") for n in d.root.iter() if n.attrs.get("data-toggle")}
+        inline_js = any(n.tag == "script" and not n.attrs.get("src") and "data-lang" in n.get_text(skip=())
+                        for n in d.root.iter())
+        title_alt = all(A.get("data-title-" + presets[l]["lang"][0].split("-")[0]) for l in langs[1:])
+        miss = [x for x, ok in (("語言切換鈕", "lang" in tog), ("主題切換鈕", "theme" in tog),
+                                ("切換用的內嵌 script", inline_js), ("第二語言的 data-title", title_alt)) if not ok]
+        out.append(R("B3", "語言與主題切換", "pass" if not miss else "fail", "齊全" if not miss else "缺 " + "、".join(miss)))
+    else:
+        for bid, name in (("B1", "雙語成對、沒有漏翻"), ("B2", "兩種語言的數字一致"), ("B3", "語言與主題切換")):
+            out.append(R(bid, name, "fail", "單一語言（html 沒有 data-langs 兩種語言）"))
+
+    # D1 深色 token：兩個地方都要宣告（跟系統的 @media 與手動切換的 [data-theme="dark"]），值要等於預設
+    P = presets[langs[0]]
+    want = dict(P["colors_dark"])
+    for k in ("accent", "accent_soft"):
+        if brand.get(k + "_dark"):
+            want[k] = brand[k + "_dark"]
+    blocks = {"media": {}, "attr": {}}
+    for media, sel, decls in d.rules:
+        if "print" in media:
+            continue
+        if "prefers-color-scheme" in media and "dark" in media:
+            tgt = blocks["media"]
+        elif re.search(r"data-theme\s*=\s*['\"]?dark", sel):
+            tgt = blocks["attr"]
+        else:
+            continue
+        for p_, v in decls:
+            if p_.startswith("--"):
+                tgt[p_] = v
+    probs = []
+    for where, vars_ in blocks.items():
+        if not vars_:
+            probs.append("缺 " + ("prefers-color-scheme 深色區塊" if where == "media" else '[data-theme="dark"] 區塊'))
+            continue
+        missing = [css_name(k) for k in TOKEN_KEYS if css_name(k) not in vars_]
+        off = [css_name(k) for k in TOKEN_KEYS if css_name(k) in vars_ and
+               (to_rgb(resolve(vars_[css_name(k)], vars_)) is None or
+                dist(to_rgb(resolve(vars_[css_name(k)], vars_)), to_rgb(want[k])) > 10)]
+        if missing:
+            probs.append(f"{where} 少 {len(missing)} 個 token")
+        if off:
+            probs.append(f"{where} 值不符：{', '.join(off[:4])}")
+    cs = re.search(r"color-scheme\s*:\s*([^;}]*)", d.css_text)
+    if not cs or "dark" not in cs.group(1):
+        probs.append("沒宣告 color-scheme: light dark")
+    out.append(R("D1", "深色主題 token", "pass" if not probs else "fail", "齊全" if not probs else "；".join(probs)))
+
+    # D2 對比度：文字色對背景色都要 4.5:1 以上（WCAG AA），淺色、深色各算一次
+    worst, fails = None, []
+    for theme, vars_ in (("淺", d.light_vars), ("深", {**d.light_vars, **d.dark_vars})):
+        if theme == "深" and not d.dark_vars:
+            fails.append("沒有深色")
+            continue
+        for fg in TEXT_TOKENS:
+            for bg in BG_TOKENS:
+                a = to_rgb(resolve(vars_.get(css_name(fg), ""), vars_) or "x")
+                b = to_rgb(resolve(vars_.get(css_name(bg), ""), vars_) or "x")
+                if a is None or b is None:
+                    continue
+                r = contrast(a, b)
+                if worst is None or r < worst[0]:
+                    worst = (r, f"{theme} {fg}/{bg}")
+                if r < 4.5:
+                    fails.append(f"{theme} {fg}/{bg} {r:.2f}")
+    obs = f"最低 {worst[0]:.2f}（{worst[1]}）" if worst else "找不到顏色 token"
+    out.append(R("D2", "文字對比度 ≥ 4.5", "pass" if worst and not fails else "fail", obs, "；".join(fails[:5])))
+    return out
+
+
+RANK = {"fail": 3, "warn": 2, "pass": 1, "na": 0}
+
+
+def merge(combos):
+    """combos: [(label, results)]，同一項取最差；觀察值不同時列出各組合。"""
+    merged = []
+    for i, r0 in enumerate(combos[0][1]):
+        rs = [(lab, res[i]) for lab, res in combos]
+        st = max((r["status"] for _, r in rs), key=RANK.get)
+        obs_set = []
+        for lab, r in rs:
+            if r["observed"] not in [o for _, o in obs_set]:
+                obs_set.append((lab, r["observed"]))
+        obs = obs_set[0][1] if len(obs_set) == 1 else "｜".join(f"{lab}：{o}" for lab, o in obs_set)
+        det = "｜".join(f"{lab}：{r['detail']}" for lab, r in rs if r["status"] == st and r["detail"])
+        if len({r["detail"] for _, r in rs if r["status"] == st and r["detail"]}) == 1:
+            det = next(r["detail"] for _, r in rs if r["status"] == st and r["detail"])
+        merged.append(R(r0["id"], r0["name"], st, obs, det, cmp=r0["cmp"]))
+    return merged
+
+
 # ---------------------------------------------------------------- CLI
 def load_preset(pid):
     return json.loads((PRESET_DIR / f"{pid}.json").read_text(encoding="utf-8"))
 
 
 def run_one(path, args):
-    preset = load_preset(args.preset)
     brand = json.loads(Path(args.brand).read_text(encoding="utf-8")) if args.brand else {}
-    d = Doc(path, preset, brand, args.doc, args.reader)
-    return d, check(d)
+    probe = Doc(path, load_preset(args.preset), brand, args.doc, args.reader)
+    langs = probe.html.attrs.get("data-langs", "").split() or [args.preset]
+    presets = {l: load_preset(l) for l in langs}
+    primary = presets[langs[0]]
+    execs = sorted({w for p in presets.values() for w in p.get("exec_audiences", [])})
+    combos = []
+    multi = len(langs) >= 2
+    for l in langs:
+        for theme in (("light", "dark") if probe.dark_vars else ("light",)):
+            d = Doc(path, presets[l], brand, args.doc, args.reader, lang=l if multi else None, theme=theme,
+                    font_stack=primary["font_stack"], exec_audiences=execs)
+            label = f"{l}·{'淺' if theme == 'light' else '深'}"
+            combos.append((label, check(d)))
+    full = Doc(path, primary, brand, args.doc, args.reader)
+    return probe, merge(combos) + check_global(full, langs, presets, brand)
 
 
 ICON = {"pass": "✓", "fail": "✗", "warn": "!", "na": "–"}
