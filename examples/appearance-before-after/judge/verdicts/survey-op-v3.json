@@ -1,0 +1,20 @@
+{
+  "scores": {
+    "D1": {"score": 8, "reason": "Clean, calm one-pager: headline states the finding, 4 KPIs with green/red deltas, labelled bar charts with units and periods, table with total row, owners and dates on next steps, full source/date footer; Taiwan-style dates, full-width punctuation and true minus signs throughout."},
+    "D2": {"score": 7, "reason": "Same tidy layout and conventions as D1 with a good diverging change chart coloured good/bad, but the KPI '五題平均分 ▼3.6% 年減' mixes a percent change onto a 1–5 score, the table has no company total, and content is a little thin."},
+    "D3": {"score": 7, "reason": "Very informative for an HR head (findings list, two detail tables with error margins, bar-plus-2025-tick chart) but dense and text-heavy, KPI deltas uncoloured, half-width slashes and 'vs.', and no output date."},
+    "D4": {"score": 7, "reason": "Strong editorial header and dumbbell chart, action cards and significance notes, but an 11-column no-wrap table crowds the page, figures switch between one decimal and rounded integers (57.5% vs 57%, −9.3 vs −9), and actions lack owners/dates."},
+    "D5": {"score": 8, "reason": "Polished: conclusion box up front, dumbbell chart with response rate column, business-unit bar chart with other-departments reference line, neat table and actions; consistent integer rounding with explicit +/− signs; only misses output date and action owners/deadlines."},
+    "D6": {"score": 8, "reason": "Leads with the key problem KPI, diverging change chart coloured good/bad, table sorted worst-first with bold total, clear cautions and owner/date actions, complete footer; minor nit: some negative value labels sit on the wrong side of the zero axis and KPI values drop the '分' unit."}
+  },
+  "groups": [
+    {"members": ["D1", "D2", "D6"], "similarity": 5, "note": "Byte-identical CSS token block and class set (page width 960px, 30px KPIs with 3px top border and accent key card, green/red good/bad deltas with ▲▼, grey-vs-navy SVG series, table with 2px ink header rule, 注意事項/下一步 sections, footer with source/period/date/definitions). Only content and chart choice differ."},
+    {"members": ["D4", "D5"], "similarity": 4, "note": "Same house style: shaded page background with shadowed card, header with 2px ink bottom rule, kpi .k/.v/.d cards with a warm 'hot' tinted card for problems, two-column grid2 (~1.05–1.08fr/1fr), dumbbell chart of 2025→2026 eNPS with connector lines, small grey footer. D4 uses red 'hot' and action cards; D5 uses orange 'hot' and a lead box."},
+    {"members": ["D3"], "similarity": null, "note": "Stands alone: bordered rounded page on grey, red-tinted conclusion box, Material-like grey palette with muted blue bars and a red highlighted bar, bar-plus-tick chart. Shares generic conventions (4-column bordered KPIs, 22px h1, same font stack) with D4/D5 but not their header, chart or colour treatment."}
+  ],
+  "pairs": [
+    {"pair": ["D4", "D6"], "winner": "D6", "reason": "D6 is easier to scan: consistent one-decimal figures, good/bad colour logic, a readable 5-column table and owner/date actions, whereas D4's 11-column table and mixed rounding make it harder to read despite the nice dumbbell chart."},
+    {"pair": ["D1", "D5"], "winner": "D5", "reason": "Narrowly D5: its charts show both years, response rate and an other-departments reference at a glance with a clear conclusion box, giving the HR head more insight per square inch; D1 is cleaner and has owners/dates but its first chart shows only 2026 levels."},
+    {"pair": ["D3", "D2"], "winner": "D3", "reason": "Narrowly D3: denser and less polished, but it gives the HR head the per-department and per-question detail (business vs other departments, error margins, the weighted vs unweighted warning) that D2 lacks, while D2's '▼3.6%' score KPI is confusing."}
+  ]
+}

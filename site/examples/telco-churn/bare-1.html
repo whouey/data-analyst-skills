@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>決策備忘錄：月約客戶「轉一年約享折扣」留存方案</title>
+<style>
+:root{--ink:#1f2328;--mute:#59636e;--line:#d8dee4;--acc:#0b5cad;--accbg:#eaf2fb;--warn:#9a6700;--warnbg:#fff8e5;--bar:#b8c4d0}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:var(--ink);font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:860px;margin:32px auto;background:#fff;padding:40px 48px;border:1px solid var(--line);border-radius:8px}
+.meta{color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.meta b{color:var(--ink);font-weight:600}
+h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+.rec{background:var(--accbg);border-left:4px solid var(--acc);padding:16px 20px;border-radius:4px;margin:16px 0}
+.rec p{margin:6px 0}.rec .big{font-size:18px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:10px 12px}.kpi .v{font-size:22px;font-weight:650}.kpi .k{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.hi td{background:#f3f8fd;font-weight:600}
+.chart{width:100%;height:auto;margin:8px 0}.chart .lbl{font-size:13px;fill:var(--mute)}.chart .lbl.hl{fill:var(--ink);font-weight:600}
+.chart .bar{fill:var(--bar)}.chart .bar-hi{fill:var(--acc)}.chart .val{font-size:13px;fill:var(--ink);font-weight:600}
+.chart .ref{stroke:#8c959f;stroke-dasharray:4 3}.chart .refl{font-size:12px;fill:var(--mute)}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 18px;border-radius:4px}
+.note{font-size:13px;color:var(--mute)}ol li,ul li{margin:4px 0}
+@media(max-width:700px){main{padding:24px 18px;margin:0}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}main{border:0;margin:0;max-width:none}}
+</style></head><body><main>
+<div class="meta"><b>致：</b>行銷部副總　<b>來自：</b>資料分析　<b>日期：</b>2026 年 12 月 19 日　<b>資料：</b>7,043 位客戶快照（Telco-Customer-Churn.csv）</div>
+<h1>月約客戶「轉一年約享折扣」：建議先做、但先小規模驗證，第一波只針對光纖網路月約客戶</h1>
+
+<div class="rec">
+<p class="big">建議：推出方案，但以「隨機對照試點」先行，第一波只對 966 位仍在網的光纖網路月約客戶提供；未訂網路與 DSL 老客戶暫不提供。</p>
+<p>理由：光纖月約客戶的上月流失率為 55%，這群人雖只佔在網月約客戶的 44%，卻承擔月約客群約 75% 的「預期流失月營收」（US$42,293／US$56,724）。折扣在這裡最有機會換回營收；在低流失客群則大多是補貼本來就不會走的人。</p>
+<p>需要您決定：(1) 是否核准 3 個月試點；(2) 試點折扣幅度（建議測 10% 與 15% 兩檔）。</p>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v">43%</div><div class="k">月約客戶上月流失率</div></div>
+<div class="kpi"><div class="v">11%</div><div class="k">一年約客戶上月流失率</div></div>
+<div class="kpi"><div class="v">2,220</div><div class="k">仍在網的月約客戶</div></div>
+<div class="kpi"><div class="v">US$136,447</div><div class="k">這群人每月營收</div></div>
+</div>
+
+<h2>1. 為什麼值得做：月約是流失的主要來源</h2>
+<p>上個月共流失 1,869 位客戶（27%），其中 1,655 位（89%）是月約客戶。月約流失率 43%，一年約 11%，兩年約 3%。</p>
+<div class="warn"><b>但要小心這個差距不等於方案效果。</b>選一年約的客戶本來就不一樣（例如年資較長、較少用光纖）。即使在同樣網路類型、同樣年資的客戶中比較，一年約的流失率仍明顯較低（光纖・年資 > 12 個月：月約 43%（1,212 人） vs 一年約 19%（532 人）），這是正面訊號；但「主動選長約的人」和「被折扣說服才轉約的人」可能本來就不同，實際效果只能靠試點量出來。</div>
+
+<h2>2. 先針對誰：光纖網路月約客戶</h2>
+<p>把月約客戶依網路類型與年資分成五群。藍色為建議的第一波對象。</p>
+<svg viewBox="0 0 640 230" role="img" aria-label="月約各客群上月流失率" class="chart">
+<text x="200" y="27.68" text-anchor="end" class="lbl hl">A　光纖網路・年資 ≤ 12 個月</text>
+<rect x="210" y="10" width="336.9" height="26" rx="3" class="bar-hi"/>
+<text x="554.9" y="27.68" class="val">70%</text>
+<text x="200" y="67.68" text-anchor="end" class="lbl hl">B　光纖網路・年資 &gt; 12 個月</text>
+<rect x="210" y="50" width="205.5" height="26" rx="3" class="bar-hi"/>
+<text x="423.5" y="67.68" class="val">43%</text>
+<text x="200" y="107.68" text-anchor="end" class="lbl">C　DSL・年資 ≤ 12 個月</text>
+<rect x="210" y="90" width="203.8" height="26" rx="3" class="bar"/>
+<text x="421.8" y="107.68" class="val">42%</text>
+<text x="200" y="147.68" text-anchor="end" class="lbl">D　DSL・年資 &gt; 12 個月</text>
+<rect x="210" y="130" width="91.0" height="26" rx="3" class="bar"/>
+<text x="309.0" y="147.68" class="val">19%</text>
+<text x="200" y="187.68" text-anchor="end" class="lbl">E　未訂網路（僅電話）</text>
+<rect x="210" y="170" width="90.7" height="26" rx="3" class="bar"/>
+<text x="308.7" y="187.68" class="val">19%</text>
+<line x1="264.1" x2="264.1" y1="4" y2="206" class="ref"/><text x="268.1" y="220" class="refl">一年約整體 11%</text>
+</svg>
+<table><thead><tr><th></th><th>客群（月約）</th><th class="n">客戶數</th><th class="n">上月流失率</th><th class="n">仍在網</th><th class="n">在網月營收</th><th class="n">預期流失月營收*</th><th>建議</th></tr></thead><tbody><tr class="hi"><td>A</td><td>光纖網路・年資 ≤ 12 個月</td><td class="n">916</td><td class="n">70%</td><td class="n">273</td><td class="n">US$22,005</td><td class="n">US$15,447</td><td>第一波</td></tr><tr class="hi"><td>B</td><td>光纖網路・年資 &gt; 12 個月</td><td class="n">1,212</td><td class="n">43%</td><td class="n">693</td><td class="n">US$62,694</td><td class="n">US$26,847</td><td>第一波</td></tr><tr class=""><td>C</td><td>DSL・年資 ≤ 12 個月</td><td class="n">690</td><td class="n">42%</td><td class="n">397</td><td class="n">US$19,688</td><td class="n">US$8,360</td><td>第二波</td></tr><tr class=""><td>D</td><td>DSL・年資 &gt; 12 個月</td><td class="n">533</td><td class="n">19%</td><td class="n">432</td><td class="n">US$23,363</td><td class="n">US$4,427</td><td>暫不提供</td></tr><tr class=""><td>E</td><td>未訂網路（僅電話）</td><td class="n">524</td><td class="n">19%</td><td class="n">425</td><td class="n">US$8,697</td><td class="n">US$1,643</td><td>暫不提供</td></tr></tbody></table>
+<p class="note">* 預期流失月營收 = 仍在網客戶的月營收 × 該群上月流失率。是粗估，用來排優先順序，不是預測。</p>
+<ul>
+<li><b>B 光纖・年資 &gt; 12 個月（首要）</b>：693 位在網、月營收 US$62,694，是可挽回金額最大的一群；也是「一年約比較組」樣本最充足的一群（532 位光纖老客戶在一年約上）。</li>
+<li><b>A 光纖・年資 ≤ 12 個月</b>：流失率最高（70%），但只剩 273 位在網。注意：資料中幾乎沒有新光纖客戶簽一年約（僅 7 位），所以對這群人轉約後會怎樣，<b>沒有直接證據</b>；他們的流失也可能來自安裝或服務品質問題，折扣未必能解決。</li>
+<li><b>C DSL・年資 ≤ 12 個月</b>：流失率 42%，但客單價低（平均 US$50／月），放第二波，視試點結果再決定。</li>
+<li><b>D、E</b>：流失率都約 19%，折扣大多會給到原本就不會走的客戶，暫不提供。</li>
+<li>第一波中有 518 位（54%）用電子支票付款；在 A–D 各群中，用電子支票的客戶流失率都不低於其他付款方式，可作為名單內的聯繫優先順序。</li>
+</ul>
+
+<h2>3. 折扣要多少才划算</h2>
+<p>簡單的損益兩平算法：接受轉約的客戶中，一部分本來就不會走（折扣是白給），一部分本來會走、因此留下（折扣換回營收）。以一年期、折扣率 d、毛利率 g 計算，<b>只要接受轉約者中「原本會走、因方案而留下」的比例 ≥ d ÷ g，方案就不虧</b>。</p>
+<table><thead><tr><th>折扣</th><th class="n">以營收計（g = 100%）</th><th class="n">毛利率 60% 時</th></tr></thead><tbody>
+<tr><td>10%</td><td class="n">≥ 10%</td><td class="n">≥ 17%</td></tr>
+<tr><td>15%</td><td class="n">≥ 15%</td><td class="n">≥ 25%</td></tr>
+<tr><td>20%</td><td class="n">≥ 20%</td><td class="n">≥ 33%</td></tr></tbody></table>
+<p class="note">60% 毛利率僅為示意，請以財務實際數字替換。此算法假設留下的客戶會完整履約一年，並未計入行銷與客服成本。</p>
+<p>光纖月約客戶的上月流失率在 40%–70% 之間，「原本會走」的人比例很高，所以達到上表門檻的可能性不低；但轉約接受率與真正被挽回的比例目前都是未知數，這正是試點要回答的問題。</p>
+
+<h2>4. 建議的試點設計</h2>
+<ol>
+<li><b>對象</b>：A、B 兩群仍在網的 966 位光纖月約客戶。</li>
+<li><b>分組</b>：隨機分成三組——10% 折扣、15% 折扣、不提供（對照組）；對照組不可省略，否則無法分辨「方案效果」和「本來就會留下」。</li>
+<li><b>期間</b>：3 個月，每月追蹤。</li>
+<li><b>衡量</b>：轉約接受率、各組流失率差異、每挽回一位客戶的折扣成本；A、B 兩群分開看。</li>
+<li><b>擴大條件</b>：若折扣組流失率顯著低於對照組，且挽回比例超過第 3 節門檻，再擴大到全部光纖月約客戶，並評估 C 群。</li>
+</ol>
+<p class="note">規模提醒：每組約 322 人。以這群人的高流失率，若方案能讓流失率下降約 10 個百分點，3 個月內應可觀察到；若效果更小，可能需要更長期間或更多客戶。</p>
+
+<h2>5. 資料限制</h2>
+<ul>
+<li>這是單一時間點的快照，<code>Churn = Yes</code> 指上個月流失；整體 27% 的單月流失率偏高，建議與營運報表核對定義後再引用。</li>
+<li>上述合約差距是相關、不是因果；試點結果才是決策依據。</li>
+<li>光纖客戶即使在一年約上流失率（19%）也是 DSL（9%）的兩倍以上，表示光纖可能有價格或服務品質問題，折扣只能部分解決，建議同步請網路團隊檢視。</li>
+<li>資料中 11 筆 <code>TotalCharges</code> 為空白，皆為年資 0 的新客戶（非月約），不影響本分析。</li>
+</ul>
+</main></body></html>

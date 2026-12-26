@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-reader="manager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="audience" content="營運部經理">
+<title>建議全面保養排在 1 月，每天 02:00–06:00 作業</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --good: #2E7D32; --bad: #C8102E; --neutral: #8A93A3;
+  --up: #C8102E; --down: #2E7D32; /* 只給行情圖（data-polarity="market"） */
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.good { color: var(--good); } .bad { color: var(--bad); } .neutral { color: var(--neutral); }
+.up { color: var(--up); } .down { color: var(--down); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>建議全面保養排在 1 月，每天 02:00–06:00 作業</h1>
+<p class="lede">1 月是兩年來租借量最低的月份，2012 年每日平均 3,121 次，比 2 月少 13.9%、比 12 月少 27.9%；凌晨 02:00–06:00 的租借只占全天 1.3%。</p>
+
+<section data-role="decision" class="decision">
+  請營運部經理在 2026 年 12 月 31 日前核准方案 A：明年 1 月進行全面保養，車輛每天 02:00–06:00 下架與歸位。
+</section>
+
+<section data-role="context">
+  <h2>保養期間車隊變少，排在需求最低時影響最小</h2>
+  <p>全面保養期間，每天都有一部分車輛離開站點，可用車減少。月份決定這段期間有多少租借需求；作業時段決定下架、歸位時會碰到多少正在借車的人。</p>
+  <p>我們用 2011–2012 年的每日與每小時租借資料，比較 1 月、2 月、12 月三個淡季月份，並找出全天最清淡的 4 小時。三個方案都在凌晨作業，差別只在月份。</p>
+</section>
+
+<section data-role="options">
+  <h2>方案 A 的每日租借最少，兩年排名都相同</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>比較項目</th><th class="recommended">A 1 月</th><th>B 2 月</th><th>C 12 月</th></tr></thead>
+    <tbody>
+      <tr><td>每日平均租借（2012 年）</td><td class="num recommended">3,121 次</td><td class="num">3,556 次</td><td class="num">3,991 次</td></tr>
+      <tr data-polarity="lower-better"><td>每日租借較方案 A</td><td class="num recommended neutral">— 0.0%</td><td class="num bad">▲ 13.9%</td><td class="num bad">▲ 27.9%</td></tr>
+      <tr><td>每日平均租借（2011 年）</td><td class="num recommended">1,232 次</td><td class="num">1,722 次</td><td class="num">2,817 次</td></tr>
+      <tr><td>占全年租借（2012 年）</td><td class="num recommended">4.7%</td><td class="num">5.0%</td><td class="num">6.0%</td></tr>
+      <tr><td>02:00–06:00 每晚租借（2012 年）</td><td class="num recommended">47 次</td><td class="num">40 次</td><td class="num">57 次</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-unit">單位：次；各月份的作業時段相同，都是每天 02:00–06:00。</p>
+</section>
+
+<section data-role="evidence">
+  <h2>1 月的需求在兩年中都是全年最低</h2>
+  <figure class="chart" data-chart="bar">
+    <figcaption>2012 年 1 月每日平均 3,121 次，是全年最低
+      <span class="unit">單位：次／日；資料期間：2012/01–2012/12</span></figcaption>
+      <svg viewBox="0 0 680 230" role="img" aria-label="2012 年各月每日平均租借次數">
+      <line class="grid" x1="44" y1="200" x2="672" y2="200"/>
+      <text x="38" y="204" text-anchor="end">0</text>
+      <line class="grid" x1="44" y1="155" x2="672" y2="155"/>
+      <text x="38" y="159" text-anchor="end">2,000</text>
+      <line class="grid" x1="44" y1="110" x2="672" y2="110"/>
+      <text x="38" y="114" text-anchor="end">4,000</text>
+      <line class="grid" x1="44" y1="65" x2="672" y2="65"/>
+      <text x="38" y="69" text-anchor="end">6,000</text>
+      <line class="grid" x1="44" y1="20" x2="672" y2="20"/>
+      <text x="38" y="24" text-anchor="end">8,000</text>
+      <rect class="s-key" x="53" y="130" width="34" height="70"/>
+      <text class="label-key" x="70" y="125" text-anchor="middle">3,121</text>
+      <text x="70" y="216" text-anchor="middle">1 月</text>
+      <rect class="s-base" x="106" y="120" width="34" height="80"/>
+      <text class="label" x="123" y="115" text-anchor="middle">3,556</text>
+      <text x="123" y="216" text-anchor="middle">2 月</text>
+      <rect class="s-base" x="158" y="80" width="34" height="120"/>
+      <text class="label" x="175" y="75" text-anchor="middle">5,319</text>
+      <text x="175" y="216" text-anchor="middle">3 月</text>
+      <rect class="s-base" x="210" y="69" width="34" height="131"/>
+      <text class="label" x="227" y="64" text-anchor="middle">5,807</text>
+      <text x="227" y="216" text-anchor="middle">4 月</text>
+      <rect class="s-base" x="262" y="58" width="34" height="142"/>
+      <text class="label" x="280" y="53" text-anchor="middle">6,318</text>
+      <text x="280" y="216" text-anchor="middle">5 月</text>
+      <rect class="s-base" x="315" y="48" width="34" height="152"/>
+      <text class="label" x="332" y="43" text-anchor="middle">6,761</text>
+      <text x="332" y="216" text-anchor="middle">6 月</text>
+      <rect class="s-base" x="367" y="52" width="34" height="148"/>
+      <text class="label" x="384" y="47" text-anchor="middle">6,568</text>
+      <text x="384" y="216" text-anchor="middle">7 月</text>
+      <rect class="s-base" x="420" y="44" width="34" height="156"/>
+      <text class="label" x="437" y="39" text-anchor="middle">6,919</text>
+      <text x="437" y="216" text-anchor="middle">8 月</text>
+      <rect class="s-base" x="472" y="36" width="34" height="164"/>
+      <text class="label" x="489" y="31" text-anchor="middle">7,286</text>
+      <text x="489" y="216" text-anchor="middle">9 月</text>
+      <rect class="s-base" x="524" y="56" width="34" height="144"/>
+      <text class="label" x="541" y="51" text-anchor="middle">6,414</text>
+      <text x="541" y="216" text-anchor="middle">10 月</text>
+      <rect class="s-base" x="576" y="85" width="34" height="115"/>
+      <text class="label" x="594" y="80" text-anchor="middle">5,089</text>
+      <text x="594" y="216" text-anchor="middle">11 月</text>
+      <rect class="s-base" x="629" y="110" width="34" height="90"/>
+      <text class="label" x="646" y="105" text-anchor="middle">3,991</text>
+      <text x="646" y="216" text-anchor="middle">12 月</text>
+      <line class="axis" x1="44" y1="200" x2="672" y2="200"/>
+      </svg>
+  </figure>
+  <p>2011 年也是 1 月最低（每日 1,232 次）。系統在兩年間成長 64.9%，但淡季的排序沒有變。</p>
+
+  <h2>凌晨 02:00–06:00 只占全天租借的 1.3%</h2>
+  <figure class="chart" data-chart="bar">
+    <figcaption>凌晨四個小時合計 1.3%，平日午間 10:00–14:00 是 19.7%
+      <span class="unit">單位：%；各小時租借占全天比重，資料期間：2012/01–2012/12</span></figcaption>
+      <svg viewBox="0 0 680 230" role="img" aria-label="2012 年各小時租借占全天比重">
+      <line class="grid" x1="44" y1="200" x2="672" y2="200"/>
+      <text x="38" y="204" text-anchor="end">0</text>
+      <line class="grid" x1="44" y1="155" x2="672" y2="155"/>
+      <text x="38" y="159" text-anchor="end">3</text>
+      <line class="grid" x1="44" y1="110" x2="672" y2="110"/>
+      <text x="38" y="114" text-anchor="end">6</text>
+      <line class="grid" x1="44" y1="65" x2="672" y2="65"/>
+      <text x="38" y="69" text-anchor="end">9</text>
+      <line class="grid" x1="44" y1="20" x2="672" y2="20"/>
+      <text x="38" y="24" text-anchor="end">12</text>
+      <rect class="s-base" x="49" y="183" width="17" height="17"/>
+      <text x="57" y="216" text-anchor="middle">0</text>
+      <rect class="s-base" x="75" y="189" width="17" height="11"/>
+      <rect class="s-key" x="101" y="193" width="17" height="7"/>
+      <text class="label-key" x="109" y="188" text-anchor="middle">0.5</text>
+      <rect class="s-key" x="127" y="197" width="17" height="3"/>
+      <text class="label-key" x="136" y="192" text-anchor="middle">0.2</text>
+      <text x="136" y="216" text-anchor="middle">3</text>
+      <rect class="s-key" x="153" y="198" width="17" height="2"/>
+      <text class="label-key" x="162" y="193" text-anchor="middle">0.1</text>
+      <rect class="s-key" x="179" y="193" width="17" height="7"/>
+      <text class="label-key" x="188" y="188" text-anchor="middle">0.4</text>
+      <rect class="s-base" x="206" y="175" width="17" height="25"/>
+      <text x="214" y="216" text-anchor="middle">6</text>
+      <rect class="s-base" x="232" y="129" width="17" height="71"/>
+      <rect class="s-base" x="258" y="79" width="17" height="121"/>
+      <text class="label" x="266" y="74" text-anchor="middle">8.1</text>
+      <rect class="s-base" x="284" y="127" width="17" height="73"/>
+      <text x="293" y="216" text-anchor="middle">9</text>
+      <rect class="s-base" x="310" y="142" width="17" height="58"/>
+      <rect class="s-base" x="336" y="131" width="17" height="69"/>
+      <rect class="s-base" x="363" y="116" width="17" height="84"/>
+      <text x="371" y="216" text-anchor="middle">12</text>
+      <rect class="s-base" x="389" y="115" width="17" height="85"/>
+      <rect class="s-base" x="415" y="120" width="17" height="80"/>
+      <rect class="s-base" x="441" y="116" width="17" height="84"/>
+      <text x="450" y="216" text-anchor="middle">15</text>
+      <rect class="s-base" x="467" y="96" width="17" height="104"/>
+      <rect class="s-base" x="493" y="47" width="17" height="153"/>
+      <text class="label" x="502" y="42" text-anchor="middle">10.2</text>
+      <rect class="s-base" x="520" y="59" width="17" height="141"/>
+      <text x="528" y="216" text-anchor="middle">18</text>
+      <rect class="s-base" x="546" y="97" width="17" height="103"/>
+      <rect class="s-base" x="572" y="126" width="17" height="74"/>
+      <rect class="s-base" x="598" y="144" width="17" height="56"/>
+      <text x="607" y="216" text-anchor="middle">21</text>
+      <rect class="s-base" x="624" y="158" width="17" height="42"/>
+      <rect class="s-base" x="650" y="172" width="17" height="28"/>
+      <text x="659" y="216" text-anchor="middle">23</text>
+      <line class="axis" x1="44" y1="200" x2="672" y2="200"/>
+      </svg>
+  </figure>
+  <p>改在白天離峰作業，碰到的租借約是凌晨的 15 倍；上下班尖峰 08:00 與 17:00–18:00 一定要避開。</p>
+</section>
+
+<section data-role="risks">
+  <h2>資料已舊，夜間作業的月份差距很小</h2>
+  <ul>
+    <li>資料只到 2012 年，系統規模與騎乘習慣都已改變。排程前請用最近一年的資料重算；若 1 月不再是最低，改排最低的月份。</li>
+    <li>只看凌晨時段，2012 年 2 月每晚 40 次反而比 1 月的 47 次少。1 月的優勢來自車輛整天離站時的需求較低；若保養能在早上 6 點前全部歸位，1 月與 2 月幾乎沒有差別，可依人力安排改排 2 月。</li>
+    <li>週末凌晨 2 點仍有夜歸人潮，2012 年週末 02:00–06:00 每晚 112 次，改成 03:00–07:00 可降到 73 次。</li>
+    <li>1 月有降雪風險，2011 年 1 月 26–27 日天候惡劣時有多個小時完全沒有租借紀錄，作業排程要預留緩衝日。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>核准後的下一步</h2>
+  <ol>
+    <li>用最近一年的租借資料重算月份與時段排名 <span class="who">資料分析組，2027 年 1 月 5 日前</span></li>
+    <li>排定保養班表：平日 02:00–06:00、週末 03:00–07:00，並預留 3 天天候緩衝 <span class="who">營運部，2027 年 1 月 8 日前</span></li>
+    <li>保養期間每週追蹤租借量與借不到車的客訴 <span class="who">資料分析組，保養期間每週一</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：Capital Bikeshare 系統租借紀錄，經 Fanaee-T 與 Gama（2013）整理為 day.csv（每日）與 hour.csv（每小時），天氣資料取自 freemeteo.com</p>
+  <p>資料期間：2011 年 1 月 1 日至 2012 年 12 月 31 日，共 731 天</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：租借次數為臨時用戶加註冊會員的合計（cnt）。hour.csv 比完整的 17,544 小時少 165 小時，多在凌晨 3–4 點與天候惡劣日；各日小時合計與 day.csv 完全相符，缺漏的小時視為 0 次租借。每晚租借為 02:00–05:59 四個小時合計的每日平均；保養所需天數與每次下架車輛比例未知，本備忘錄只比較租借需求，未估算損失的租借次數。</p>
+</footer>
+</main>
+</body>
+</html>

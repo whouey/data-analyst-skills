@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決策備忘錄：明年全面車輛保養的月份與時段</title>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--bg:#ffffff;--soft:#f4f6f9;--accent:#1f5fa8;--accent-soft:#e6eef8;--warn:#9a5b00;--warn-soft:#fdf3e2;--gray:#9aa5b1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;line-height:1.7;font-size:16px}
+main{max-width:860px;margin:32px auto;background:var(--bg);padding:40px 48px;border:1px solid var(--line);border-radius:8px}
+header.memo{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:24px}
+header.memo h1{font-size:24px;margin:0 0 12px}
+dl.meta{display:grid;grid-template-columns:5em 1fr;gap:2px 12px;margin:0;font-size:14px;color:var(--muted)}
+dl.meta dt{font-weight:600;color:var(--ink)}
+dl.meta dd{margin:0}
+h2{font-size:19px;margin:32px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+.bluf{background:var(--accent-soft);border:1px solid #b9cde6;border-radius:6px;padding:18px 22px}
+.bluf p{margin:0 0 8px}.bluf p:last-child{margin:0}
+.bluf .rec{font-size:19px;font-weight:700;color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pick td{background:var(--accent-soft)}
+tr.pick td:first-child{font-weight:700;color:var(--accent)}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:3px;background:var(--accent);color:#fff;margin-left:4px;vertical-align:middle}
+.note{font-size:13px;color:var(--muted)}
+.chart{width:100%;height:auto;display:block;margin:6px 0}
+.chart .grid{stroke:#e6e9ee;stroke-width:1}
+.chart .ax{font-size:11px;fill:var(--muted)}
+.chart .s11{fill:#c5ccd5}.chart .s12{fill:#7fa3cc}
+.chart .s11.hi{fill:#8c97a4}.chart .s12.hi{fill:var(--accent)}
+.chart .lab{font-size:12px;fill:var(--accent);font-weight:700}
+.chart .lab2{font-size:12px;fill:var(--warn);font-weight:700}
+.chart .lab3{font-size:12px;fill:#5f6b7a;font-weight:700}
+.chart .band{fill:var(--accent-soft)}
+.chart .band2{fill:var(--warn-soft)}
+.chart .l12{fill:none;stroke:var(--accent);stroke-width:2.2}
+.chart .l11{fill:none;stroke:#8c97a4;stroke-width:2.2;stroke-dasharray:5 3}
+.chart .l12d{fill:var(--accent)}.chart .l11d{fill:#8c97a4}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.box h3{font-size:15px;margin:0 0 6px}
+.box ul{margin:0;padding-left:18px}
+.ask{background:var(--warn-soft);border:1px solid #efd4a6;border-radius:6px;padding:14px 18px}
+.ask ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:3px 0}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){main{padding:24px 18px;margin:0;border-radius:0}.kpis,.cols{grid-template-columns:1fr}}
+@media print{body{background:#fff}main{border:none;margin:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="memo">
+<h1>決策備忘錄：明年全面車輛保養排在哪個月、哪個時段</h1>
+<dl class="meta">
+<dt>收件</dt><dd>營運部經理</dd>
+<dt>發件</dt><dd>資料分析</dd>
+<dt>依據</dt><dd>Capital Bikeshare 2011–2012 年每日與每小時租借紀錄（共 731 天、17,379 個小時）</dd>
+<dt>需要您</dt><dd>核准方案，並確認是否接受夜間班（見文末「請您決定」）</dd>
+</dl>
+</header>
+
+<section class="bluf">
+<p class="rec">建議：保養排在 1 月，每天只在凌晨 01:00–05:00 施工，05:00 前車輛歸位；2 月留作延期緩衝。</p>
+<p>1 月是兩年來全日租借量最低的月份；凌晨 01:00–05:00 是一天中最低的 4 小時。以 2012 年 1 月計，這 4 小時平均每天只有 55 趟，占當天租借的 1.8%；整個 1 月合計約 1,700 趟，不到全年的 0.1%。若改在平日白天施工，同樣 4 小時要碰到約 9 倍的租借量。</p>
+<p>進一步可把工作集中在「隔天要上班」的凌晨（週日至週四晚間接續的凌晨）：平日凌晨每天只有約 21 趟，週末凌晨則約 117 趟。</p>
+</section>
+
+<div class="kpis">
+<div class="kpi"><div class="v">3,121 趟</div><div class="k">2012 年 1 月平均每天租借量，全年最低；9 月高峰 7,286 趟</div></div>
+<div class="kpi"><div class="v">1.8%</div><div class="k">1 月凌晨 01:00–05:00 占當天租借的比例（每天約 55 趟）</div></div>
+<div class="kpi"><div class="v">約 9 倍</div><div class="k">若改平日白天 10:00–14:00 施工，每天碰到的租借量（480 對 55 趟）</div></div>
+</div>
+
+<h2>三個方案比較</h2>
+<p>「時段內租借量」是保養期間會受影響的租借上限：實際流失量約等於這個數字乘上當時停用車輛的比例。數字以較接近明年規模的 2012 年為主，2011 年用來檢查結論是否穩定。</p>
+<table>
+<thead><tr><th>方案</th><th class="n">時段內每天租借量<br>（2012）</th><th class="n">占當天<br>租借</th><th class="n">全月合計<br>（2012）</th><th class="n">2011 年<br>同時段每天</th><th>主要考量</th></tr></thead>
+<tbody>
+<tr class="pick"><td>A｜1 月・每天凌晨 01:00–05:00 <span class="tag">建議</span></td><td class="n">55 趟</td><td class="n">1.8%</td><td class="n">1,707 趟</td><td class="n">20 趟</td><td>影響最小；全日量也最低，萬一工期拖到白天，損失仍最小。需夜間班與照明。</td></tr>
+<tr><td>B｜1 月・平日白天 10:00–14:00</td><td class="n">480 趟</td><td class="n">14.4%</td><td class="n">9,602 趟</td><td class="n">208 趟</td><td>上下班尖峰之間的低谷，可用一般班別、不必夜班；但每天碰到的量約是 A 的 9 倍，全月約 5.6 倍。</td></tr>
+<tr><td>C｜2 月・每天凌晨 01:00–05:00</td><td class="n">45 趟</td><td class="n">1.3%</td><td class="n">1,316 趟</td><td class="n">25 趟</td><td>凌晨量與 A 打平（2012 年較低、2011 年較高，每天差約 10 趟）；但 2 月全日量比 1 月高 14%（2011 年高 40%），且明年 2 月只有 28 天。適合當 A 的延期緩衝。</td></tr>
+</tbody>
+</table>
+<p class="note">B 的全月合計只算 1 月的 20 個平日；A、C 算整月每天。若保養需要把車拉回場站停用一整天以上，應看全日量：1 月平均每天 3,121 趟，2 月 3,556 趟，12 月 3,991 趟，1 月仍最低。</p>
+
+<h2>為什麼是 1 月</h2>
+<p>兩年的各月平均每日租借量都在 1 月見底，夏秋為高峰。2012 年整體比 2011 年多 65%，但月份高低順序一致，所以明年量會更大，1 月最低的結論不變。</p>
+<div class="legend"><span><i style="background:#c5ccd5"></i>2011 年</span><span><i style="background:#7fa3cc"></i>2012 年</span><span><i style="background:#1f5fa8"></i>1 月（建議月份）</span></div>
+<svg viewBox="0 0 640 260" role="img" aria-label="2011 與 2012 年各月平均每日租借量" class="chart">
+<line x1="52" x2="628" y1="220.0" y2="220.0" class="grid"/><text x="46" y="224.0" class="ax" text-anchor="end">0</text>
+<line x1="52" x2="628" y1="169.0" y2="169.0" class="grid"/><text x="46" y="173.0" class="ax" text-anchor="end">2,000</text>
+<line x1="52" x2="628" y1="118.0" y2="118.0" class="grid"/><text x="46" y="122.0" class="ax" text-anchor="end">4,000</text>
+<line x1="52" x2="628" y1="67.0" y2="67.0" class="grid"/><text x="46" y="71.0" class="ax" text-anchor="end">6,000</text>
+<line x1="52" x2="628" y1="16.0" y2="16.0" class="grid"/><text x="46" y="20.0" class="ax" text-anchor="end">8,000</text>
+<rect x="59.2" y="188.6" width="15.8" height="31.4" class="s11 hi"><title>2011 年 1 月：平均每天 1,232 趟</title></rect>
+<rect x="76.0" y="140.4" width="15.8" height="79.6" class="s12 hi"><title>2012 年 1 月：平均每天 3,121 趟</title></rect>
+<text x="76.0" y="236" class="ax" text-anchor="middle">1 月</text>
+<rect x="107.2" y="176.1" width="15.8" height="43.9" class="s11"><title>2011 年 2 月：平均每天 1,722 趟</title></rect>
+<rect x="124.0" y="129.3" width="15.8" height="90.7" class="s12"><title>2012 年 2 月：平均每天 3,556 趟</title></rect>
+<text x="124.0" y="236" class="ax" text-anchor="middle">2 月</text>
+<rect x="155.2" y="167.3" width="15.8" height="52.7" class="s11"><title>2011 年 3 月：平均每天 2,066 趟</title></rect>
+<rect x="172.0" y="84.4" width="15.8" height="135.6" class="s12"><title>2012 年 3 月：平均每天 5,319 趟</title></rect>
+<text x="172.0" y="236" class="ax" text-anchor="middle">3 月</text>
+<rect x="203.2" y="139.4" width="15.8" height="80.6" class="s11"><title>2011 年 4 月：平均每天 3,162 趟</title></rect>
+<rect x="220.0" y="71.9" width="15.8" height="148.1" class="s12"><title>2012 年 4 月：平均每天 5,807 趟</title></rect>
+<text x="220.0" y="236" class="ax" text-anchor="middle">4 月</text>
+<rect x="251.2" y="108.3" width="15.8" height="111.7" class="s11"><title>2011 年 5 月：平均每天 4,381 趟</title></rect>
+<rect x="268.0" y="58.9" width="15.8" height="161.1" class="s12"><title>2012 年 5 月：平均每天 6,318 趟</title></rect>
+<text x="268.0" y="236" class="ax" text-anchor="middle">5 月</text>
+<rect x="299.2" y="98.0" width="15.8" height="122.0" class="s11"><title>2011 年 6 月：平均每天 4,784 趟</title></rect>
+<rect x="316.0" y="47.6" width="15.8" height="172.4" class="s12"><title>2012 年 6 月：平均每天 6,761 趟</title></rect>
+<text x="316.0" y="236" class="ax" text-anchor="middle">6 月</text>
+<rect x="347.2" y="103.7" width="15.8" height="116.3" class="s11"><title>2011 年 7 月：平均每天 4,559 趟</title></rect>
+<rect x="364.0" y="52.5" width="15.8" height="167.5" class="s12"><title>2012 年 7 月：平均每天 6,568 趟</title></rect>
+<text x="364.0" y="236" class="ax" text-anchor="middle">7 月</text>
+<rect x="395.2" y="107.6" width="15.8" height="112.4" class="s11"><title>2011 年 8 月：平均每天 4,409 趟</title></rect>
+<rect x="412.0" y="43.6" width="15.8" height="176.4" class="s12"><title>2012 年 8 月：平均每天 6,919 趟</title></rect>
+<text x="412.0" y="236" class="ax" text-anchor="middle">8 月</text>
+<rect x="443.2" y="111.7" width="15.8" height="108.3" class="s11"><title>2011 年 9 月：平均每天 4,247 趟</title></rect>
+<rect x="460.0" y="34.2" width="15.8" height="185.8" class="s12"><title>2012 年 9 月：平均每天 7,286 趟</title></rect>
+<text x="460.0" y="236" class="ax" text-anchor="middle">9 月</text>
+<rect x="491.2" y="118.4" width="15.8" height="101.6" class="s11"><title>2011 年 10 月：平均每天 3,984 趟</title></rect>
+<rect x="508.0" y="56.4" width="15.8" height="163.6" class="s12"><title>2012 年 10 月：平均每天 6,414 趟</title></rect>
+<text x="508.0" y="236" class="ax" text-anchor="middle">10 月</text>
+<rect x="539.2" y="133.1" width="15.8" height="86.9" class="s11"><title>2011 年 11 月：平均每天 3,406 趟</title></rect>
+<rect x="556.0" y="90.2" width="15.8" height="129.8" class="s12"><title>2012 年 11 月：平均每天 5,089 趟</title></rect>
+<text x="556.0" y="236" class="ax" text-anchor="middle">11 月</text>
+<rect x="587.2" y="148.2" width="15.8" height="71.8" class="s11"><title>2011 年 12 月：平均每天 2,817 趟</title></rect>
+<rect x="604.0" y="118.2" width="15.8" height="101.8" class="s12"><title>2012 年 12 月：平均每天 3,991 趟</title></rect>
+<text x="604.0" y="236" class="ax" text-anchor="middle">12 月</text>
+<text x="78.0" y="134.4" class="lab" text-anchor="middle">3,121</text>
+<text x="460.0" y="28.2" class="lab2" text-anchor="middle">7,286</text>
+</svg>
+<p class="note">各月平均每日租借量（趟）。2012 年 1 月 3,121 趟，約為 9 月高峰 7,286 趟的 43%；1 月全月 96,744 趟，占 2012 年全年 2,049,576 趟的 4.7%。</p>
+
+<h2>為什麼是凌晨 01:00–05:00</h2>
+<p>平日有兩個通勤尖峰（08 時與 17–18 時），週末則集中在中午到下午。兩種日子的最低點都落在凌晨 02–05 時。05 時後平日量開始爬升（05 時 21 趟、06 時 78 趟、07 時 206 趟），所以車輛最晚要在 05:00 前歸位。</p>
+<div class="legend"><span><i style="background:#1f5fa8"></i>平日</span><span><i style="background:#8c97a4"></i>週末與假日（虛線）</span><span><i style="background:#e6eef8"></i>方案 A 時段</span><span><i style="background:#fdf3e2"></i>方案 B 時段</span></div>
+<svg viewBox="0 0 640 260" role="img" aria-label="2012 年 1 月每小時平均租借量，平日與週末" class="chart">
+<rect x="69.4" y="16" width="101.6" height="204" class="band"/>
+<text x="120.2" y="30" class="lab" text-anchor="middle">方案 A</text>
+<rect x="297.9" y="16" width="101.6" height="204" class="band2"/>
+<text x="348.7" y="30" class="lab2" text-anchor="middle">方案 B</text>
+<line x1="44" x2="628" y1="220.0" y2="220.0" class="grid"/><text x="38" y="224.0" class="ax" text-anchor="end">0</text>
+<line x1="44" x2="628" y1="152.0" y2="152.0" class="grid"/><text x="38" y="156.0" class="ax" text-anchor="end">150</text>
+<line x1="44" x2="628" y1="84.0" y2="84.0" class="grid"/><text x="38" y="88.0" class="ax" text-anchor="end">300</text>
+<line x1="44" x2="628" y1="16.0" y2="16.0" class="grid"/><text x="38" y="20.0" class="ax" text-anchor="end">450</text>
+<text x="44.0" y="236" class="ax" text-anchor="middle">00:00</text>
+<text x="120.2" y="236" class="ax" text-anchor="middle">03:00</text>
+<text x="196.3" y="236" class="ax" text-anchor="middle">06:00</text>
+<text x="272.5" y="236" class="ax" text-anchor="middle">09:00</text>
+<text x="348.7" y="236" class="ax" text-anchor="middle">12:00</text>
+<text x="424.9" y="236" class="ax" text-anchor="middle">15:00</text>
+<text x="501.0" y="236" class="ax" text-anchor="middle">18:00</text>
+<text x="577.2" y="236" class="ax" text-anchor="middle">21:00</text>
+<polyline points="44.0,211.0 69.4,215.9 94.8,217.4 120.2,218.5 145.6,218.7 171.0,210.3 196.3,184.7 221.7,126.5 247.1,32.3 272.5,126.0 297.9,173.9 323.3,172.4 348.7,159.9 374.1,156.2 399.5,165.4 424.9,157.1 450.3,126.9 475.7,47.2 501.0,61.1 526.4,105.9 551.8,141.3 577.2,161.8 602.6,178.4 628.0,194.3" class="l12"/>
+<circle cx="44.0" cy="211.0" r="2.2" class="l12d"><title>平日 00:00–01:00：平均 20 趟</title></circle>
+<circle cx="69.4" cy="215.9" r="2.2" class="l12d"><title>平日 01:00–02:00：平均 9 趟</title></circle>
+<circle cx="94.8" cy="217.4" r="2.2" class="l12d"><title>平日 02:00–03:00：平均 6 趟</title></circle>
+<circle cx="120.2" cy="218.5" r="2.2" class="l12d"><title>平日 03:00–04:00：平均 3 趟</title></circle>
+<circle cx="145.6" cy="218.7" r="2.2" class="l12d"><title>平日 04:00–05:00：平均 3 趟</title></circle>
+<circle cx="171.0" cy="210.3" r="2.2" class="l12d"><title>平日 05:00–06:00：平均 21 趟</title></circle>
+<circle cx="196.3" cy="184.7" r="2.2" class="l12d"><title>平日 06:00–07:00：平均 78 趟</title></circle>
+<circle cx="221.7" cy="126.5" r="2.2" class="l12d"><title>平日 07:00–08:00：平均 206 趟</title></circle>
+<circle cx="247.1" cy="32.3" r="2.2" class="l12d"><title>平日 08:00–09:00：平均 414 趟</title></circle>
+<circle cx="272.5" cy="126.0" r="2.2" class="l12d"><title>平日 09:00–10:00：平均 207 趟</title></circle>
+<circle cx="297.9" cy="173.9" r="2.2" class="l12d"><title>平日 10:00–11:00：平均 102 趟</title></circle>
+<circle cx="323.3" cy="172.4" r="2.2" class="l12d"><title>平日 11:00–12:00：平均 105 趟</title></circle>
+<circle cx="348.7" cy="159.9" r="2.2" class="l12d"><title>平日 12:00–13:00：平均 132 趟</title></circle>
+<circle cx="374.1" cy="156.2" r="2.2" class="l12d"><title>平日 13:00–14:00：平均 141 趟</title></circle>
+<circle cx="399.5" cy="165.4" r="2.2" class="l12d"><title>平日 14:00–15:00：平均 120 趟</title></circle>
+<circle cx="424.9" cy="157.1" r="2.2" class="l12d"><title>平日 15:00–16:00：平均 139 趟</title></circle>
+<circle cx="450.3" cy="126.9" r="2.2" class="l12d"><title>平日 16:00–17:00：平均 205 趟</title></circle>
+<circle cx="475.7" cy="47.2" r="2.2" class="l12d"><title>平日 17:00–18:00：平均 381 趟</title></circle>
+<circle cx="501.0" cy="61.1" r="2.2" class="l12d"><title>平日 18:00–19:00：平均 350 趟</title></circle>
+<circle cx="526.4" cy="105.9" r="2.2" class="l12d"><title>平日 19:00–20:00：平均 252 趟</title></circle>
+<circle cx="551.8" cy="141.3" r="2.2" class="l12d"><title>平日 20:00–21:00：平均 174 趟</title></circle>
+<circle cx="577.2" cy="161.8" r="2.2" class="l12d"><title>平日 21:00–22:00：平均 128 趟</title></circle>
+<circle cx="602.6" cy="178.4" r="2.2" class="l12d"><title>平日 22:00–23:00：平均 92 趟</title></circle>
+<circle cx="628.0" cy="194.3" r="2.2" class="l12d"><title>平日 23:00–24:00：平均 57 趟</title></circle>
+<polyline points="44.0,194.2 69.4,197.1 94.8,201.5 120.2,210.8 145.6,217.5 171.0,217.7 196.3,216.9 221.7,211.3 247.1,194.8 272.5,178.6 297.9,156.2 323.3,130.9 348.7,111.9 374.1,103.7 399.5,105.6 424.9,102.5 450.3,109.7 475.7,136.5 501.0,146.1 526.4,161.5 551.8,173.6 577.2,184.3 602.6,190.1 628.0,197.6" class="l11"/>
+<circle cx="44.0" cy="194.2" r="2.2" class="l11d"><title>週末與假日 00:00–01:00：平均 57 趟</title></circle>
+<circle cx="69.4" cy="197.1" r="2.2" class="l11d"><title>週末與假日 01:00–02:00：平均 50 趟</title></circle>
+<circle cx="94.8" cy="201.5" r="2.2" class="l11d"><title>週末與假日 02:00–03:00：平均 41 趟</title></circle>
+<circle cx="120.2" cy="210.8" r="2.2" class="l11d"><title>週末與假日 03:00–04:00：平均 20 趟</title></circle>
+<circle cx="145.6" cy="217.5" r="2.2" class="l11d"><title>週末與假日 04:00–05:00：平均 6 趟</title></circle>
+<circle cx="171.0" cy="217.7" r="2.2" class="l11d"><title>週末與假日 05:00–06:00：平均 5 趟</title></circle>
+<circle cx="196.3" cy="216.9" r="2.2" class="l11d"><title>週末與假日 06:00–07:00：平均 7 趟</title></circle>
+<circle cx="221.7" cy="211.3" r="2.2" class="l11d"><title>週末與假日 07:00–08:00：平均 19 趟</title></circle>
+<circle cx="247.1" cy="194.8" r="2.2" class="l11d"><title>週末與假日 08:00–09:00：平均 56 趟</title></circle>
+<circle cx="272.5" cy="178.6" r="2.2" class="l11d"><title>週末與假日 09:00–10:00：平均 91 趟</title></circle>
+<circle cx="297.9" cy="156.2" r="2.2" class="l11d"><title>週末與假日 10:00–11:00：平均 141 趟</title></circle>
+<circle cx="323.3" cy="130.9" r="2.2" class="l11d"><title>週末與假日 11:00–12:00：平均 197 趟</title></circle>
+<circle cx="348.7" cy="111.9" r="2.2" class="l11d"><title>週末與假日 12:00–13:00：平均 238 趟</title></circle>
+<circle cx="374.1" cy="103.7" r="2.2" class="l11d"><title>週末與假日 13:00–14:00：平均 257 趟</title></circle>
+<circle cx="399.5" cy="105.6" r="2.2" class="l11d"><title>週末與假日 14:00–15:00：平均 252 趟</title></circle>
+<circle cx="424.9" cy="102.5" r="2.2" class="l11d"><title>週末與假日 15:00–16:00：平均 259 趟</title></circle>
+<circle cx="450.3" cy="109.7" r="2.2" class="l11d"><title>週末與假日 16:00–17:00：平均 243 趟</title></circle>
+<circle cx="475.7" cy="136.5" r="2.2" class="l11d"><title>週末與假日 17:00–18:00：平均 184 趟</title></circle>
+<circle cx="501.0" cy="146.1" r="2.2" class="l11d"><title>週末與假日 18:00–19:00：平均 163 趟</title></circle>
+<circle cx="526.4" cy="161.5" r="2.2" class="l11d"><title>週末與假日 19:00–20:00：平均 129 趟</title></circle>
+<circle cx="551.8" cy="173.6" r="2.2" class="l11d"><title>週末與假日 20:00–21:00：平均 102 趟</title></circle>
+<circle cx="577.2" cy="184.3" r="2.2" class="l11d"><title>週末與假日 21:00–22:00：平均 79 趟</title></circle>
+<circle cx="602.6" cy="190.1" r="2.2" class="l11d"><title>週末與假日 22:00–23:00：平均 66 趟</title></circle>
+<circle cx="628.0" cy="197.6" r="2.2" class="l11d"><title>週末與假日 23:00–24:00：平均 49 趟</title></circle>
+<text x="253.1" y="36.3" class="lab">平日 08 時 414</text>
+<text x="374.1" y="95.7" class="lab3" text-anchor="middle">週末午後 約 250</text>
+</svg>
+<p class="note">2012 年 1 月每小時平均租借量（趟）。週末凌晨 00–02 時仍有 40–57 趟（前一晚外出的回程），比平日凌晨高；因此若工期允許，優先排在平日凌晨。</p>
+
+<h2>前提與風險</h2>
+<div class="cols">
+<div class="box"><h3>這份分析成立的前提</h3>
+<ul>
+<li>保養期間車輛停用，流失的租借大致與該時段原本的租借量成正比。</li>
+<li>明年的月份與時段型態與 2011–2012 年相同；兩年的排序一致，支持這點。</li>
+<li>租借紀錄反映的是「已發生」的租借，車不夠時沒租到的需求看不到。</li>
+</ul></div>
+<div class="box"><h3>需要注意的風險</h3>
+<ul>
+<li><b>天候</b>：1 月夜間低溫、可能降雪，會拖慢戶外施工。建議 2 月整月保留為緩衝。</li>
+<li><b>特殊活動</b>（資料外資訊，請再確認）：總統就職典禮每四年一次在 1 月舉行（若明年指 2013 年，為 1 月 21 日），當天及前後市區人潮與交通管制不同，排程時宜避開；其他大型活動也請與行事曆核對。</li>
+<li><b>量會成長</b>：2012 年比 2011 年多 65%，明年絕對數字可能更高；本文的趟數應視為下限參考，方案間的相對差距較可靠。</li>
+</ul></div>
+</div>
+
+<h2>請您決定</h2>
+<div class="ask">
+<ol>
+<li><b>是否接受夜間班？</b>接受 → 採方案 A；不接受 → 採方案 B，但每天受影響的租借量約為 A 的 9 倍。</li>
+<li><b>工期需要幾晚？</b>1 月約有 20 個平日凌晨、11 個週末與假日凌晨。若 20 晚做得完，只排平日凌晨；做不完再加週末凌晨，最後才延到 2 月。</li>
+</ol>
+</div>
+
+<footer>
+<p><b>方法附註</b>：hour.csv 中有 165 個小時沒有紀錄，判斷為當小時零租借，已補 0 後再計算平均（未補 0 時凌晨平均會略為高估）。另有少數日子資料不全或租借極低（如 2012 年 10 月 29–30 日颶風 Sandy、2011 年 1 月 18、26、27 日），未刪除，對 1 月結論影響不大：2012 年 1 月無此類日子。每日與每小時檔案的總數逐日核對一致。「平日」依資料中 workingday 欄位，即非週末也非國定假日。</p>
+<p>資料來源：Fanaee-T, H. &amp; Gama, J. (2013), Bike Sharing Dataset, Capital Bikeshare system data。</p>
+</footer>
+</main>
+</body>
+</html>

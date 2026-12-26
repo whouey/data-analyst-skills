@@ -1,0 +1,19 @@
+{
+  "scores": {
+    "D1": {"score": 8, "reason": "Headline states the decision, highlighted ask with a dated deadline (12/24, weekday), A/B/C table with the recommended column tinted, three titled SVG charts with unit and period lines, red-up/green-down, 億元/萬元 units, source and method footer; only gap is no 致/日期 memo header at the top."},
+    "D2": {"score": 8, "reason": "Same clean system as D1: action headline, dated ask, option table with a 'when do we know' row, two captioned charts, explicit stop-loss, Taiwan colour and unit conventions (億元/萬元, 年減 wording), tidy footer; also lacks a memo header block."},
+    "D3": {"score": 7, "reason": "Formal 受文/日期/資料 header, a clear 'needs your decision' box, neutral navy/grey palette that avoids the red/green trap, consistent true minus signs, good store table and decision rules; denser and longer, uses 百萬元 rather than 億/萬, plainer visual hierarchy."},
+    "D4": {"score": 6, "reason": "Good memo header and BLUF box, but the H1 is a two-line paragraph, negatives are red and positives green (opposite of Taiwan's red-up convention), the accent colour is red throughout, and minus signs mix − and hyphen; tables in 萬元 are readable."},
+    "D5": {"score": 6, "reason": "Solid content and an inline memo header, but three competing box styles (gold BLUF, blue ask, red chart), red used for declines against Taiwan convention, hyphen vs true minus mixed, 百萬元 units and 佔/占 inconsistency; title is generic rather than the conclusion."},
+    "D6": {"score": 8, "reason": "Same polished system as D1/D2: conclusion as title, dated ask, option table with the recommended column highlighted, two captioned charts with units and periods, cost-of-waiting and counter-evidence sections, clean footer; no memo header block."}
+  },
+  "groups": [
+    {"members": ["D1", "D2", "D6"], "similarity": 5, "note": "Identical CSS token block and component classes (page/lede/decision/recommended/figure.chart/footer.notes), same navy accent, grey series, red-up/green-down, same section order: title, lede, decision box, option table, charts, risk, next steps, footer."},
+    {"members": ["D3", "D4", "D5"], "similarity": 2, "note": "Loosely the same hand-written memo idiom (white sheet of about 780-820px on an off-white background, .meta header, .note, td.n numeric columns, KPI .v/.l tiles, print rule, one inline SVG line chart), but palettes differ: D3 navy/grey, D4 red accent with red/green deltas, D5 gold and blue callouts with a red series. D3 and D4 are closest (same flex meta header and left-bordered h2); D5 uses underlined h2s."}
+  ],
+  "pairs": [
+    {"pair": ["D5", "D1"], "winner": "D1", "reason": "D1 puts the decision in the title and a single highlighted ask, compares options side by side, shows three captioned charts and follows Taiwan red-up colouring and 億/萬 units; D5 is more cluttered, with competing callouts and red-for-down colouring."},
+    {"pair": ["D6", "D4"], "winner": "D6", "reason": "D6 is shorter and more scannable, with a concise conclusion title, a dated ask, a highlighted option table and Taiwan-correct colours; D4's paragraph-length H1 and red-negative/green-positive styling read worse for a Taiwanese executive."},
+    {"pair": ["D2", "D3"], "winner": "D2", "reason": "Both are clear, but D2 leads with a dated ask, a scannable option table with a when-will-we-know row, two captioned charts and a stop-loss, in 億/萬 units; D3 is a formal, denser text memo with only one chart."}
+  ]
+}

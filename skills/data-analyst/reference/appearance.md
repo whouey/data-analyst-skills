@@ -1,0 +1,197 @@
+# 報表外觀規範 v0
+
+適用：一頁式摘要（`one-pager`）與決策備忘錄（`decision-memo`）兩種單檔 HTML。
+目的：同一份資料、同一個問題，不論跑幾次，產出的長相都一樣，而且每一條都能用 `scripts/check_appearance.py` 自動檢查。
+
+規則分兩級：**必須**（檢查器判 fail）和**建議**（判 warn）。每條規則有編號，檢查器回報同一個編號。
+
+## 0. 怎麼用
+
+1. 決定四個參數，寫在 `<html>` 上：
+
+   ```html
+   <html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="exec">
+   ```
+
+   | 參數 | 值 | 預設 |
+   |---|---|---|
+   | `data-doc` | `one-pager`、`decision-memo` | 必填 |
+   | `data-preset` | `zh-TW`（目前唯一） | `zh-TW` |
+   | `data-reader` | `exec`、`manager`、`mobile`、`finance`（見第 10 節） | `manager` |
+   | 讀者 | `<meta name="audience" content="人資長">`，寫實際的職稱 | 必填 |
+   | 品牌檔 | `brand.json`（見第 11 節） | 無 |
+
+2. 從 `templates/one-pager.html` 或 `templates/decision-memo.html` 開始寫，不要從空白頁開始。範本已經內嵌 `tokens.css`，只換內容，不改 CSS。
+3. 語言與在地格式照 `reference/presets/zh-TW.md`。
+4. 交付前跑 `python3 scripts/check_appearance.py output.html`，fail 全部修掉；warn 可以保留，但要在注意事項說明理由。最多改三輪。
+
+## 1. 文件骨架（M）
+
+- **M1 必須**：`<html lang>` 與 preset 一致（zh-TW 用 `zh-Hant-TW`）。
+- **M2 必須**：有 `<meta name="viewport" content="width=device-width, initial-scale=1">` 和 `<title>`；`<title>` 與 h1 相同。
+- **M3 必須**：`<html>` 上有 `data-doc`、`data-preset`、`data-reader`。
+- **M4 必須**：單一檔案，不載外部 CSS、字型或 JS（無網路也要能開、能印）。
+- **M6 必須**：`<head>` 裡有 `<meta name="audience">`，寫讀者職稱；`data-reader` 要和職稱相符（見第 10 節）：董事長、執行長這一級才用 `exec`，其他主管用 `manager`。
+- **M5 必須**：頁尾 `<footer class="notes">` 依序寫：資料來源、資料期間、產出日期、口徑說明（指標定義、排除項目），需要時加「註 1」「註 2」對應正文的上標。
+
+## 2. 版面順序與數量（L）
+
+每個區塊用 `<section data-role="…">` 標示，檢查器依此判斷順序。
+
+**一頁式摘要**（順序固定）：
+
+| 順序 | data-role | 內容 | 數量 |
+|---|---|---|---|
+| 1 | （h1 + `p.lede`） | 結論句標題，下面 1 到 2 句補充 | 1 |
+| 2 | `kpis` | KPI 卡 | 3 到 5 張（exec 固定 3 張） |
+| 3 | `charts` | 圖 | 1 到 3 張 |
+| 4 | `table` | 明細表（可省略） | 0 到 1 張，最多 8 列 |
+| 5 | `caveats` | 注意事項 | 0 到 3 點 |
+| 6 | `actions` | 下一步 | 1 到 3 點，每點有動詞、負責角色、時間 |
+
+**決策備忘錄**（順序固定）：
+
+| 順序 | data-role | 內容 |
+|---|---|---|
+| 1 | （h1 + `p.lede`） | h1 就是建議（BLUF），例如「建議採方案 B：……」 |
+| 2 | `decision` | 一句決策請求：誰、在什麼日期前、核准什麼 |
+| 3 | `context` | 背景（SCQA），最多 3 段 |
+| 4 | `options` | 方案比較表，2 到 3 個方案，建議方案那一欄用 `class="recommended"` |
+| 5 | `evidence` | 證據，每段一張圖或一個數字，最多 4 張圖 |
+| 6 | `risks` | 風險與反證，至少 1 點 |
+| 7 | `actions` | 核准後的下一步 |
+
+- **L1 必須**：data-role 順序符合上表。
+- **L2 必須**：數量在上表範圍內。
+- **L3 必須**：一頁式摘要正文 600 字以內（exec 350 字）；決策備忘錄 1,200 字以內。字數算 CJK 字元加英數詞，不含表格、圖和頁尾。
+
+## 3. 格線與間距
+
+- 版心寬度：一頁式摘要 960px，決策備忘錄 760px（約一行 40 個中文字），置中。
+- 間距只用 4、8、12、16、24、32、48 px（`--sp-1` 到 `--sp-7`）。
+- 一頁式摘要的 KPI 用 12 欄格線：3 張各佔 4 欄、4 張各佔 3 欄、5 張用 `repeat(5, 1fr)`。
+- 圖兩張以上時並排，各佔一半；三張時第一張滿寬。
+
+## 4. 字體與字級（Y）
+
+- **Y1 必須**：字體堆疊用 preset 指定的值（zh-TW 見 preset），只宣告一次在 `body`。
+- **Y2 必須**：正文行高至少 1.6（中文 1.75），標題 1.35。
+- **Y3 必須**：字級只用這 6 級：
+
+  | token | 用途 | px |
+  |---|---|---|
+  | `--fs-kpi` | KPI 數值 | 30 |
+  | `--fs-h1` | h1 | 26 |
+  | `--fs-h2` | h2、決策請求 | 18 |
+  | `--fs-body` | 正文、表格 | 15 |
+  | `--fs-small` | 說明、圖說、KPI 標籤 | 13 |
+  | `--fs-tiny` | 頁尾、軸標籤 | 12 |
+
+- **Y4 必須**：中文不用斜體（`<i>`、`<em>`、`font-style: italic` 都不用）；強調用粗體或強調色。
+- **Y5 必須**：數字用 `font-variant-numeric: tabular-nums`，表格數字靠右。
+
+## 5. 顏色（P）
+
+只有一個強調色，其餘是灰階和兩個好壞色。所有顏色都從 `tokens.css` 的變數取，不寫死色碼。
+
+| token | 預設值 | 用途 |
+|---|---|---|
+| `--accent` | `#1F4E79` | 強調色：結論提到的系列、建議方案、決策請求框的邊線 |
+| `--accent-soft` | `#E8EEF5` | 強調色的底色 |
+| `--good` / `--bad` / `--neutral` | `#2E7D32` `#C8102E` `#8A93A3` | 增減對生意是好是壞（第 5.1 節） |
+| `--up` / `--down` | 依 preset | 只給股價、匯率這類行情圖（zh-TW 紅漲綠跌） |
+| `--ink` `--ink-2` `--muted` | `#1A1D23` `#4A5160` `#8A93A3` | 文字三階 |
+| `--series` `--series-2` | `#B8C0CC` `#D5DAE1` | 圖表非強調系列 |
+| `--line` `--surface` `--bg` | `#E3E6EB` `#F6F7F9` `#FFFFFF` | 線、底、背景 |
+
+- **P1 必須**：CSS 與 SVG 裡的每個顏色都在上表，或是純灰（RGB 三值相差 12 以內）。
+- **P2 必須**：強調色等於 `--accent`（或品牌檔的值），全文件只有這一個非灰、非好壞色的顏色。
+- **P3 必須**：增減用 `.good`、`.bad`、`.neutral` 三個 class 上色，顏色等於上表。
+
+### 5.1 依好壞上色（P4）
+
+顏色說的是「這個變化對生意是好是壞」，不是數字變大還是變小；漲跌方向交給 ▲▼ 符號。
+
+1. 每個帶增減的指標都要宣告**極性**，寫在 KPI 卡、表格列或圖的 `figure` 上：
+   - `data-polarity="higher-better"`：越高越好，例如營收、毛利、eNPS、準時率
+   - `data-polarity="lower-better"`：越低越好，例如成本、流失率、客訴、延遲件數
+   - `data-polarity="neutral"`：沒有好壞，例如人數、占比的變化，一律用 `.neutral`
+   - `data-polarity="market"`：股價、匯率、指數這類行情，才用 `.up`／`.down`（zh-TW 紅漲綠跌）
+2. 上色規則：`higher-better` 上升是 `.good`、下降是 `.bad`；`lower-better` 反過來；持平用 `.neutral`。
+3. 圖表的增減長條用 `s-good`／`s-bad`（行情圖才用 `s-up`／`s-down`），所在的 `figure` 也要宣告極性。
+
+- **P4 必須**：每個增減值都找得到極性宣告，而且 class 和「方向 × 極性」一致；非行情的圖不用 `s-up`／`s-down`。
+
+## 6. 數字（F）
+
+一般規則（各 preset 再細化單位與符號）：
+
+- **F1 必須**：同一份文件的金額只用 preset 允許的單位；同一張表、同一張圖只用一種單位，並寫在表頭或圖說（「單位：億元」）。
+- **F2 必須**：百分比一律一位小數（13.4%）；百分比之間的差用「個百分點」。
+- **F3 必須**：一萬以上的整數用千分位（12,345）；年份不加。
+- **F4 必須**：增減在 KPI 與表格用符號（`+2.7%`、`−1.5%` 或 ▲▼，依 preset），在正文用文字（年增 2.7%、年減 1.5%）。
+- 有效位數：KPI 數值 3 位有效數字（3.94 億元）；正文同一數字和 KPI 寫法一致。
+
+## 7. 標題（H）
+
+- **H1 必須**：全文件只有一個 h1，是一句結論，不是主題。zh-TW 30 字以內，含數字或方向詞（成長、下滑、持平、建議……），不能以「摘要、報告、分析、概況、簡報」結尾。
+- **H2 建議**：每個 h2 也是結論句（行動標題），24 字以內。只讀 h1 和 h2 就能串成完整論點。
+- 不用表情符號、不用全大寫英文、不加「重點一：」這類編號前綴。
+
+## 8. KPI 卡（K）
+
+```html
+<div class="kpi" data-polarity="higher-better">
+  <div class="kpi-label">11 月營收</div>
+  <div class="kpi-value">3.94<span class="kpi-unit">億元</span></div>
+  <div class="kpi-delta good">▲ 2.7% <span class="kpi-basis">年增</span></div>
+</div>
+```
+
+- **K1 必須**：數量 3 到 5 張（exec 固定 3 張），一列排完。
+- **K2 必須**：每張都有比較基準（年增、月增、較預算、較目標、達成率），不能只有數字。
+- 標籤 10 字以內；單位放在數值後、字級小一級；比較基準寫在增減值後面。
+
+## 9. 圖表（G）
+
+- **G1 必須**：圖是內嵌 `<svg>`（可由 ECharts 伺服器端算繪成 SVG 後貼入），不用 `<canvas>`、不載 CDN 圖表庫。
+- **G2 必須**：每張圖包在 `<figure class="chart" data-chart="bar|line|bar-h|waterfall|dot">` 裡，有 `<figcaption>`：第一行是結論句，第二行 `<span class="unit">單位：…；資料期間：…</span>`。
+- **G3 必須**：每張圖最多一個強調系列，用 `--accent`；其他系列用 `--series`、`--series-2`。增減的長條可以改用好壞色（`s-good`／`s-bad`），此時不再用強調色。
+- **G4 必須**：長條圖數值軸從 0 開始；折線不從 0 時，軸上第一個刻度旁標「≈」並在圖說註明。
+- **G5 建議**：不用圓餅、3D、雙軸；類別超過 7 個時排序並合併為「其他」。
+- 樣式：格線只留水平線，`--line`、1px；軸標籤 `--muted`、12px；直接在線尾或長條上標數值，盡量不用圖例；長條間距是長條寬度的一半。
+
+## 10. 讀者情境（data-reader）
+
+| 值 | 誰 | 調整 |
+|---|---|---|
+| `exec` | 只有董事長、執行長這一級：董事長、副董事長、董事會、執行長、總經理、CEO | KPI 固定 3 張；一頁式摘要 350 字以內；不出現技術詞（SQL、欄位名）；明細表省略 |
+| `manager` | 其他所有主管（預設），包括副總、營運長、財務長、人資長、部門主管 | 照一般規則 |
+| `mobile` | 在手機上看 | 版心 420px；KPI 兩欄；圖最多 2 張且全寬；表格最多 4 欄 |
+| `finance` | 財會、稽核 | 表格可用千元單位（依 preset）；負數用括號；差異欄標「有利／不利」；百分比可兩位小數 |
+
+## 11. 品牌與公司覆寫
+
+公司或個人在 `brand.json` 覆寫 token，優先順序：preset ＜ brand.json ＜ 單份文件的 `data-*` 參數。
+
+```json
+{
+  "name": "Acme 公司",
+  "accent": "#0B6E4F",
+  "accent_soft": "#E6F2EE",
+  "font_stack": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+  "delta_color": "sentiment",
+  "year_style": "gregorian",
+  "logo_text": "ACME"
+}
+```
+
+- 只能覆寫上面這些鍵；`delta_color` 預設 `sentiment`（依好壞，好綠壞紅），也可設 `direction`（不看好壞，一律紅漲綠跌）或 `neutral`（增減全用 `--ink-2`，只靠 ▲▼）。
+- agent 把品牌值寫進範本 `:root` 最後一段 `/* brand */`，不改其他 CSS。
+- 檢查器用 `--brand brand.json` 讀同一份檔案。
+
+## 12. 列印與手機（R）
+
+- **R1 必須**：`@page { size: A4 portrait; margin: 14mm; }`；一頁式摘要印出來是一頁 A4 直式。
+- **R2 必須**：`@media print` 拿掉陰影與背景色、`figure`、`.kpi`、`tr` 不跨頁斷開。
+- **R3 必須**：`@media (max-width: 600px)` KPI 改兩欄、圖改全寬、表格外包 `.table-wrap` 可橫向捲動。

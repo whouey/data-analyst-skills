@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install generator dependencies
+        run: pip install pandas numpy pyyaml beautifulsoup4
+      - name: Checker tests
+        run: python3 skills/data-analyst/scripts/test_check_appearance.py
+      - name: Scorer self-check
+        run: python3 evals/tests/check_scorer.py
+      - name: Eval data regenerates to the recorded hash
+        run: |
+          for c in evals/cases/*/; do python3 "$c/generate.py"; done
+          python3 - <<'PY'
+          import hashlib, pathlib, re
+          for case in sorted(pathlib.Path("evals/cases").iterdir()):
+              want = re.search(r"data_sha256: (\w+)", (case / "answer.yaml").read_text()).group(1)
+              got = hashlib.sha256((case / "data.csv").read_bytes()).hexdigest()
+              assert got == want, f"{case.name}: {got} != {want}"
+              print("ok", case.name)
+          PY

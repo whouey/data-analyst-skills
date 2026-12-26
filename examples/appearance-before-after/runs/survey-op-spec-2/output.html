@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="exec">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全公司 eNPS 實際持平，業務部重挫至 −55.1</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --up: #C8102E; --down: #2E7D32; --flat: #8A93A3;
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>全公司 eNPS 實際持平，業務部重挫至 −55.1</h1>
+<p class="lede">依各部門人數加權，2026 年全公司 eNPS 為 −9.3，只比 2025 年改善 1.1 分。未加權數字從 −10.4 升到 −5.5，看似明顯改善，主因是最不滿的業務部回覆率從 81.7% 降到 57.5%，被計入的人變少。</p>
+
+<section data-role="kpis" class="kpis" style="--kpi-n: 3">
+  <div class="kpi">
+    <div class="kpi-label">全公司 eNPS</div>
+    <div class="kpi-value">−9.3</div>
+    <div class="kpi-delta up">▲ 1.1<span class="kpi-basis">較去年</span></div>
+  </div>
+  <div class="kpi is-key">
+    <div class="kpi-label">業務部 eNPS</div>
+    <div class="kpi-value">−55.1</div>
+    <div class="kpi-delta down">▼ 28.5<span class="kpi-basis">較去年</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">業務部回覆率</div>
+    <div class="kpi-value">57.5<span class="kpi-unit">%</span></div>
+    <div class="kpi-delta down">▼ 24.2 個百分點<span class="kpi-basis">較去年</span></div>
+  </div>
+</section>
+
+<section data-role="charts" class="charts">
+  <figure class="chart" data-chart="dot">
+    <figcaption>業務部 eNPS 大跌，其餘四部門合計轉正
+      <span class="unit">單位：eNPS（−100 到 +100）；淺灰點為 2025 年，深色點為 2026 年；資料期間：2025–2026 年調查</span></figcaption>
+    <svg viewBox="0 0 440 250" role="img" aria-label="各部門 2025 與 2026 年 eNPS">
+      <line class="grid" x1="100.0" y1="16" x2="100.0" y2="214"/>
+      <line class="grid" x1="206.7" y1="16" x2="206.7" y2="214"/>
+      <line class="grid" x1="420.0" y1="16" x2="420.0" y2="214"/>
+      <line class="axis" x1="313.3" y1="16" x2="313.3" y2="214"/>
+      <text x="100.0" y="232" text-anchor="middle">−60.0</text>
+      <text x="206.7" y="232" text-anchor="middle">−30.0</text>
+      <text x="313.3" y="232" text-anchor="middle">0</text>
+      <text x="420.0" y="232" text-anchor="middle">+30.0</text>
+      <text class="label" x="90" y="40" text-anchor="end">研發部</text>
+      <line class="s-base-2" x1="313.3" y1="36" x2="381.2" y2="36" stroke-width="2"/>
+      <circle class="s-base-2" cx="313.3" cy="36" r="5"/>
+      <circle class="s-base" cx="381.2" cy="36" r="6"/>
+      <text class="label" x="391.2" y="40" text-anchor="start">+19.1</text>
+      <text class="label" x="90" y="80" text-anchor="end">行政部</text>
+      <line class="s-base-2" x1="224.4" y1="76" x2="324.4" y2="76" stroke-width="2"/>
+      <circle class="s-base-2" cx="224.4" cy="76" r="5"/>
+      <circle class="s-base" cx="324.4" cy="76" r="6"/>
+      <text class="label" x="334.4" y="80" text-anchor="start">+3.1</text>
+      <text class="label" x="90" y="120" text-anchor="end">客服部</text>
+      <line class="s-base-2" x1="303.6" y1="116" x2="313.3" y2="116" stroke-width="2"/>
+      <circle class="s-base-2" cx="303.6" cy="116" r="5"/>
+      <circle class="s-base" cx="313.3" cy="116" r="6"/>
+      <text class="label" x="323.3" y="120" text-anchor="start">0.0</text>
+      <text class="label" x="90" y="160" text-anchor="end">行銷部</text>
+      <line class="s-base-2" x1="287.3" y1="156" x2="252.6" y2="156" stroke-width="2"/>
+      <circle class="s-base-2" cx="287.3" cy="156" r="5"/>
+      <circle class="s-base" cx="252.6" cy="156" r="6"/>
+      <text class="label" x="242.6" y="160" text-anchor="end">−17.1</text>
+      <text class="label-key" x="90" y="200" text-anchor="end">業務部</text>
+      <line class="s-base-2" x1="219.0" y1="196" x2="117.5" y2="196" stroke-width="2"/>
+      <circle class="s-base-2" cx="219.0" cy="196" r="5"/>
+      <circle class="s-key" cx="117.5" cy="196" r="6"/>
+      <text class="label-key" x="229.0" y="200" text-anchor="start">−55.1</text>
+      </svg>
+  </figure>
+  <figure class="chart" data-chart="bar">
+    <figcaption>業務部五題全降，薪酬福利降最多
+      <span class="unit">單位：分（1–5 分平均）；淺灰為 2025 年，深藍為 2026 年；資料期間：2025–2026 年調查</span></figcaption>
+    <svg viewBox="0 0 440 220" role="img" aria-label="業務部五題平均分數 2025 與 2026 年">
+      <line class="grid" x1="40" y1="20" x2="430" y2="20"/>
+      <line class="grid" x1="40" y1="100" x2="430" y2="100"/>
+      <line class="axis" x1="40" y1="180" x2="430" y2="180"/>
+      <text x="32" y="24" text-anchor="end">5</text>
+      <text x="32" y="104" text-anchor="end">2.5</text>
+      <text x="32" y="184" text-anchor="end">0</text>
+      <rect class="s-base-2" x="58" y="61.6" width="24" height="118.4"/>
+      <rect class="s-key" x="86" y="83.0" width="24" height="97.0"/>
+      <text class="label" x="70" y="55.6" text-anchor="middle">3.70</text>
+      <text class="label-key" x="98" y="77.0" text-anchor="middle">3.03</text>
+      <text x="84" y="200" text-anchor="middle">工作內容</text>
+      <rect class="s-base-2" x="134" y="65.1" width="24" height="114.9"/>
+      <rect class="s-key" x="162" y="96.5" width="24" height="83.5"/>
+      <text class="label" x="146" y="59.1" text-anchor="middle">3.59</text>
+      <text class="label-key" x="174" y="90.5" text-anchor="middle">2.61</text>
+      <text x="160" y="200" text-anchor="middle">薪酬福利</text>
+      <rect class="s-base-2" x="210" y="61.9" width="24" height="118.1"/>
+      <rect class="s-key" x="238" y="86.9" width="24" height="93.1"/>
+      <text class="label" x="222" y="55.9" text-anchor="middle">3.69</text>
+      <text class="label-key" x="250" y="80.9" text-anchor="middle">2.91</text>
+      <text x="236" y="200" text-anchor="middle">主管支持</text>
+      <rect class="s-base-2" x="286" y="56.8" width="24" height="123.2"/>
+      <rect class="s-key" x="314" y="74.4" width="24" height="105.6"/>
+      <text class="label" x="298" y="50.8" text-anchor="middle">3.85</text>
+      <text class="label-key" x="326" y="68.4" text-anchor="middle">3.30</text>
+      <text x="312" y="200" text-anchor="middle">團隊合作</text>
+      <rect class="s-base-2" x="362" y="74.1" width="24" height="105.9"/>
+      <rect class="s-key" x="390" y="92.0" width="24" height="88.0"/>
+      <text class="label" x="374" y="68.1" text-anchor="middle">3.31</text>
+      <text class="label-key" x="402" y="86.0" text-anchor="middle">2.75</text>
+      <text x="388" y="200" text-anchor="middle">升遷發展</text>
+      </svg>
+  </figure>
+</section>
+
+<section data-role="caveats">
+  <h2>注意事項</h2>
+  <ul>
+    <li>業務部有 51 人未回覆，看法未知；若未回覆者更不滿，業務部與全公司的實際分數會更低。</li>
+    <li>其餘四部門合計 eNPS 從 −4.7 升到 +6.9，但行政部只有 32 人回覆，1 人改變答案就影響約 3 分。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>下一步</h2>
+  <ol>
+    <li>訪談業務部主管與同仁，釐清薪酬福利與主管支持評分下滑的原因 <span class="who">人資長與業務部主管，2027 年 1 月 31 日前</span></li>
+    <li>盤點業務部 2026 年獎金與薪酬制度的變動 <span class="who">薪酬福利組，2027 年 1 月 15 日前</span></li>
+    <li>往後全公司 eNPS 一律依部門人數加權呈報，並同時公布各部門回覆率 <span class="who">人資分析組，2027 年調查起</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：員工滿意度調查逐筆回覆（2025、2026 年）、各部門人數表</p>
+  <p>資料期間：2025 年與 2026 年年度調查</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：eNPS 為推薦者（9–10 分）比例減批評者（0–6 分）比例，範圍 −100 到 +100；全公司 eNPS 為各部門 eNPS 依部門人數加權平均；回覆率為回覆數除以部門人數；題目分數為 1–5 分平均。兩年共 721 筆回覆，未排除任何一筆。</p>
+</footer>
+</main>
+</body>
+</html>

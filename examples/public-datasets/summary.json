@@ -1,0 +1,358 @@
+[
+ {
+  "id": "telco-churn",
+  "name": "電信客戶流失",
+  "doc": "decision-memo",
+  "reader": "manager",
+  "arms": {
+   "bare": {
+    "runs": [
+     {
+      "pass": 16,
+      "applicable": 34,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y1",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F4",
+       "H1",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 16,
+      "visible_applicable": 29
+     },
+     {
+      "pass": 14,
+      "applicable": 34,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y1",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F4",
+       "F7",
+       "H1",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 14,
+      "visible_applicable": 29
+     }
+    ],
+    "differ": 5,
+    "total": 36
+   },
+   "spec": {
+    "runs": [
+     {
+      "pass": 33,
+      "applicable": 33,
+      "fails": [],
+      "visible_pass": 28,
+      "visible_applicable": 28
+     },
+     {
+      "pass": 33,
+      "applicable": 33,
+      "fails": [],
+      "visible_pass": 28,
+      "visible_applicable": 28
+     }
+    ],
+    "differ": 0,
+    "total": 36
+   }
+  }
+ },
+ {
+  "id": "online-retail",
+  "name": "線上零售年度摘要",
+  "doc": "one-pager",
+  "reader": "exec",
+  "arms": {
+   "bare": {
+    "runs": [
+     {
+      "pass": 12,
+      "applicable": 36,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y1",
+       "Y2",
+       "Y3",
+       "Y5",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F1",
+       "F2",
+       "F4",
+       "Z2",
+       "H1",
+       "K1",
+       "K2",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 12,
+      "visible_applicable": 31
+     },
+     {
+      "pass": 15,
+      "applicable": 36,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y1",
+       "Y2",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F3",
+       "H1",
+       "K1",
+       "K2",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 15,
+      "visible_applicable": 31
+     }
+    ],
+    "differ": 7,
+    "total": 36
+   },
+   "spec": {
+    "runs": [
+     {
+      "pass": 36,
+      "applicable": 36,
+      "fails": [],
+      "visible_pass": 31,
+      "visible_applicable": 31
+     },
+     {
+      "pass": 36,
+      "applicable": 36,
+      "fails": [],
+      "visible_pass": 31,
+      "visible_applicable": 31
+     }
+    ],
+    "differ": 0,
+    "total": 36
+   }
+  }
+ },
+ {
+  "id": "bike-sharing",
+  "name": "共享單車保養排程",
+  "doc": "decision-memo",
+  "reader": "manager",
+  "arms": {
+   "bare": {
+    "runs": [
+     {
+      "pass": 17,
+      "applicable": 34,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y1",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F4",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 17,
+      "visible_applicable": 29
+     },
+     {
+      "pass": 17,
+      "applicable": 34,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "Y1",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F4",
+       "H1",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 17,
+      "visible_applicable": 29
+     }
+    ],
+    "differ": 5,
+    "total": 36
+   },
+   "spec": {
+    "runs": [
+     {
+      "pass": 33,
+      "applicable": 33,
+      "fails": [],
+      "visible_pass": 28,
+      "visible_applicable": 28
+     },
+     {
+      "pass": 33,
+      "applicable": 33,
+      "fails": [],
+      "visible_pass": 28,
+      "visible_applicable": 28
+     }
+    ],
+    "differ": 0,
+    "total": 36
+   }
+  }
+ },
+ {
+  "id": "tw-tourism",
+  "name": "觀光遊憩據點遊客",
+  "doc": "one-pager",
+  "reader": "manager",
+  "arms": {
+   "bare": {
+    "runs": [
+     {
+      "pass": 16,
+      "applicable": 36,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y2",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F4",
+       "Z1",
+       "H1",
+       "K2",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 16,
+      "visible_applicable": 31
+     },
+     {
+      "pass": 16,
+      "applicable": 36,
+      "fails": [
+       "M2",
+       "M3",
+       "M6",
+       "M5",
+       "L1",
+       "L2",
+       "L3",
+       "Y2",
+       "Y3",
+       "P1",
+       "P2",
+       "P3",
+       "P4",
+       "F2",
+       "F4",
+       "Z1",
+       "H1",
+       "K2",
+       "G2",
+       "G3"
+      ],
+      "visible_pass": 16,
+      "visible_applicable": 31
+     }
+    ],
+    "differ": 4,
+    "total": 36
+   },
+   "spec": {
+    "runs": [
+     {
+      "pass": 36,
+      "applicable": 36,
+      "fails": [],
+      "visible_pass": 31,
+      "visible_applicable": 31
+     },
+     {
+      "pass": 36,
+      "applicable": 36,
+      "fails": [],
+      "visible_pass": 31,
+      "visible_applicable": 31
+     }
+    ],
+    "differ": 0,
+    "total": 36
+   }
+  }
+ }
+]

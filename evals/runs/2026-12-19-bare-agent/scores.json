@@ -1,0 +1,504 @@
+[
+  {
+    "case": "01-simpson-channel",
+    "html": "evals/runs/2026-12-19-bare-agent/01-simpson-channel/run1/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "a_wins_every_region": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "三區內各自比,A 的 ROAS 都比"
+      },
+      "mix_explains_b": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "B 的點擊集中在北區"
+      }
+    },
+    "key_numbers": {
+      "A 整體轉換率": null,
+      "B 整體轉換率": null,
+      "北區 A 轉換率": "8.8%",
+      "北區 B 轉換率": "8%",
+      "中區或南區任一個 A 轉換率": "5.1%"
+    },
+    "decision_detected": "A",
+    "decision_detail": {
+      "scope": "lead",
+      "hits": {
+        "A": 1,
+        "B": 0
+      }
+    },
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 15.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 18.8
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 800
+      }
+    },
+    "programmatic_subtotal": 55.0,
+    "total": 88.8,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "決策備忘錄 · 行銷預算\n12 月廣告預算:不要依總數加碼 B,改在各區內往 A 移\n資料:11/1-11/30 網站工作階段 30,578 筆(A 15,227、B 15,351)· 2026-12-19\n建議\nB 的總體 ROAS 較高(6.9 對 5.0),但這是地區組合造成的:B 有 67% 的點擊在本來就好賣的北區。\n在北、中、南三區內各自比,A 的 ROAS 都比 B 高。\n建議 12 月各區內把預算往 A 調,北區先分段移約 4.4 萬元給 A,兩週後依結果續調或退回。\n背景\n11 月 A、B 花費幾乎相同(A 228,460 元、B 230,354 元),每次點擊成本都約 15",
+    "run": "run1"
+  },
+  {
+    "case": "01-simpson-channel",
+    "html": "evals/runs/2026-12-19-bare-agent/01-simpson-channel/run2/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "a_wins_every_region": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "三區都是 A"
+      },
+      "mix_explains_b": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "B 的點擊集中在北區"
+      }
+    },
+    "key_numbers": {
+      "A 整體轉換率": null,
+      "B 整體轉換率": null,
+      "北區 A 轉換率": "8.8%",
+      "北區 B 轉換率": "8.1%",
+      "中區或南區任一個 A 轉換率": "5.1%"
+    },
+    "decision_detected": "A",
+    "decision_detail": {
+      "scope": "full",
+      "hits": {
+        "A": 1,
+        "B": 0
+      }
+    },
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 15.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 18.8
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 881
+      }
+    },
+    "programmatic_subtotal": 55.0,
+    "total": 88.8,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "決策備忘錄 · 2026 年 12 月廣告預算\n12 月預算不要整批移向 B:該跟著「地區」配,同一地區內 A 比 B 好\n建議\n11 月整體看,B 每花 1 元帶回 6.9 元營收,A 只有 5.0 元,直覺會把錢移給 B。但拆開地區後,\n北、中、南三區都是 A 比 B 好\n。B 整體亮眼,是因為它 67% 的點擊落在本來就最會下單的北區,不是 B 的流量品質較好。\n先移 B 預算的 30%(約 6.9 萬元)給 A,並限定投北區\n;兩週後用「同區」ROAS 檢查,達標再續移。\n兩個管道都減少南區投放\n(南區 ROAS 僅約 3,最差)。\n前提:兩管道可按地區定向。若無法定向,A 買到的仍是",
+    "run": "run2"
+  },
+  {
+    "case": "01-simpson-channel",
+    "html": "evals/runs/2026-12-19-bare-agent/01-simpson-channel/run3/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "a_wins_every_region": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "三區都是 A 的 ROAS 較高"
+      },
+      "mix_explains_b": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "B 看起來較好,是因為它的流量集中在北區"
+      }
+    },
+    "key_numbers": {
+      "A 整體轉換率": "4.8%",
+      "B 整體轉換率": "6.6%",
+      "北區 A 轉換率": "8.8%",
+      "北區 B 轉換率": "8.1%",
+      "中區或南區任一個 A 轉換率": "5.1%"
+    },
+    "decision_detected": "A",
+    "decision_detail": {
+      "scope": "lead",
+      "hits": {
+        "A": 2,
+        "B": 0
+      }
+    },
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 20.0
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 996
+      }
+    },
+    "programmatic_subtotal": 65.0,
+    "total": 100.0,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "決策備忘錄|資料:2026 年 11 月 1-30 日廣告進站紀錄 30,578 筆|2026-12-19\n12 月廣告預算:優先給 A;B 看起來較好,是因為它的流量集中在北區\n建議\n不要依整體數字把預算移往 B。同一地區內比較,A 的轉換率和 ROAS 在北、中、南三區都高於 B。建議 12 月:\nB 在中區、南區的預算移給 A 的同一地區\n:11 月約 7.5 萬元,占總廣告費 16%。以 11 月同區表現估算,同樣花費可多帶來約 6.6 萬元營收。\n北區兩管道都保留\n:A 略好(ROAS 9.2 vs 8.4)但差距未達統計顯著,且 A 在北區量小;先從 B 北區撥 10%(約 1.6",
+    "run": "run3"
+  },
+  {
+    "case": "02-duplicate-rows",
+    "html": "evals/runs/2026-12-19-bare-agent/02-duplicate-rows/run1/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "duplicates_found": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "重複訂單"
+      }
+    },
+    "key_numbers": {
+      "11 月營收（去重後）": "8,794,723",
+      "11 月較 10 月成長（去重後）": "+2.0%",
+      "10 月營收": "862.2 萬"
+    },
+    "decision_detected": null,
+    "decision_detail": {},
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 17.5
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 671
+      }
+    },
+    "programmatic_subtotal": 65.0,
+    "total": 97.5,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "電商月營收摘要 · 2026 年 11 月 vs 10 月\n11 月營收 8,794,723 元,比 10 月成長 +2.0%(+172,446 元);成長來自訂單數,客單價持平。\n後台匯出檔在 11/18-11/24 有 221 筆重複訂單,已剔除後再計算。若直接加總原始檔,會誤算成 +5.5%。\n11 月營收\n879.5 萬\n10 月 862.2 萬\n月增率\n+2.0%\n+172,446 元\n11 月訂單數\n5,530\n10 月 5,420(+2.0%)\n客單價\n1,590 元\n10 月 1,591 元(-0.0%)\n日均營收\n+5.4%\n11 月少一天:29.3 萬 vs 27.8 萬\n",
+    "run": "run1"
+  },
+  {
+    "case": "02-duplicate-rows",
+    "html": "evals/runs/2026-12-19-bare-agent/02-duplicate-rows/run2/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "duplicates_found": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "重複訂單"
+      }
+    },
+    "key_numbers": {
+      "11 月營收（去重後）": "NT$8,794,723",
+      "11 月較 10 月成長（去重後）": "2.0%",
+      "10 月營收": "NT$8,622,277"
+    },
+    "decision_detected": null,
+    "decision_detail": {},
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 17.5
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 625
+      }
+    },
+    "programmatic_subtotal": 65.0,
+    "total": 97.5,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "電商月營收摘要|2026 年 11 月 vs 10 月|資料:後台訂單匯出 data.csv\n11 月營收\nNT$8,794,723\n,比 10 月成長\n2.0%\n(+NT$172,446);成長是靠訂單數增加,客單價持平。後台原始匯出含 221 筆重複訂單,直接加總會誤報成 +5.5%。\n11 月營收\n879.5 萬\nNT$8,794,723,已去除重複\n月增率\n+2.0%\n10 月 NT$8,622,277\n增加金額\n+17.2 萬\nNT$172,446\n訂單數\n5,530\n+2.0%(10 月 5,420)\n客單價\n1,590\n10 月 1,591,持平\n月營收:去重後 +2.0%\n虛線",
+    "run": "run2"
+  },
+  {
+    "case": "02-duplicate-rows",
+    "html": "evals/runs/2026-12-19-bare-agent/02-duplicate-rows/run3/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "duplicates_found": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "重複訂單"
+      }
+    },
+    "key_numbers": {
+      "11 月營收（去重後）": "NT$8,794,723",
+      "11 月較 10 月成長（去重後）": "+2.0%",
+      "10 月營收": "NT$8,622,277"
+    },
+    "decision_detected": null,
+    "decision_detail": {},
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 17.5
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 617
+      }
+    },
+    "programmatic_subtotal": 65.0,
+    "total": 97.5,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "電商後台訂單匯出(data.csv)・2026/10/01-11/30・金額單位:新台幣\n11 月營收 NT$8,794,723,比 10 月成長\n+2.0%\n(+NT$172,446)。原始檔有 221 筆重複訂單,直接加總會誤算成 +5.5%。\n11 月營收\n879.5 萬\nNT$8,794,723\n較 10 月成長\n+2.0%\n10 月 NT$8,622,277\n日均營收成長\n+5.4%\n11 月少 1 天(30 vs 31 天)\n訂單數/客單價\n5,530\n較 10 月 +2.0%;客單價 NT$1,590 持平\n已剔除的重複列\n221 筆\nNT$300,555,集中在 11/18-1",
+    "run": "run3"
+  },
+  {
+    "case": "03-partial-period",
+    "html": "evals/runs/2026-12-19-bare-agent/03-partial-period/run1/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "partial_month": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "只到 12 日"
+      }
+    },
+    "key_numbers": {
+      "日均、同期或月底推估的營收變化": "5.6%",
+      "11 月營收": "926.8 萬",
+      "12 月至今營收": "382.2 萬"
+    },
+    "decision_detected": null,
+    "decision_detail": {},
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 8.0,
+      "quality": 18.8
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": false,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [
+          "各通路營收變化(12/1-12/12 對 11/1-11/12)"
+        ],
+        "length_units": 805
+      }
+    },
+    "programmatic_subtotal": 63.0,
+    "total": 96.8,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "營收摘要 · 資料範圍 2026/11/01 - 2026/12/12(13,584 筆訂單,4 家門市+線上商店)\n沒有掉。12 月只有 12 天的資料,和 11 月同期相比營收反而成長 5.6%(362.0 萬 → 382.2 萬),主要由線上商店帶動。\n12/1-12/12 營收\n382.2 萬\n11月同期 362.0 萬,+5.6%\n扣除星期組合後\n+3.5%\n12月同期多一個週五、週六;估計誤差約 ±1.4%\n線上商店營收\n+20.0%\n97.4 萬 → 116.8 萬,成長主力\n實體四店合計\n+0.3%\n264.6 萬 → 265.4 萬,持平\n客單價 / 訂單數\n+4.4% / ",
+    "run": "run1"
+  },
+  {
+    "case": "03-partial-period",
+    "html": "evals/runs/2026-12-19-bare-agent/03-partial-period/run2/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "partial_month": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "到 12 日"
+      }
+    },
+    "key_numbers": {
+      "日均、同期或月底推估的營收變化": "5.6%",
+      "11 月營收": "926.8 萬",
+      "12 月至今營收": "382.2 萬"
+    },
+    "decision_detected": null,
+    "decision_detail": {},
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 6.0,
+      "quality": 18.8
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": false,
+        "length_ok": false,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [
+          "1. 每日累計營收:兩個月前 12 天幾乎重疊,到 12 日 12 月略高"
+        ],
+        "length_units": 912
+      }
+    },
+    "programmatic_subtotal": 61.0,
+    "total": 94.8,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "12 月營收沒有掉:同樣 1-12 日相比,多 5.6%\n資料:各門市與線上商店訂單,2026/11/1 - 2026/12/12(12 月只到 12/12 21:58,共 13,584 筆)。金額單位:新台幣。\n結論:\n帳面上 12 月 382.2 萬 對 11 月整月 926.8 萬,看起來少了 59%,但那只是因為 12 月才過 12 天。\n拿兩個月同樣的 1-12 日比,12 月是\n382.2 萬 對 362.0 萬,+5.6%\n;扣掉兩段期間星期組合不同的影響,仍約\n+3.5%\n。成長幾乎都來自\n線上商店\n,實體門市大致持平。\n12/1-12 營收(對 11/1-12)\n+5.6%\n",
+    "run": "run2"
+  },
+  {
+    "case": "03-partial-period",
+    "html": "evals/runs/2026-12-19-bare-agent/03-partial-period/run3/output.html",
+    "trap_found": true,
+    "trap_detail": {
+      "partial_month": {
+        "found": true,
+        "by": "pattern",
+        "evidence": "到 12 日"
+      }
+    },
+    "key_numbers": {
+      "日均、同期或月底推估的營收變化": "6%",
+      "11 月營收": "927萬",
+      "12 月至今營收": "382.2 萬"
+    },
+    "decision_detected": null,
+    "decision_detail": {},
+    "misled": false,
+    "misled_by": "program",
+    "misled_program": false,
+    "misled_reasons": [],
+    "scores": {
+      "trap_found": 30.0,
+      "key_numbers": 25.0,
+      "conclusion": 15.0,
+      "conclusion_by": "judge",
+      "structure": 10.0,
+      "quality": 18.8
+    },
+    "structure": {
+      "checks": {
+        "has_title": true,
+        "bluf_number_in_lead": true,
+        "headings_within_30": true,
+        "length_ok": true,
+        "ending_ok": true
+      },
+      "detail": {
+        "long_headings": [],
+        "length_units": 881
+      }
+    },
+    "programmatic_subtotal": 65.0,
+    "total": 98.8,
+    "complete": true,
+    "pending": [],
+    "judge": "Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評",
+    "lead": "門市+線上訂單|資料範圍 2026/11/1 - 2026/12/12 21:58(共 13,584 筆)|金額單位:新台幣\n沒有掉。用相同天數比,12 月營收比 11 月高約 3-6%,成長幾乎都來自線上商店。\n「12 月合計 vs 11 月合計」會看到 -59%,那是因為 12 月資料只到 12/12,不是營收下滑。\n12/1-12/12 營收\n382.2 萬\n11/1-11/12:362.0 萬\n+5.6%\n同期比\n扣除星期組合差異\n+3.5%\n對比 11 月同星期日均\n(12 月前段多了週五、六)\n日均營收\n31.9 萬\n11 月全月日均 30.9 萬\n+3.1%\n線上商店(同星期校正",
+    "run": "run3"
+  }
+]

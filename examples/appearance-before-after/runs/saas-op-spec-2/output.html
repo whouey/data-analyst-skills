@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="exec">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 月 MRR 幾乎零成長，主因東南亞 Starter 流失暴增</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --up: #C8102E; --down: #2E7D32; --flat: #8A93A3;
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>11 月 MRR 幾乎零成長，主因東南亞 Starter 流失暴增</h1>
+<p class="lede">11 月 MRR 763 萬元，只比 10 月多 3,410 元，今年前 10 個月平均每月多約 6 萬元。東南亞 Starter 自 8 月起流失加速，11 月流失 30 家，流失金額是 1–7 月平均的 3.4 倍。</p>
+
+<section data-role="kpis" class="kpis" style="--kpi-n: 3">
+  <div class="kpi">
+    <div class="kpi-label">11 月 MRR</div>
+    <div class="kpi-value">763<span class="kpi-unit">萬元</span></div>
+    <div class="kpi-delta up">▲ 9.9%<span class="kpi-basis">年增</span></div>
+  </div>
+  <div class="kpi is-key">
+    <div class="kpi-label">MRR 流失率</div>
+    <div class="kpi-value">1.8<span class="kpi-unit">%</span></div>
+    <div class="kpi-delta up">▲ 0.5 個百分點<span class="kpi-basis">較去年</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">付費客戶數</div>
+    <div class="kpi-value">2,572<span class="kpi-unit">家</span></div>
+    <div class="kpi-delta down">▼ 0.2%<span class="kpi-basis">較上月</span></div>
+  </div>
+</section>
+
+<section data-role="charts" class="charts">
+  <figure class="chart" data-chart="bar">
+    <figcaption>11 月 MRR 淨增加降到近一年最低
+      <span class="unit">單位：萬元；資料期間：2025/12–2026/11</span></figcaption>
+    <svg viewBox="0 0 440 220" role="img" aria-label="近 12 個月每月 MRR 淨增加">
+<line class="axis" x1="44" y1="180" x2="430" y2="180"/>
+<text x="36" y="184" text-anchor="end">0</text>
+<line class="grid" x1="44" y1="100" x2="430" y2="100"/>
+<text x="36" y="104" text-anchor="end">4</text>
+<line class="grid" x1="44" y1="20" x2="430" y2="20"/>
+<text x="36" y="24" text-anchor="end">8</text>
+<rect class="s-base" x="49.4" y="38.3" width="21.4" height="141.7"/>
+<text class="label" x="60.1" y="32.3" text-anchor="middle">7.1</text>
+<text x="60.1" y="200" text-anchor="middle">2025/12</text>
+<rect class="s-base" x="81.5" y="48.3" width="21.4" height="131.7"/>
+<text class="label" x="92.2" y="42.3" text-anchor="middle">6.6</text>
+<rect class="s-base" x="113.7" y="57.9" width="21.4" height="122.1"/>
+<text class="label" x="124.4" y="51.9" text-anchor="middle">6.1</text>
+<rect class="s-base" x="145.9" y="74.4" width="21.4" height="105.6"/>
+<text class="label" x="156.6" y="68.4" text-anchor="middle">5.3</text>
+<text x="156.6" y="200" text-anchor="middle">3 月</text>
+<rect class="s-base" x="178.0" y="53.3" width="21.4" height="126.7"/>
+<text class="label" x="188.8" y="47.3" text-anchor="middle">6.3</text>
+<rect class="s-base" x="210.2" y="40.6" width="21.4" height="139.4"/>
+<text class="label" x="220.9" y="34.6" text-anchor="middle">7.0</text>
+<rect class="s-base" x="242.4" y="60.6" width="21.4" height="119.4"/>
+<text class="label" x="253.1" y="54.6" text-anchor="middle">6.0</text>
+<text x="253.1" y="200" text-anchor="middle">6 月</text>
+<rect class="s-base" x="274.5" y="57.3" width="21.4" height="122.7"/>
+<text class="label" x="285.2" y="51.3" text-anchor="middle">6.1</text>
+<rect class="s-base" x="306.7" y="87.2" width="21.4" height="92.8"/>
+<text class="label" x="317.4" y="81.2" text-anchor="middle">4.6</text>
+<rect class="s-base" x="338.9" y="38.2" width="21.4" height="141.8"/>
+<text class="label" x="349.6" y="32.2" text-anchor="middle">7.1</text>
+<text x="349.6" y="200" text-anchor="middle">9 月</text>
+<rect class="s-base" x="371.0" y="52.3" width="21.4" height="127.7"/>
+<text class="label" x="381.7" y="46.3" text-anchor="middle">6.4</text>
+<rect class="s-key" x="403.2" y="173.2" width="21.4" height="6.8"/>
+<text class="label-key" x="413.9" y="167.2" text-anchor="middle">0.3</text>
+<text x="413.9" y="200" text-anchor="middle">11 月</text>
+</svg>
+  </figure>
+  <figure class="chart" data-chart="line">
+    <figcaption>只有東南亞 Starter 的流失率從 8 月起攀升
+      <span class="unit">單位：%（當月流失客戶 ÷ 上月底客戶）；資料期間：2026/01–2026/11</span></figcaption>
+    <svg viewBox="0 0 440 220" role="img" aria-label="Starter 方案各地區月客戶流失率">
+<line class="axis" x1="44" y1="180" x2="360" y2="180"/>
+<text x="36" y="184" text-anchor="end">0</text>
+<line class="grid" x1="44" y1="100" x2="360" y2="100"/>
+<text x="36" y="104" text-anchor="end">5</text>
+<line class="grid" x1="44" y1="20" x2="360" y2="20"/>
+<text x="36" y="24" text-anchor="end">10</text>
+<polyline class="line s-base-2" points="44.0,140.2 75.6,147.0 107.2,144.0 138.8,144.2 170.4,147.7 202.0,148.3 233.6,142.3 265.2,145.9 296.8,143.4 328.4,143.8 360.0,147.5"/>
+<polyline class="line s-base" points="44.0,144.0 75.6,140.5 107.2,140.5 138.8,149.0 170.4,144.1 202.0,149.4 233.6,146.0 265.2,147.8 296.8,144.4 328.4,146.3 360.0,141.5"/>
+<polyline class="line-key s-key" points="44.0,145.3 75.6,141.4 107.2,146.2 138.8,138.1 170.4,138.7 202.0,147.3 233.6,147.7 265.2,100.2 296.8,82.5 328.4,58.9 360.0,48.9"/>
+<text class="label-key" x="368" y="52.9">東南亞 8.2</text>
+<text class="label" x="368" y="139.5">台灣 2.4</text>
+<text class="label" x="368" y="159.5">日本 2.0</text>
+<text x="44.0" y="200" text-anchor="middle">1 月</text>
+<text x="107.2" y="200" text-anchor="middle">3 月</text>
+<text x="170.4" y="200" text-anchor="middle">5 月</text>
+<text x="233.6" y="200" text-anchor="middle">7 月</text>
+<text x="296.8" y="200" text-anchor="middle">9 月</text>
+<text x="360.0" y="200" text-anchor="middle">11 月</text>
+</svg>
+  </figure>
+</section>
+
+<section data-role="caveats">
+  <h2>注意事項</h2>
+  <ul>
+    <li>擴充金額只計入當月 MRR、次月扣回，所以 MRR 變動不等於新增加擴充減流失；本頁以月底 MRR 為準。<sup>註 1</sup></li>
+    <li>Enterprise 的 53 家客戶 23 個月都沒有新增或流失，可能是異動沒有登錄。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>下一步</h2>
+  <ol>
+    <li>訪談東南亞 Starter 8–11 月的流失客戶，提出挽留方案 <span class="who">客戶成功部，2027 年 1 月 15 日前</span></li>
+    <li>確認擴充金額與 Enterprise 異動的登錄方式 <span class="who">財務部，2026 年 12 月 31 日前</span></li>
+    <li>查明 11 月新增 MRR 月減 18.0% 的原因 <span class="who">業務部，2026 年 12 月 31 日前</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：saas_metrics.csv，依方案（Starter、Pro、Enterprise）與地區（台灣、日本、東南亞）彙總的月指標</p>
+  <p>資料期間：2025 年 1 月至 2026 年 11 月</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：金額為新台幣。MRR 為月底經常性營收；MRR 流失率為當月流失金額 ÷ 上月底 MRR，11 月為 1.8%，去年 11 月為 1.3%。客戶流失率為當月流失客戶 ÷ 上月底客戶。</p>
+  <p>註 1：各方案與地區每月皆符合「月底 MRR＝上月底 MRR＋新增－流失＋本月擴充－上月擴充」。11 月新增 15.2 萬元、擴充 5.6 萬元、流失 13.5 萬元，擴充較 10 月少 1.4 萬元。</p>
+</footer>
+</main>
+</body>
+</html>

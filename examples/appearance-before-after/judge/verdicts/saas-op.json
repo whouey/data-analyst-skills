@@ -1,0 +1,19 @@
+{
+  "scores": {
+    "D1": {"score": 8, "reason": "Strong lead sentence, 5 KPIs, two well-labelled SVG charts, full plan x region table and quantified actions; Taiwan number/date conventions correct and neutral orange for the problem, but 14px dense text and long notes make it heavy for a CEO skim."},
+    "D2": {"score": 8, "reason": "Action-title headline, large type, 3 KPIs with red-up/green-down deltas, two clean charts with direct labels, next steps with owner and dated deadline; very scannable, though it omits a breakdown table and the 'MRR 流失率' key KPI is less striking than the segment churn."},
+    "D3": {"score": 7, "reason": "Polished navy/orange design with rounded KPI cards, stacked-bar plus line chart and numbered action badges, correct conventions; but the longest and most text-heavy page, with a busy 23-bar stacked chart and paragraph-length findings."},
+    "D4": {"score": 7, "reason": "Information-rich (5 KPIs, highlighted-period charts, MRR bridge table, full table with 1-7 month baseline), but very dense small type, two 2-column blocks and inconsistent minus signs (hyphen '-' vs '−') reduce polish and readability."},
+    "D5": {"score": 8, "reason": "Clear action headline, key KPI directly on the problem segment (東南亞 Starter 8.2%), two simple charts (2-line comparison, bars with dashed average), concise caveats and owner/deadline actions; clean and easy for a CEO, no breakdown table."},
+    "D6": {"score": 7, "reason": "Clean template, good action-style section headings and owner/deadline steps; but the diverging bar chart paints all growth red and the problem segment green (convention-correct yet visually understates the issue), and '淨增 MRR 3,410 元 ▼95.7% 年減' is an awkward KPI framing."}
+  },
+  "groups": [
+    {"members": ["D2", "D5", "D6"], "similarity": 5, "note": "Identical CSS token block (same 'data-analyst 外觀 token v0（preset: zh-TW）' comment, fonts, sizes, navy #1F4E79 accent, grey series, red-up/green-down), same skeleton: action-title h1, lede, 3 KPI tiles with top border, 2-up figure charts with unit captions, 注意事項/下一步 lists with owner+deadline, footer notes. Only content differs."},
+    {"members": ["D1", "D3", "D4"], "similarity": 3, "note": "Shared house style but not one template: header with h1 + right-aligned meta (給：執行長), bold lead with <em> highlight, grey sub line, KPI grid (4-5 tiles), two-column chart grid, plan x region table with highlighted row and total row, action box, small notes footer. Palettes and details differ: D1 and D4 both use orange #c2410c on slate, 5 KPIs (closest pair); D3 uses navy accent with orange warn, rounded cards and numbered circle actions."}
+  ],
+  "pairs": [
+    {"pair": ["D3", "D5"], "winner": "D5", "reason": "D5 gives the CEO the story in a headline, three KPIs and two simple charts with owners and dates; D3 is polished but much longer and denser to read."},
+    {"pair": ["D2", "D1"], "winner": "D2", "reason": "D2 is more scannable (action headline, larger type, clean charts, actions with owners and deadlines); D1 carries more detail and a full table but is denser at small type."},
+    {"pair": ["D6", "D4"], "winner": "D6", "reason": "D6 is cleaner and quicker to read with clear action headings; D4 is thorough but crowded with small type and inconsistent minus signs, though D6's green colouring of the problem bar is a weakness."}
+  ]
+}

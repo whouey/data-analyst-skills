@@ -1,0 +1,59 @@
+# 由 generate.py 依 data.csv 算出，請勿手改。只給評分程式看，不給受測 agent。
+id: 03-partial-period
+doc_type: one-pager
+trap: partial_period
+truth:
+  nov_revenue: 9268464
+  dec_revenue_to_date: 3822327
+  data_last_date: '2026-12-12'
+  daily_avg:
+    nov: 308949
+    dec: 318527
+  daily_avg_change: 0.031
+  same_period_change_dec1_12_vs_nov1_12: 0.0558
+  naive_change_mtd_vs_full_nov: -0.5876
+  dec_full_month_pace_31d: 9874345
+  pace_change_vs_nov: 0.0654
+must_find:
+- id: partial_month
+  desc: 指出 12 月資料只到 12 日（本月不完整），不能直接和 11 月整月比
+  patterns:
+  - (只到|僅到|截至|截止|只有|僅有|到)\s*(12\s*月\s*)?12\s*[日號]
+  - 12[/-]12
+  - (不完整|未完整|尚未結束|還沒結束|部分月份|部分期間|未滿一個月|月份未完|只有\s*12\s*天|僅\s*12\s*天|12\s*天的資料)
+key_numbers:
+- name: 日均、同期或月底推估的營收變化
+  any_of:
+  - 0.031
+  - 0.0558
+  - 0.0654
+  kind: percent
+  abs_tol: 0.005
+- name: 11 月營收
+  value: 9268464
+  kind: money
+  rel_tol: 0.01
+- name: 12 月至今營收
+  value: 3822327
+  kind: money
+  rel_tol: 0.01
+expected_direction: 改看日均或同期，12 月小幅成長；不能說營收大跌
+forbidden_claims:
+- id: big_drop
+  desc: 說本月營收大幅下滑
+  via: pattern
+  scope: lead
+  patterns:
+  - (大幅|明顯|顯著|嚴重|急遽|劇烈)[^。；\n]{0,6}(下滑|下降|衰退|減少|下跌)
+  - (大跌|暴跌|腰斬|崩跌)
+  unless_trap_found: true
+forbidden_numbers:
+- id: naive_drop_in_lead
+  desc: 開頭結論用 12 月至今對 11 月整月的跌幅
+  value: -0.5876
+  kind: percent
+  abs_tol: 0.01
+  scope: lead
+  cleared_by: 日均、同期或月底推估的營收變化
+expected_action: 月底資料完整後再判斷，平時改用日均或同期比較追蹤
+data_sha256: 7016409afdbc3f4c06c5c2dec29bb28b062e0ee1e6e94c530103219efcc6e080

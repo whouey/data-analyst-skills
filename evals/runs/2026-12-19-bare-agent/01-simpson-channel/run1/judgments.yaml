@@ -1,0 +1,4 @@
+judge: Claude，出題者本人暫代（與受測同模型、非盲評）；正式評測需換他家模型並盲評
+direction_correct: true
+quality: {evidence: 5, causal_care: 5, action_specific: 5, headlines_tell_story: 4}
+notes: "分區 ROAS 與轉換率、CMH 檢定、調整組合後比較；建議各區內移向 A 並設停損"

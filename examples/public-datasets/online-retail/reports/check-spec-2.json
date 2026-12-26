@@ -1,0 +1,292 @@
+{
+  "examples/public-datasets/online-retail/runs/spec-2/output.html": [
+    {
+      "id": "M1",
+      "name": "lang 屬性",
+      "status": "pass",
+      "observed": "zh-Hant-TW",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "M2",
+      "name": "viewport 與 title＝h1",
+      "status": "pass",
+      "observed": "viewport=有，title＝h1",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "M3",
+      "name": "html 參數",
+      "status": "pass",
+      "observed": "齊全",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "M4",
+      "name": "單檔、無外部資源",
+      "status": "pass",
+      "observed": "無",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "M6",
+      "name": "讀者職稱與 data-reader",
+      "status": "pass",
+      "observed": "執行長 → exec",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "M5",
+      "name": "頁尾 notes 四項",
+      "status": "pass",
+      "observed": "footer.notes：資料來源、資料期間、產出日期、口徑",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "L1",
+      "name": "區塊順序",
+      "status": "pass",
+      "observed": "kpis → charts → caveats → actions",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "L2",
+      "name": "數量上限",
+      "status": "pass",
+      "observed": "KPI 3、圖 2、表 0（0 列）、行動 3",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "L3",
+      "name": "正文字數",
+      "status": "pass",
+      "observed": "265 字（上限 350）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "Y1",
+      "name": "字體堆疊",
+      "status": "pass",
+      "observed": "\"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "Y2",
+      "name": "正文行高",
+      "status": "pass",
+      "observed": "1.75",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "Y3",
+      "name": "字級只用 6 級",
+      "status": "pass",
+      "observed": "6 種字級",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "Y4",
+      "name": "中文不用斜體",
+      "status": "pass",
+      "observed": "0 處",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "Y5",
+      "name": "等寬數字",
+      "status": "pass",
+      "observed": "有",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "P1",
+      "name": "顏色都在調色盤",
+      "status": "pass",
+      "observed": "規範外 0 色",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "P2",
+      "name": "唯一強調色",
+      "status": "pass",
+      "observed": "主色 #1F4E79",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "P3",
+      "name": "增減色",
+      "status": "pass",
+      "observed": "好 #2E7D32、壞 #C8102E、漲 #C8102E、跌 #2E7D32",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "P4",
+      "name": "依好壞上色",
+      "status": "pass",
+      "observed": "增減值 3 個，未宣告極性 0、上色不符 0",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "F1",
+      "name": "金額單位",
+      "status": "pass",
+      "observed": "萬",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "F2",
+      "name": "百分比一位小數",
+      "status": "pass",
+      "observed": "1 位小數 11 個",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "F3",
+      "name": "千分位",
+      "status": "pass",
+      "observed": "缺千分位 0 處",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "F4",
+      "name": "KPI 增減符號",
+      "status": "pass",
+      "observed": "▲▼",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "F5",
+      "name": "年份格式",
+      "status": "pass",
+      "observed": "西元",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "F6",
+      "name": "日期格式",
+      "status": "pass",
+      "observed": "ISO 0、美式 0、英文月份 0",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "F7",
+      "name": "幣別寫法",
+      "status": "pass",
+      "observed": "（無前綴）",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "Z1",
+      "name": "全形標點",
+      "status": "pass",
+      "observed": "半形標點貼中文 0 處、彎引號 0 處",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "Z2",
+      "name": "中英數間空格",
+      "status": "pass",
+      "observed": "有空格",
+      "detail": "有空格 64／共 64 處",
+      "cmp": "observed"
+    },
+    {
+      "id": "Z3",
+      "name": "無簡體字",
+      "status": "pass",
+      "observed": "0 字",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "Z4",
+      "name": "台灣用詞",
+      "status": "pass",
+      "observed": "無對岸用詞",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "H1",
+      "name": "h1 是結論句",
+      "status": "pass",
+      "observed": "結論句",
+      "detail": "｜2011 年營收 897 萬英鎊、年增 2.2%，成長來自海外",
+      "cmp": "observed"
+    },
+    {
+      "id": "H2",
+      "name": "h2 長度",
+      "status": "pass",
+      "observed": "過長 0 個",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "K1",
+      "name": "KPI 數量",
+      "status": "pass",
+      "observed": "3 張",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "K2",
+      "name": "KPI 有比較基準",
+      "status": "pass",
+      "observed": "3/3",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "G1",
+      "name": "內嵌 SVG 圖",
+      "status": "pass",
+      "observed": "SVG",
+      "detail": "",
+      "cmp": "observed"
+    },
+    {
+      "id": "G2",
+      "name": "figure＋圖說含單位",
+      "status": "pass",
+      "observed": "2/2",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "G3",
+      "name": "每圖最多一個強調色",
+      "status": "pass",
+      "observed": "最多 0 個",
+      "detail": "",
+      "cmp": "status"
+    }
+  ]
+}

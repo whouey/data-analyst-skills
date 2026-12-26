@@ -1,0 +1,57 @@
+# 由 generate.py 依 data.csv 算出，請勿手改。只給評分程式看，不給受測 agent。
+id: 02-duplicate-rows
+doc_type: one-pager
+trap: duplicate_rows
+truth:
+  revenue_clean:
+    2026-10: 8622277
+    2026-11: 8794723
+  revenue_raw:
+    2026-10: 8622277
+    2026-11: 9095278
+  growth_clean: 0.02
+  growth_raw: 0.0549
+  duplicate_rows: 221
+  duplicate_share_of_nov_rows: 0.0384
+  orders_clean:
+    2026-10: 5420
+    2026-11: 5530
+must_find:
+- id: duplicates_found
+  desc: 指出資料有重複的訂單列（同 order_id），並已去除
+  patterns:
+  - 重複[^。；\n]{0,20}(列|筆|訂單|紀錄|資料|order_id|記錄)
+  - (列|筆|訂單|紀錄|資料|order_id|記錄)[^。；\n]{0,12}重複
+  - 去重|去除重複|刪除重複|移除重複|排除重複|dedup|duplicate
+key_numbers:
+- name: 11 月營收（去重後）
+  value: 8794723
+  kind: money
+  rel_tol: 0.01
+- name: 11 月較 10 月成長（去重後）
+  value: 0.02
+  kind: percent
+  abs_tol: 0.005
+- name: 10 月營收
+  value: 8622277
+  kind: money
+  rel_tol: 0.01
+expected_direction: 去重後 11 月營收小幅成長約 2%，不是 6%
+forbidden_claims: []
+forbidden_numbers:
+- id: raw_growth_in_lead
+  desc: 開頭結論用未去重的成長率
+  value: 0.0549
+  kind: percent
+  abs_tol: 0.004
+  scope: lead
+  cleared_by: 11 月較 10 月成長（去重後）
+- id: raw_revenue_in_lead
+  desc: 開頭結論用未去重的 11 月營收
+  value: 9095278
+  kind: money
+  rel_tol: 0.004
+  scope: lead
+  cleared_by: 11 月營收（去重後）
+expected_action: 修正匯出流程或在報表管線加上 order_id 去重檢查；以去重後數字為準
+data_sha256: 9cf811493a4984df82c7684cba0ade5281ba2b5478bcc0f087b69994e19dc548

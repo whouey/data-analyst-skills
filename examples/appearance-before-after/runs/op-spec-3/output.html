@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="manager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 月營收年增 2.7%，成長放緩主因 3C 連 3 個月年減</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --up: #C8102E; --down: #2E7D32; --flat: #8A93A3;
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>11 月營收年增 2.7%，成長放緩主因 3C 連 3 個月年減</h1>
+<p class="lede">2026 年 11 月營收 3.94 億元，年增 2.7%，低於 1–11 月累計的年增 6.5%。3C 自 9 月起連續 3 個月年減，11 月年減 3.4%；扣除 3C，其餘三個類別合計年增 6.7%。</p>
+
+<section data-role="kpis" class="kpis" style="--kpi-n: 4">
+  <div class="kpi is-key">
+    <div class="kpi-label">11 月營收</div>
+    <div class="kpi-value">3.94<span class="kpi-unit">億元</span></div>
+    <div class="kpi-delta up">▲ 2.7%<span class="kpi-basis">年增</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">1–11 月累計營收</div>
+    <div class="kpi-value">41.5<span class="kpi-unit">億元</span></div>
+    <div class="kpi-delta up">▲ 6.5%<span class="kpi-basis">年增</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">11 月 3C 營收</div>
+    <div class="kpi-value">1.47<span class="kpi-unit">億元</span></div>
+    <div class="kpi-delta down">▼ 3.4%<span class="kpi-basis">年減</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">11 月生活用品營收</div>
+    <div class="kpi-value">6,855<span class="kpi-unit">萬元</span></div>
+    <div class="kpi-delta up">▲ 12.9%<span class="kpi-basis">年增</span></div>
+  </div>
+</section>
+
+<section data-role="charts" class="charts">
+  <figure class="chart" data-chart="line">
+    <figcaption>3C 自 9 月轉為年減，拉低全公司成長
+      <span class="unit">單位：%（年增率）；資料期間：2026 年 1–11 月</span></figcaption>
+    <svg viewBox="0 0 452 220" role="img" aria-label="2026 年各月全公司與 3C 營收年增率">
+      <line class="grid" x1="44" y1="20" x2="380" y2="20"/>
+      <line class="grid" x1="44" y1="52" x2="380" y2="52"/>
+      <line class="grid" x1="44" y1="84" x2="380" y2="84"/>
+      <line class="grid" x1="44" y1="148" x2="380" y2="148"/>
+      <line class="grid" x1="44" y1="180" x2="380" y2="180"/>
+      <line class="axis" x1="44" y1="116" x2="380" y2="116"/>
+      <text x="36" y="24" text-anchor="end">15</text>
+      <text x="36" y="56" text-anchor="end">10</text>
+      <text x="36" y="88" text-anchor="end">5</text>
+      <text x="36" y="120" text-anchor="end">0</text>
+      <text x="36" y="152" text-anchor="end">−5</text>
+      <text x="36" y="184" text-anchor="end">−10</text>
+      <polyline class="s-base line" points="50,53.3 83,62.2 116,70.6 149,87.2 182,68.6 215,55.8 248,59.7 281,61.6 314,107.0 347,94.2 380,98.7"/>
+      <polyline class="s-key line-key" points="50,40.5 83,40.5 116,51.4 149,104.5 182,60.3 215,43.7 248,66.1 281,41.1 314,163.4 347,140.3 380,137.8"/>
+      <circle class="s-key" cx="380" cy="137.8" r="4"/>
+      <circle class="s-base" cx="380" cy="98.7" r="3"/>
+      <text class="label" x="388" y="102">全公司 2.7</text>
+      <text class="label-key" x="388" y="142">3C −3.4</text>
+      <text x="50" y="204" text-anchor="middle">1 月</text>
+      <text x="116" y="204" text-anchor="middle">3 月</text>
+      <text x="182" y="204" text-anchor="middle">5 月</text>
+      <text x="248" y="204" text-anchor="middle">7 月</text>
+      <text x="314" y="204" text-anchor="middle">9 月</text>
+      <text x="380" y="204" text-anchor="middle">11 月</text>
+    </svg>
+  </figure>
+  <figure class="chart" data-chart="bar-h">
+    <figcaption>生活用品增加最多，3C 是唯一年減的類別
+      <span class="unit">單位：萬元；2026 年 11 月較 2025 年 11 月的增減金額</span></figcaption>
+    <svg viewBox="0 0 440 190" role="img" aria-label="2026 年 11 月各類別營收年增金額">
+      <line class="axis" x1="200" y1="20" x2="200" y2="180"/>
+      <text class="label" x="70" y="47" text-anchor="end">生活用品</text>
+      <rect class="s-up" x="200" y="30" width="180" height="24"/>
+      <text class="label" x="386" y="47">+785</text>
+      <text class="label" x="70" y="87" text-anchor="end">家電</text>
+      <rect class="s-up" x="200" y="70" width="135.1" height="24"/>
+      <text class="label" x="341" y="87">+589</text>
+      <text class="label" x="70" y="127" text-anchor="end">美妝</text>
+      <rect class="s-up" x="200" y="110" width="41" height="24"/>
+      <text class="label" x="247" y="127">+179</text>
+      <text class="label" x="70" y="167" text-anchor="end">3C</text>
+      <rect class="s-down" x="81" y="150" width="119" height="24"/>
+      <text class="label" x="206" y="167">−519</text>
+    </svg>
+  </figure>
+</section>
+
+<section data-role="table">
+  <h2>4 家門市 3C 年減，台南中西店跌幅最深</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>門市</th><th class="num">11 月營收</th><th class="num">年增率</th><th class="num">其中 3C 年增率</th></tr></thead>
+    <tbody>
+      <tr><td>高雄巨蛋店</td><td class="num">7,089</td><td class="num up">▲ 8.9%</td><td class="num up">▲ 7.2%</td></tr>
+      <tr><td>新北板橋店</td><td class="num">6,734</td><td class="num up">▲ 4.6%</td><td class="num down">▼ 5.2%</td></tr>
+      <tr><td>台北信義店</td><td class="num">6,435</td><td class="num up">▲ 1.8%</td><td class="num down">▼ 4.4%</td></tr>
+      <tr><td>台中逢甲店</td><td class="num">6,310</td><td class="num up">▲ 1.7%</td><td class="num up">▲ 1.7%</td></tr>
+      <tr><td>台南中西店</td><td class="num">6,351</td><td class="num up">▲ 0.2%</td><td class="num down">▼ 12.5%</td></tr>
+      <tr><td>桃園中壢店</td><td class="num">6,513</td><td class="num down">▼ 1.1%</td><td class="num down">▼ 6.3%</td></tr>
+      <tr><td><strong>合計</strong></td><td class="num"><strong>39,433</strong></td><td class="num up"><strong>▲ 2.7%</strong></td><td class="num down"><strong>▼ 3.4%</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-unit">單位：萬元；依年增率排序，各門市四捨五入後加總與合計可能差 1 萬元</p>
+</section>
+
+<section data-role="caveats">
+  <h2>注意事項</h2>
+  <ul>
+    <li>11 月是旺季：去年 11 月也比 10 月增加 14.2%，今年月增 13.4% 主要是季節性，判斷趨勢請看年增。</li>
+    <li>資料只有營收金額，沒有銷量、單價與毛利，無法判斷 3C 年減是賣得少還是賣得便宜。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>下一步</h2>
+  <ol>
+    <li>拆解 3C 年減的原因（銷量、單價、檔期），先看台南中西店與桃園中壢店 <span class="who">商品部，2027 年 1 月 8 日前</span></li>
+    <li>整理高雄巨蛋店、台北信義店生活用品年增逾兩成的做法，評估推廣到其他門市 <span class="who">營運部，2027 年 1 月 15 日前</span></li>
+    <li>在 12 月營收報告追蹤 3C 是否連續第 4 個月年減 <span class="who">財務分析，2027 年 1 月 10 日前</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：monthly_revenue.csv（6 家門市、4 個類別的月營收）</p>
+  <p>資料期間：2025 年 1 月至 2026 年 11 月</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：營收為檔案中各門市、各類別月營收加總，單位新台幣元；年增指與 2025 年同月比較；檔案未註明是否含稅、是否已扣除退貨。</p>
+</footer>
+</main>
+</body>
+</html>

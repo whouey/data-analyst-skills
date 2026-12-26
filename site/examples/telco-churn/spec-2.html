@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-reader="manager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="audience" content="行銷部副總">
+<title>建議先對光纖月約客戶試辦轉約折扣，暫不全面推出</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --good: #2E7D32; --bad: #C8102E; --neutral: #8A93A3;
+  --up: #C8102E; --down: #2E7D32; /* 只給行情圖（data-polarity="market"） */
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.good { color: var(--good); } .bad { color: var(--bad); } .neutral { color: var(--neutral); }
+.up { color: var(--up); } .down { color: var(--down); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>建議先對光纖月約客戶試辦轉約折扣，暫不全面推出</h1>
+<p class="lede">月約客戶占 55.0%，卻占全部流失客戶的 88.6%；光纖月約客戶又占月約流失月費的 83.1%。但一年約的低流失有一大部分來自客戶本身不同，折扣能降多少流失要先用 8 週隨機對照試辦確認。</p>
+
+<section data-role="decision" class="decision">
+  請行銷部副總在 2027 年 1 月 8 日前核准方案 B：對 2,128 位光纖月約客戶做 8 週隨機對照試辦。
+</section>
+
+<section data-role="context">
+  <h2>月約客戶流失率 42.7%，是一年約的近 4 倍</h2>
+  <p>7,043 位客戶中，上個月流失 1,869 位（26.5%）。月約客戶 3,875 位，流失 1,655 位；流失客戶的月費合計約 US$12 萬，占月約客戶月費的 47.0%。</p>
+  <p>轉一年約享折扣看似直接，但要回答兩件事：折扣真的會降低流失嗎？以及先給誰，才不會把折扣送給本來就不會走的客戶？</p>
+</section>
+
+<section data-role="options">
+  <h2>試辦光纖月約客戶，涵蓋八成流失營收又能驗證效果</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>比較項目</th><th>A 全部月約客戶</th><th class="recommended">B 光纖月約試辦</th><th>C 暫不推出</th></tr></thead>
+    <tbody>
+      <tr><td>涵蓋客戶數</td><td class="num">3,875 位</td><td class="num recommended">2,128 位</td><td class="num">0 位</td></tr>
+      <tr><td>涵蓋的月約流失月費占比</td><td class="num">100.0%</td><td class="num recommended">83.1%</td><td class="num">—</td></tr>
+      <tr><td>涵蓋客群的上月流失率</td><td class="num">42.7%</td><td class="num recommended">54.6%</td><td class="num">—</td></tr>
+      <tr data-polarity="lower-better"><td>一年約與月約的流失率落差（上限）</td><td class="num good">▼ 31.4 個百分點</td><td class="num recommended good">▼ 35.3 個百分點</td><td class="num">—</td></tr>
+      <tr><td>低流失客戶也拿到折扣</td><td>1,057 位流失率約 19% 的客戶</td><td class="recommended">少</td><td>無</td></tr>
+      <tr><td>能否量到折扣的真實效果</td><td>不能，沒有對照組</td><td class="recommended">能，隨機對照</td><td>不能</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-unit">單位：位、%、個百分點；落差是同客群一年約與月約上月流失率相減，含客戶本身差異，只是上限；資料期間：上個月</p>
+</section>
+
+<section data-role="evidence">
+  <h2>合約越長，流失越少</h2>
+  <figure class="chart" data-chart="bar-h" data-polarity="lower-better">
+    <figcaption>月約客戶上月流失率 42.7%，一年約 11.3%，兩年約 2.8%
+      <span class="unit">單位：%；各合約客戶的上月流失率，資料期間：上個月</span></figcaption>
+    <svg viewBox="0 0 440 140" role="img" aria-label="各合約類型的上月流失率">
+      <line class="axis" x1="120" y1="10" x2="120" y2="130"/>
+      <text class="label" x="112" y="33" text-anchor="end">月約（3,875 位）</text>
+      <rect class="s-key" x="120" y="18" width="250" height="22"/>
+      <text class="label-key" x="376" y="34">42.7</text>
+      <text class="label" x="112" y="73" text-anchor="end">一年約（1,473 位）</text>
+      <rect class="s-base" x="120" y="58" width="66" height="22"/>
+      <text class="label" x="192" y="74">11.3</text>
+      <text class="label" x="112" y="113" text-anchor="end">兩年約（1,695 位）</text>
+      <rect class="s-base" x="120" y="98" width="16" height="22"/>
+      <text class="label" x="142" y="114">2.8</text>
+    </svg>
+  </figure>
+
+  <h2>光纖月約客戶流失最多，新客高達 70.2%</h2>
+  <figure class="chart" data-chart="bar-h" data-polarity="lower-better">
+    <figcaption>光纖月約客戶 2,128 位，上月流失 1,162 位，占月約流失月費 83.1%
+      <span class="unit">單位：%；月約客戶依網路服務與使用月數分群的上月流失率，資料期間：上個月</span></figcaption>
+    <svg viewBox="0 0 480 220" role="img" aria-label="月約客戶各分群的上月流失率">
+      <line class="axis" x1="160" y1="10" x2="160" y2="210"/>
+      <text class="label" x="152" y="33" text-anchor="end">光纖，12 個月內（916 位）</text>
+      <rect class="s-key" x="160" y="18" width="250" height="22"/>
+      <text class="label-key" x="416" y="34">70.2</text>
+      <text class="label" x="152" y="73" text-anchor="end">光纖，超過 12 個月（1,212 位）</text>
+      <rect class="s-key" x="160" y="58" width="152" height="22"/>
+      <text class="label-key" x="318" y="74">42.8</text>
+      <text class="label" x="152" y="113" text-anchor="end">DSL，12 個月內（690 位）</text>
+      <rect class="s-base" x="160" y="98" width="151" height="22"/>
+      <text class="label" x="317" y="114">42.5</text>
+      <text class="label" x="152" y="153" text-anchor="end">DSL，超過 12 個月（533 位）</text>
+      <rect class="s-base" x="160" y="138" width="68" height="22"/>
+      <text class="label" x="234" y="154">19.0</text>
+      <text class="label" x="152" y="193" text-anchor="end">無網路服務（524 位）</text>
+      <rect class="s-base" x="160" y="178" width="67" height="22"/>
+      <text class="label" x="233" y="194">18.9</text>
+    </svg>
+  </figure>
+  <p>DSL 老客與無網路服務的 1,057 位月約客戶，流失率約 19%，只比一年約客戶略高；把折扣給他們，多半是白送。</p>
+
+  <h2>一年約客戶多是老客，新客轉約的效果沒有證據</h2>
+  <p>一年約客戶平均已使用 42.0 個月，月約客戶只有 18.0 個月。使用 12 個月內的一年約客戶只有 124 位（8.4%），光纖新客裡更只有 7 位。所以「轉約後流失率降到 11.3%」不能直接套用，尤其不能套在流失最高的光纖新客。</p>
+  <p>使用月數相近時落差仍在：光纖、使用超過 12 個月的客戶，月約流失率 42.8%，一年約 19.2%，差 23.6 個百分點。這是折扣效果的上限，不是預估值。</p>
+
+  <h2>折扣幅度要小於轉約降低的流失百分點才回本</h2>
+  <p>以單月計，接受轉約的客戶，流失率至少要比對照組低「折扣幅度」那麼多個百分點才回本<sup>註 1</sup>。以 15% 折扣為例，光纖老客的 23.6 個百分點落差中，要有六成以上真的是合約造成的才划算；這個比例現有資料量不出來，只能靠試辦。</p>
+</section>
+
+<section data-role="risks">
+  <h2>觀察到的落差可能高估折扣效果</h2>
+  <ul>
+    <li>一年約客戶在約期內本來就難以解約，流失可能只是延到約滿才發生；試辦結束後要追蹤到約滿前後。</li>
+    <li>光纖客戶流失高，可能是價格或服務品質問題，折扣只是治標。光纖月約客戶的平均月費 US$87.0，比 DSL 的 US$50.2 高；試辦同時記錄客戶的流失原因。</li>
+    <li>資料只有單一月份的流失紀錄，可能受季節或當月活動影響；試辦的隨機對照組可以排除這類干擾。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>核准後 8 週內得出能否擴大的答案</h2>
+  <ol>
+    <li>把 2,128 位光纖月約客戶隨機分成對照、10% 折扣、15% 折扣三組，每組約 709 位，並準備方案文案 <span class="who">行銷部，2027 年 1 月 22 日前</span></li>
+    <li>上線試辦 8 週，記錄每組的接受轉約人數、流失人數與流失原因 <span class="who">行銷部與客服部，2027 年 1 月 25 日起</span></li>
+    <li>每週回報各組接受率與流失率，第 8 週提出是否擴大到 DSL 新客的建議 <span class="who">資料分析組，2027 年 3 月 26 日前</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：Telco-Customer-Churn.csv，7,043 位客戶，每位客戶一列，無重複</p>
+  <p>資料期間：資料檔未註明日期；流失指上個月流失，月費為目前月費</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：流失率為上月流失人數除以客戶數；月費金額單位為美元；流失月費為流失客戶的月費合計；新客指使用 12 個月內。11 位客戶的累計費用空白，都是使用 0 個月的新開戶，本分析未用到累計費用，不影響結果。</p>
+  <p>註 1：只比較單月的折扣成本與保住的月費，未計入保住客戶之後各月的營收與重新獲客成本，所以是保守的判準。</p>
+</footer>
+</main>
+</body>
+</html>

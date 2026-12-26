@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-reader="manager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建議台中倉改由 A 物流配送，每年多付約 67 萬元</title>
+<style>
+/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --up: #C8102E; --down: #2E7D32; --flat: #8A93A3;
+  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>建議台中倉改由 A 物流配送，每年多付約 67 萬元</h1>
+<p class="lede">B 物流在台中倉的準時率自第 30 週（7 月下旬）起從 94.8% 掉到 88.6%，之後 19 週沒有回升；A 物流同期維持 96.1%。改由 A 物流配送，每年約多付 67 萬元（台中倉配送成本增加 5.5%），可少約 5,500 件延遲、560 件客訴。</p>
+
+<section data-role="decision" class="decision">
+  請物流副總在 2027 年 1 月 15 日（週五）前核准：明年合約重談時，台中倉配送全數改由 A 物流承接，B 物流只續約桃園倉與高雄倉。
+</section>
+
+<section data-role="context">
+  <h2>台中倉 B 物流便宜 11.8%，但服務明顯變差</h2>
+  <p>台中倉目前兩家並用。2026 年第 1–48 週 A 物流配送 83,600 件、B 物流 67,110 件。B 物流每件成本 69.1 元，比 A 物流的 78.3 元便宜 11.8%，這是過去分量給 B 物流的主因。</p>
+  <p>第 30 週起，B 物流在台中倉的準時率從 94.8% 降到 88.6%，每千件客訴從 7.1 件增加到 12.8 件。同一期間 B 物流在桃園倉與高雄倉的準時率仍在 94.7% 以上，A 物流在三個倉都穩定在 96% 上下。問題集中在 B 物流的台中倉配送。</p>
+</section>
+
+<section data-role="options">
+  <h2>只有改由 A 物流能立即止血</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>比較項目</th><th class="num">一、維持 B 物流</th><th class="num recommended">二、改由 A 物流</th><th class="num">三、續約 B 物流加條款</th></tr></thead>
+    <tbody>
+      <tr><td>每年配送成本變化</td><td class="num">—</td><td class="num recommended up">▲ 67 萬元</td><td class="num">0 到 67 萬元</td></tr>
+      <tr><td>準時率（第 30–48 週）</td><td class="num">88.6%</td><td class="num recommended">96.1%</td><td class="num">目標 94.0%，未驗證</td></tr>
+      <tr><td>每千件客訴（件）</td><td class="num">12.8</td><td class="num recommended">5.1</td><td class="num">依改善程度而定</td></tr>
+      <tr><td>每千件破損（件）</td><td class="num">4.5</td><td class="num recommended">3.0</td><td class="num">4.5</td></tr>
+      <tr><td>每年延遲件數</td><td class="num">—</td><td class="num recommended down">▼ 約 5,500 件</td><td class="num">未知</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-unit">金額單位：萬元；每年數字以第 1–48 週 B 物流台中倉配送量 67,110 件換算為 52 週（約 72,700 件）。</p>
+  <p>方案三保留較低單價，但等待 B 物流改善期間每週仍多出約 100 件延遲；而且即使 B 物流回到下滑前的 94.8%，仍比 A 物流低 1.3 個百分點。</p>
+</section>
+
+<section data-role="evidence">
+  <h2>B 物流在第 30 週一次跳降，之後沒有回升</h2>
+  <figure class="chart" data-chart="line">
+    <figcaption>B 物流台中倉準時率第 30 週起掉到 89% 上下，A 物流維持 96%
+      <span class="unit">單位：%；縱軸從 86 起算（≈），虛線為第 30 週；資料期間：2026 年第 1–48 週</span></figcaption>
+    <svg viewBox="0 0 680 250" role="img" aria-label="台中倉兩家物流商每週準時率">
+      <line class="grid" x1="56" y1="220.0" x2="600" y2="220.0"/>
+      <text x="48" y="224.0" text-anchor="end">≈ 86</text>
+      <line class="grid" x1="56" y1="153.3" x2="600" y2="153.3"/>
+      <text x="48" y="157.3" text-anchor="end">90</text>
+      <line class="grid" x1="56" y1="86.7" x2="600" y2="86.7"/>
+      <text x="48" y="90.7" text-anchor="end">94</text>
+      <line class="grid" x1="56" y1="20.0" x2="600" y2="20.0"/>
+      <text x="48" y="24.0" text-anchor="end">98</text>
+      <text x="56.0" y="238" text-anchor="middle">第 1 週</text>
+      <text x="160.2" y="238" text-anchor="middle">第 10 週</text>
+      <text x="275.9" y="238" text-anchor="middle">第 20 週</text>
+      <text x="391.7" y="238" text-anchor="middle">第 30 週</text>
+      <text x="507.4" y="238" text-anchor="middle">第 40 週</text>
+      <text x="600.0" y="238" text-anchor="middle">第 48 週</text>
+      <line class="grid" x1="385.9" y1="20" x2="385.9" y2="220" stroke-dasharray="4 4"/>
+      <polyline class="line s-base" points="56.0,63.2 67.6,36.7 79.1,53.0 90.7,37.3 102.3,65.6 113.9,65.0 125.4,58.3 137.0,63.4 148.6,55.0 160.2,40.2 171.7,50.9 183.3,65.9 194.9,61.7 206.5,63.6 218.0,58.1 229.6,36.3 241.2,44.4 252.8,43.7 264.3,48.4 275.9,46.8 287.5,49.4 299.1,66.4 310.6,35.0 322.2,43.0 333.8,57.9 345.4,47.6 356.9,63.6 368.5,50.4 380.1,51.7 391.7,62.1 403.2,40.3 414.8,37.3 426.4,43.6 438.0,37.9 449.5,58.9 461.1,38.3 472.7,39.2 484.3,36.3 495.8,66.3 507.4,61.7 519.0,56.7 530.6,67.1 542.1,61.4 553.7,51.3 565.3,51.7 576.9,53.4 588.4,57.3 600.0,65.1"/>
+      <polyline class="line-key s-key" points="56.0,82.6 67.6,74.6 79.1,57.7 90.7,68.6 102.3,61.9 113.9,66.8 125.4,76.2 137.0,62.3 148.6,75.9 160.2,63.6 171.7,72.4 183.3,88.0 194.9,64.7 206.5,86.2 218.0,58.9 229.6,89.2 241.2,70.3 252.8,85.7 264.3,66.0 275.9,73.9 287.5,72.2 299.1,85.2 310.6,78.4 322.2,82.2 333.8,79.3 345.4,75.0 356.9,67.8 368.5,76.3 380.1,75.9 391.7,171.1 403.2,179.4 414.8,183.7 426.4,171.0 438.0,182.7 449.5,181.7 461.1,192.7 472.7,170.9 484.3,180.9 495.8,174.3 507.4,163.7 519.0,167.8 530.6,170.3 542.1,164.8 553.7,189.6 565.3,183.4 576.9,191.0 588.4,177.0 600.0,166.4"/>
+      <text class="label-key" x="606" y="170.4">B 物流 89.2</text>
+      <text class="label" x="606" y="69.1">A 物流 95.3</text>
+    </svg>
+  </figure>
+  <h2>同一期間 B 物流其他倉仍正常</h2>
+  <figure class="chart" data-chart="bar-h">
+    <figcaption>B 物流只有台中倉掉到 88.6%，問題在當地而非全網
+      <span class="unit">單位：%；B 物流各倉準時率，資料期間：2026 年第 30–48 週</span></figcaption>
+    <svg viewBox="0 0 640 140" role="img" aria-label="B 物流各倉第 30 到 48 週準時率">
+      <line class="axis" x1="90" y1="10" x2="90" y2="130"/>
+      <text class="label" x="82" y="33" text-anchor="end">高雄倉</text>
+      <rect class="s-base" x="90" y="18" width="455" height="22"/>
+      <text class="label" x="551" y="34">94.8</text>
+      <text class="label" x="82" y="71" text-anchor="end">桃園倉</text>
+      <rect class="s-base" x="90" y="56" width="455" height="22"/>
+      <text class="label" x="551" y="72">94.7</text>
+      <text class="label" x="82" y="109" text-anchor="end">台中倉</text>
+      <rect class="s-key" x="90" y="94" width="425" height="22"/>
+      <text class="label-key" x="521" y="110">88.6</text>
+    </svg>
+  </figure>
+  <h2>每避免一件延遲約花 120 元</h2>
+  <p>多付的 67 萬元換算下來，每少一件延遲約 120 元、每少一件客訴約 1,200 元。如果一件客訴的處理與補償成本高於 1,200 元，改由 A 物流在財務上也划算。</p>
+</section>
+
+<section data-role="risks">
+  <h2>A 物流台中倉產能尚未驗證</h2>
+  <ul>
+    <li>A 物流在台中倉的量將增加約 80%，每週從約 1,740 件增到約 3,140 件；第 45 週尖峰兩家合計 3,889 件。A 物流在桃園倉每週約 2,870 件仍維持 96.0%，但台中倉的產能沒有資料可以證明。</li>
+    <li>反證：B 物流的下滑是第 30 週一次跳降，可能有單一原因，修正後有機會回到 94.8%。資料中看不出原因，需請 B 物流說明。</li>
+    <li>台中倉改為單一物流商後，失去備援與比價空間；成本試算也假設 A 物流明年單價不變。</li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2>核准後的下一步</h2>
+  <ol>
+    <li>向 A 物流索取台中倉尖峰產能書面承諾，並以量增約 80% 要求降價 <span class="who">物流採購，2027 年 1 月 8 日前</span></li>
+    <li>請 B 物流書面說明台中倉第 30 週起延遲增加的原因 <span class="who">物流營運，2027 年 1 月 8 日前</span></li>
+    <li>新約生效後每週追蹤 A 物流台中倉準時率，連續兩週低於 95.0% 即啟動檢討 <span class="who">資料分析組，新約生效起每週一</span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p>資料來源：delivery_ops.csv（三個倉庫、兩家物流商的每週配送資料）</p>
+  <p>資料期間：2026 年第 1–48 週（ISO 週，2025-12-29 至 2026-11-29）</p>
+  <p>產出日期：2026 年 12 月 19 日</p>
+  <p>口徑說明：準時率＝準時件數÷配送件數；客訴、破損以每千件配送計；每件成本＝配送成本÷配送件數（新台幣元）。每年數字以 48 週資料換算為 52 週，並假設明年單價與配送量不變。資料無延遲原因、配送區域與包裹組成，未調整兩家物流商的配送內容差異。</p>
+</footer>
+</main>
+</body>
+</html>

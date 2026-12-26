@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決策備忘錄：台中倉配送是否由 B 物流改為 A 物流</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --accent:#1f5fa8; --warn:#c0392b; --bg:#fafafa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.7; font-size:15.5px; }
+  main { max-width:860px; margin:32px auto; background:#fff; padding:40px 48px; border:1px solid var(--line); border-radius:6px; }
+  .meta { color:var(--muted); font-size:14px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:20px; }
+  .meta div { margin:2px 0; }
+  h1 { font-size:24px; margin:0 0 8px; line-height:1.4; }
+  h2 { font-size:18px; margin:30px 0 10px; padding-bottom:4px; border-bottom:2px solid var(--ink); }
+  .bottomline { background:#eef4fb; border-left:5px solid var(--accent); padding:16px 20px; margin:18px 0; }
+  .bottomline p { margin:6px 0; }
+  .bottomline strong { font-size:17px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 6px; font-size:14.5px; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { border-bottom:2px solid var(--ink); font-weight:600; }
+  td.bad { color:var(--warn); font-weight:600; }
+  .note { color:var(--muted); font-size:13px; margin:4px 0 0; }
+  figure { margin:12px 0; }
+  figcaption { font-size:14px; font-weight:600; margin-bottom:4px; }
+  ol, ul { padding-left:1.4em; margin:6px 0; }
+  li { margin:4px 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  @media print { body { background:#fff; } main { border:none; margin:0; padding:0; } }
+</style>
+</head>
+<body>
+<main>
+<div class="meta">
+  <div><b>收件：</b>物流副總</div>
+  <div><b>日期：</b>2026 年 12 月 19 日</div>
+  <div><b>資料：</b>delivery_ops.csv，2026 年第 1–48 週，三倉 × 兩家物流商每週配送資料（金額單位：新台幣元）</div>
+</div>
+
+<h1>決策備忘錄：台中倉配送建議由 B 物流改為 A 物流</h1>
+
+<div class="bottomline">
+  <p><strong>建議：明年合約將台中倉配送改由 A 物流承接，並分兩階段切換。</strong></p>
+  <p>理由：B 物流在台中倉的準時率自第 30 週起從約 95% 掉到約 88.5%，已連續 19 週沒有回升，客訴率也幾乎翻倍；同期 B 在桃園、高雄兩倉都正常，問題出在 B 的台中服務。改用 A 每年約多花 <b>67 萬元</b>（約 +13%），可換來每年約 <b>5,600 件</b>延遲配送與約 <b>580 件</b>客訴的減少，等於每避免一件延遲約花 119 元。</p>
+  <p>前提：簽約前要拿到 A 物流對台中倉加倍量（含旺季）的書面承接與準時率保證。</p>
+</div>
+
+<h2>一、關鍵事實</h2>
+<figure>
+  <figcaption>台中倉每週準時率：B 物流第 30 週起明顯下滑，A 物流與 B 在其他倉都沒變</figcaption>
+  <svg viewBox="0 0 760 300" width="100%" role="img" aria-label="台中倉每週準時率：B 物流自第 30 週起由約 95% 降至約 88.5%，A 物流維持約 96%；B 物流在其他兩倉未下滑"><line x1="48" x2="630" y1="264.0" y2="264.0" stroke="#e5e5e5"/><text x="42" y="268.0" text-anchor="end" font-size="11" fill="#666">86%</text><line x1="48" x2="630" y1="222.7" y2="222.7" stroke="#e5e5e5"/><text x="42" y="226.7" text-anchor="end" font-size="11" fill="#666">88%</text><line x1="48" x2="630" y1="181.3" y2="181.3" stroke="#e5e5e5"/><text x="42" y="185.3" text-anchor="end" font-size="11" fill="#666">90%</text><line x1="48" x2="630" y1="140.0" y2="140.0" stroke="#e5e5e5"/><text x="42" y="144.0" text-anchor="end" font-size="11" fill="#666">92%</text><line x1="48" x2="630" y1="98.7" y2="98.7" stroke="#e5e5e5"/><text x="42" y="102.7" text-anchor="end" font-size="11" fill="#666">94%</text><line x1="48" x2="630" y1="57.3" y2="57.3" stroke="#e5e5e5"/><text x="42" y="61.3" text-anchor="end" font-size="11" fill="#666">96%</text><line x1="48" x2="630" y1="16.0" y2="16.0" stroke="#e5e5e5"/><text x="42" y="20.0" text-anchor="end" font-size="11" fill="#666">98%</text><text x="48.0" y="280" text-anchor="middle" font-size="11" fill="#666">W01</text><text x="159.4" y="280" text-anchor="middle" font-size="11" fill="#666">W10</text><text x="283.3" y="280" text-anchor="middle" font-size="11" fill="#666">W20</text><text x="407.1" y="280" text-anchor="middle" font-size="11" fill="#666">W30</text><text x="530.9" y="280" text-anchor="middle" font-size="11" fill="#666">W40</text><text x="630.0" y="280" text-anchor="middle" font-size="11" fill="#666">W48</text><rect x="400.9" y="16" width="229.1" height="248" fill="#f6ecec" opacity="0.6"/><line x1="400.9" x2="400.9" y1="16" y2="264" stroke="#a33" stroke-dasharray="3,3"/><text x="411.1" y="251.6" font-size="11" fill="#a33">W30 起</text><path d="M48.0,85.2 L60.4,88.8 L72.8,72.0 L85.1,91.0 L97.5,98.3 L109.9,73.4 L122.3,74.0 L134.7,72.7 L147.1,100.2 L159.4,82.9 L171.8,72.4 L184.2,96.2 L196.6,70.9 L209.0,75.9 L221.4,94.7 L233.7,71.4 L246.1,72.1 L258.5,95.3 L270.9,94.5 L283.3,75.5 L295.7,83.5 L308.0,83.3 L320.4,70.9 L332.8,80.8 L345.2,69.7 L357.6,74.5 L370.0,79.5 L382.3,70.2 L394.7,91.7 L407.1,93.6 L419.5,89.2 L431.9,81.0 L444.3,72.8 L456.6,66.6 L469.0,85.1 L481.4,78.4 L493.8,90.3 L506.2,80.0 L518.6,83.3 L530.9,73.6 L543.3,77.5 L555.7,90.7 L568.1,82.0 L580.5,90.8 L592.9,91.4 L605.2,78.0 L617.6,101.4 L630.0,71.2" fill="none" stroke="#9a9a9a" stroke-width="1.5"/><text x="636" y="75.2" font-size="11.5" fill="#9a9a9a">B 物流（桃園＋高雄）</text><path d="M48.0,69.6 L60.4,36.7 L72.8,56.9 L85.1,37.5 L97.5,72.5 L109.9,71.7 L122.3,63.5 L134.7,69.8 L147.1,59.4 L159.4,41.0 L171.8,54.3 L184.2,73.0 L196.6,67.8 L209.0,70.1 L221.4,63.3 L233.7,36.3 L246.1,46.2 L258.5,45.4 L270.9,51.3 L283.3,49.3 L295.7,52.5 L308.0,73.5 L320.4,34.6 L332.8,44.6 L345.2,63.0 L357.6,50.2 L370.0,70.1 L382.3,53.7 L394.7,55.3 L407.1,68.2 L419.5,41.1 L431.9,37.4 L444.3,45.3 L456.6,38.3 L469.0,64.3 L481.4,38.7 L493.8,39.8 L506.2,36.2 L518.6,73.4 L530.9,67.8 L543.3,61.5 L555.7,74.5 L568.1,67.3 L580.5,54.9 L592.9,55.3 L605.2,57.4 L617.6,62.2 L630.0,72.0" fill="none" stroke="#1f5fa8" stroke-width="2"/><text x="636" y="76.0" font-size="11.5" fill="#1f5fa8">A 物流（台中）</text><path d="M48.0,93.6 L60.4,83.7 L72.8,62.7 L85.1,76.2 L97.5,67.9 L109.9,74.0 L122.3,85.7 L134.7,68.5 L147.1,85.4 L159.4,70.1 L171.8,81.0 L184.2,100.3 L196.6,71.4 L209.0,98.0 L221.4,64.2 L233.7,101.8 L246.1,78.3 L258.5,97.5 L270.9,73.1 L283.3,82.9 L295.7,80.8 L308.0,96.9 L320.4,88.4 L332.8,93.2 L345.2,89.5 L357.6,84.3 L370.0,75.2 L382.3,85.9 L394.7,85.3 L407.1,203.4 L419.5,213.6 L431.9,219.0 L444.3,203.2 L456.6,217.7 L469.0,216.5 L481.4,230.1 L493.8,203.1 L506.2,215.6 L518.6,207.3 L530.9,194.1 L543.3,199.3 L555.7,202.4 L568.1,195.5 L580.5,226.2 L592.9,218.6 L605.2,228.0 L617.6,210.6 L630.0,197.5" fill="none" stroke="#c0392b" stroke-width="2.2"/><text x="636" y="201.5" font-size="11.5" fill="#c0392b">B 物流（台中）</text></svg>
+  <p class="note">準時率 = 準時件數 ÷ 配送件數。灰線為 B 物流在桃園倉與高雄倉合計的每週準時率。</p>
+</figure>
+
+<table class="num">
+  <thead>
+    <tr><th>台中倉</th><th>A 物流<br>W30–48</th><th>B 物流<br>W01–29</th><th>B 物流<br>W30–48</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>平均每週配送件數</td><td>1,780</td><td>1,372</td><td>1,438</td></tr>
+    <tr><td>準時率</td><td>96.1%</td><td>94.8%</td><td class="bad">88.6%</td></tr>
+    <tr><td>客訴（每千件）</td><td>5.1</td><td>7.1</td><td class="bad">12.8</td></tr>
+    <tr><td>貨損（每千件）</td><td>3.0</td><td>4.4</td><td>4.5</td></tr>
+    <tr><td>每件配送成本</td><td>78.3 元</td><td>69.0 元</td><td>69.4 元</td></tr>
+  </tbody>
+</table>
+<p class="note">A 物流在台中倉 W01–29 與 W30–48 的準時率都是 96.1%，表現穩定，故只列後段。</p>
+
+<ul>
+  <li><b>是 B 物流台中的問題，不是全公司或季節因素。</b>同期（W30–48）B 物流在桃園倉準時率 94.7%、高雄倉 94.8%，與上半年幾乎一樣；A 物流在台中也沒變。</li>
+  <li><b>不是短暫波動。</b>B 物流台中 W01–29 每週準時率落在 93.8%–95.7%，W30 起 19 週全都落在 87.6%–89.4%，沒有回升趨勢。</li>
+  <li><b>全年平均會低估目前的落差。</b>若只看 48 週合計，B 台中準時率 92.2%、A 96.1%，差 3.8 個百分點；但近 19 週實際差距是 7.5 個百分點。合約談判應以近期表現為準。</li>
+  <li><b>B 的價格優勢穩定，但不足以抵銷。</b>兩家每件成本全年都很穩定，A 約比 B 貴 8.9 元（約 13%）；B 的貨損率全年都比 A 高約五到七成，這點與第 30 週的變化無關。</li>
+</ul>
+
+<h2>二、換約的成本與效益（年化試算）</h2>
+<p>以 B 物流台中近 19 週平均每週 1,438 件、全年 52 週估算，約 74,800 件／年。</p>
+<table class="num">
+  <thead><tr><th>項目</th><th>B 維持現況（88.6%）</th><th>若 B 恢復上半年水準（94.8%）</th></tr></thead>
+  <tbody>
+    <tr><td>改用 A 每年多付的配送費</td><td>約 67 萬元</td><td>約 67 萬元</td></tr>
+    <tr><td>每年減少的延遲配送</td><td>約 5,600 件</td><td>約 990 件</td></tr>
+    <tr><td>每年減少的客訴</td><td>約 580 件</td><td>約 150 件</td></tr>
+    <tr><td>每年減少的貨損</td><td>約 110 件</td><td>約 110 件</td></tr>
+    <tr><td>每避免一件延遲的成本</td><td>約 119 元</td><td>約 675 元</td></tr>
+    <tr><td>每避免一件客訴的成本</td><td>約 1,150 元</td><td>約 4,300 元</td></tr>
+  </tbody>
+</table>
+<p class="note">多付金額 = 74,800 件 × 每件差額 8.9 元（A 78.3 元 − B 69.4 元，W30–48）。資料中沒有延遲或客訴造成的處理成本、補償或客戶流失金額，因此這裡只換算成「每避免一件要花多少錢」，請以公司實際的客訴處理成本判斷是否划算。</p>
+<p>判斷：在 B 維持現況的情況下，每件客訴只要處理成本加上客戶流失風險超過約 1,150 元，換約就划算；以一般客服、補寄與商譽成本來看，門檻不高。換約這個結論的關鍵在於 B 的台中表現會不會恢復——若 B 能恢復到 94.8%，換約的效益就小很多（每避免一件客訴要約 4,300 元）。B 已連續 19 週未改善，且未見原因說明，我們不建議賭它恢復。</p>
+
+<h2>三、風險與簽約前要確認的事</h2>
+<ol>
+  <li><b>A 物流的台中承接量。</b>全部轉過去後，A 在台中每週約要處理 3,200 件，旺季（第 45 週）兩家合計達 3,889 件，約是 A 目前台中量的兩倍。A 在桃園倉單週最高處理過 3,461 件，規模上可行，但台中站能否承接需 A 書面確認。</li>
+  <li><b>A 的單價。</b>試算假設 A 單價維持每件約 78 元。量加倍後應爭取量價折扣；若 A 反而加價，需重算。</li>
+  <li><b>資料看不到的差異。</b>資料沒有配送區域、件型或距離，無法排除兩家在台中負責的路線不同；但 W30 以前兩家準時率差距（1.3 個百分點）與其他兩倉相近，顯示路線組合差異不大。</li>
+  <li><b>B 的下滑原因不明。</b>資料只能看出從第 30 週開始，看不出原因（例如台中站人力、轉運點或承攬商變動）。</li>
+</ol>
+
+<h2>四、建議的下一步</h2>
+<ol>
+  <li><b>本月：</b>向 A 物流詢價並要求書面承接計畫：台中每週 3,200 件、旺季 3,900 件，準時率 ≥ 95% 並附罰則。</li>
+  <li><b>同時：</b>正式要求 B 物流說明台中 W30 起準時率下滑的原因。若 B 能提出可信的改善方案、並接受準時率 ≥ 95% 與罰則條款，可作為談判籌碼；但不因此延後與 A 的簽約時程。</li>
+  <li><b>切換方式：</b>新合約生效後先轉約一半台中量給 A，連續 4 週準時率 ≥ 95% 後再全數轉移，避免一次切換造成斷點；切換避開 11 月旺季。</li>
+</ol>
+
+<p class="note" style="margin-top:28px;border-top:1px solid var(--line);padding-top:10px;">方法說明：所有比率皆以件數加權（加總分子 ÷ 加總分母），不是每週比率的簡單平均。資料共 288 列（48 週 × 3 倉 × 2 家），無缺值、無重複列。分段點第 30 週由 B 物流台中每週準時率的明顯跳降判定。年化數字以 52 週推估並四捨五入。</p>
+</main>
+</body>
+</html>
