@@ -1,7 +1,7 @@
 {
   "files": [
-    "examples/public-datasets/bike-sharing/runs/spec-1/output.html",
-    "examples/public-datasets/bike-sharing/runs/spec-2/output.html"
+    "bike-sharing/runs/spec-1/output.html",
+    "bike-sharing/runs/spec-2/output.html"
   ],
   "checks": [
     {
@@ -348,7 +348,7 @@
     },
     {
       "id": "B3",
-      "name": "語言與主題切換",
+      "name": "語言切換",
       "same": true,
       "values": [
         "✓ 齊全",

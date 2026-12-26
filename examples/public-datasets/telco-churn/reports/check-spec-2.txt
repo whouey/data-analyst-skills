@@ -1,5 +1,5 @@
 
-examples/public-datasets/telco-churn/runs/spec-2/output.html  [decision-memo / manager]  通過 38、未過 0、提醒 0
+telco-churn/runs/spec-2/output.html  [decision-memo / manager]  通過 38、未過 0、提醒 0
   ✓ M1  lang 屬性：zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US
   ✓ M2  viewport 與 title＝h1：viewport=有，title＝h1
   ✓ M3  html 參數：齊全
@@ -38,6 +38,6 @@ examples/public-datasets/telco-churn/runs/spec-2/output.html  [decision-memo / m
   ✓ G3  每圖最多一個強調色：最多 1 個
   ✓ B1  雙語成對、沒有漏翻：62 組成對、單邊 0、語言錯置 0、未翻譯文字 0
   ✓ B2  兩種語言的數字一致：62/62 組數字相同
-  ✓ B3  語言與主題切換：齊全
+  ✓ B3  語言切換：齊全
   ✓ D1  深色主題 token：齊全
   ✓ D2  文字對比度 ≥ 4.5：最低 4.53（淺 muted/accent_soft）

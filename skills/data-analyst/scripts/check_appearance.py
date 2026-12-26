@@ -2,8 +2,9 @@
 """報表外觀檢查器 v0.2：讀最終 HTML，逐條回報 reference/appearance.md 的規則。
 
 不用 LLM、不開瀏覽器、只用標準函式庫，同一份檔案永遠得到同一個結果。
-雙語報表（<html data-langs="zh-TW en-US">）會對每種語言 × 淺色／深色各跑一次，
-每項取最差的結果；另外檢查雙語成對與數字一致（B）、深色 token 與對比度（D）。
+雙語與深色是選用的：報表有 <html data-langs="zh-TW en-US"> 時，對每種語言各跑一次並檢查
+雙語成對與數字一致（B）；有深色 token 時，淺色、深色各跑一次並檢查深色 token（D1）。
+每項取最差的結果。對比度（D2）一律檢查淺色，有深色時也檢查深色。
 
 用法：
   python3 check_appearance.py output.html [--doc one-pager] [--reader exec]
@@ -934,12 +935,12 @@ def check_global(d, langs, presets, brand):
         inline_js = any(n.tag == "script" and not n.attrs.get("src") and "data-lang" in n.get_text(skip=())
                         for n in d.root.iter())
         title_alt = all(A.get("data-title-" + presets[l]["lang"][0].split("-")[0]) for l in langs[1:])
-        miss = [x for x, ok in (("語言切換鈕", "lang" in tog), ("主題切換鈕", "theme" in tog),
-                                ("切換用的內嵌 script", inline_js), ("第二語言的 data-title", title_alt)) if not ok]
-        out.append(R("B3", "語言與主題切換", "pass" if not miss else "fail", "齊全" if not miss else "缺 " + "、".join(miss)))
+        miss = [x for x, ok in (("語言切換鈕", "lang" in tog), ("切換用的內嵌 script", inline_js),
+                                ("第二語言的 data-title", title_alt)) if not ok]
+        out.append(R("B3", "語言切換", "pass" if not miss else "fail", "齊全" if not miss else "缺 " + "、".join(miss)))
     else:
-        for bid, name in (("B1", "雙語成對、沒有漏翻"), ("B2", "兩種語言的數字一致"), ("B3", "語言與主題切換")):
-            out.append(R(bid, name, "fail", "單一語言（html 沒有 data-langs 兩種語言）"))
+        for bid, name in (("B1", "雙語成對、沒有漏翻"), ("B2", "兩種語言的數字一致"), ("B3", "語言切換")):
+            out.append(R(bid, name, "na", "單一語言（選用的雙語沒有啟用）"))
 
     # D1 深色 token：兩個地方都要宣告（跟系統的 @media 與手動切換的 [data-theme="dark"]），值要等於預設
     P = presets[langs[0]]
@@ -961,7 +962,9 @@ def check_global(d, langs, presets, brand):
             if p_.startswith("--"):
                 tgt[p_] = v
     probs = []
-    for where, vars_ in blocks.items():
+    if not blocks["media"] and not blocks["attr"]:
+        out.append(R("D1", "深色主題 token", "na", "只有淺色（選用的深色沒有啟用）"))
+    for where, vars_ in (blocks.items() if (blocks["media"] or blocks["attr"]) else []):
         if not vars_:
             probs.append("缺 " + ("prefers-color-scheme 深色區塊" if where == "media" else '[data-theme="dark"] 區塊'))
             continue
@@ -973,16 +976,16 @@ def check_global(d, langs, presets, brand):
             probs.append(f"{where} 少 {len(missing)} 個 token")
         if off:
             probs.append(f"{where} 值不符：{', '.join(off[:4])}")
-    cs = re.search(r"color-scheme\s*:\s*([^;}]*)", d.css_text)
-    if not cs or "dark" not in cs.group(1):
-        probs.append("沒宣告 color-scheme: light dark")
-    out.append(R("D1", "深色主題 token", "pass" if not probs else "fail", "齊全" if not probs else "；".join(probs)))
+    if blocks["media"] or blocks["attr"]:
+        cs = re.search(r"color-scheme\s*:\s*([^;}]*)", d.css_text)
+        if not cs or "dark" not in cs.group(1):
+            probs.append("沒宣告 color-scheme: light dark")
+        out.append(R("D1", "深色主題 token", "pass" if not probs else "fail", "齊全" if not probs else "；".join(probs)))
 
     # D2 對比度：文字色對背景色都要 4.5:1 以上（WCAG AA），淺色、深色各算一次
     worst, fails = None, []
     for theme, vars_ in (("淺", d.light_vars), ("深", {**d.light_vars, **d.dark_vars})):
         if theme == "深" and not d.dark_vars:
-            fails.append("沒有深色")
             continue
         for fg in TEXT_TOKENS:
             for bg in BG_TOKENS:
@@ -1028,8 +1031,8 @@ def load_preset(pid):
 
 def run_one(path, args):
     brand = json.loads(Path(args.brand).read_text(encoding="utf-8")) if args.brand else {}
-    probe = Doc(path, load_preset(args.preset), brand, args.doc, args.reader)
-    langs = probe.html.attrs.get("data-langs", "").split() or [args.preset]
+    probe = Doc(path, load_preset("zh-TW"), brand, args.doc, args.reader)
+    langs = probe.html.attrs.get("data-langs", "").split() or [args.preset_given or probe.html.attrs.get("data-preset") or "zh-TW"]
     presets = {l: load_preset(l) for l in langs}
     primary = presets[langs[0]]
     execs = sorted({w for p in presets.values() for w in p.get("exec_audiences", [])})
@@ -1057,7 +1060,7 @@ def main(argv=None):
     ap.add_argument("files", nargs="+")
     ap.add_argument("--doc", choices=["one-pager", "decision-memo"])
     ap.add_argument("--reader", choices=["exec", "manager", "mobile", "finance"])
-    ap.add_argument("--preset", default="zh-TW")
+    ap.add_argument("--preset", dest="preset_given", help="預設讀 html 的 data-preset，沒有就用 zh-TW")
     ap.add_argument("--brand")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)

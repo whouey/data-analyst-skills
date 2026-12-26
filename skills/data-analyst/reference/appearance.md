@@ -5,25 +5,23 @@
 
 規則分兩級：**必須**（檢查器判 fail）和**建議**（判 warn）。每條規則有編號，檢查器回報同一個編號。
 
-v0.2 起，每份報表都是**同一份檔案裡繁中、英文兩種語言**，讀者用右上角的按鈕切換；並且支援**淺色與深色**，預設跟著系統設定。檢查器會對「繁中 × 淺色、繁中 × 深色、英文 × 淺色、英文 × 深色」四種組合各跑一次所有規則，每項取最差的結果（第 13、14 節）。
+報表預設是單一語言（繁中或英文，`data-preset` 選 `zh-TW` 或 `en-US`）、淺色。v0.2 另有兩個**選用功能**，只在使用者要求時才加：同一份報表放繁中與英文、用按鈕切換（第 13 節），以及跟著系統的深色主題（第 14 節）。報表用了哪個功能，檢查器就對每種語言、每種主題各跑一次所有規則，每項取最差的結果；沒用的功能，相關檢查標為不適用。
 
 ## 0. 怎麼用
 
 1. 決定四個參數，寫在 `<html>` 上：
 
    ```html
-   <html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-langs="zh-TW en-US" data-reader="exec"
-         data-title-en="英文版的 h1">
+   <html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="exec">
    ```
 
    | 參數 | 值 | 預設 |
    |---|---|---|
    | `data-doc` | `one-pager`、`decision-memo` | 必填 |
-   | `data-preset` | 主要語言的預設：`zh-TW` | `zh-TW` |
-   | `data-langs` | 兩種語言，主要語言在前：`zh-TW en-US`（見第 13 節） | 必填 |
-   | `data-title-en` | 英文版的 h1，切到英文時拿來當 `<title>` | 必填 |
+   | `data-preset` | `zh-TW`、`en-US`（`lang` 對應 `zh-Hant-TW`、`en-US`） | `zh-TW` |
+   | `data-langs`、`data-title-en` | 只有選用的雙語才需要（見第 13 節） | 無 |
    | `data-reader` | `exec`、`manager`、`mobile`、`finance`（見第 10 節） | `manager` |
-   | 讀者 | 兩個 `<meta name="audience">`，各帶 `lang`，寫實際的職稱（`人資長`／`CHRO`） | 必填 |
+   | 讀者 | `<meta name="audience" content="人資長">`，寫實際的職稱；雙語時每種語言一個，各帶 `lang` | 必填 |
    | 品牌檔 | `brand.json`（見第 11 節） | 無 |
 
 2. 從 `templates/one-pager.html` 或 `templates/decision-memo.html` 開始寫，不要從空白頁開始。範本已經內嵌 `tokens.css`，只換內容，不改 CSS。
@@ -202,9 +200,9 @@ v0.2 起，每份報表都是**同一份檔案裡繁中、英文兩種語言**�
 - **R2 必須**：`@media print` 拿掉陰影與背景色、`figure`、`.kpi`、`tr` 不跨頁斷開。
 - **R3 必須**：`@media (max-width: 600px)` KPI 改兩欄、圖改全寬、表格外包 `.table-wrap` 可橫向捲動。
 
-## 13. 雙語（B）
+## 13. 選用：雙語（B）
 
-同一份檔案放繁中和英文兩個版本，數字、圖形、版面共用；讀者按右上角的按鈕切換，選擇會記住。沒選過時跟瀏覽器語言，關掉 JavaScript 時顯示主要語言。
+使用者要求時才加；範例見 `templates/bilingual-dark/`，CSS 與切換鈕在 `templates/options/`。同一份檔案放繁中和英文兩個版本，數字、圖形、版面共用；讀者按右上角的按鈕切換，選擇會記住。沒選過時跟瀏覽器語言，關掉 JavaScript 時顯示主要語言。
 
 - 每一段讀者看得到的文字都寫兩次，用 `lang` 標記並排，中文在前：
 
@@ -217,14 +215,16 @@ v0.2 起，每份報表都是**同一份檔案裡繁中、英文兩種語言**�
 - 沒有字的東西（純數字、%、▲▼、`2026 Q3`）只寫一次，放在成對的元素外面。
 - 單位不同時，數值跟著單位一起寫兩次：`1.86 億元` 對 `NT$186M`、`9,860`（萬元）對 `98.6`（NT$M）。
 - 英文版照 `presets/en-US.md`；中文版照 `presets/zh-TW.md`。兩種語言各自要符合所有規則（字數、標題、單位、日期）。
-- 切換鈕與切換用的 script 照範本原樣保留（`<nav class="doc-tools">`、`data-toggle="lang"`、`data-toggle="theme"`）。
+- 貼上 `options/bilingual.css`、`options/toggle-script.html` 與 `options/toggle-buttons.html`（沒加深色時拿掉主題鈕）。
 
 - **B1 必須**：每個帶 `lang` 的元素都有另一種語言的元素緊鄰成對；成對元素外面沒有文字；中文那半有中文字，英文那半沒有中文字。
 - **B2 必須**：每一對裡的數字一致。檢查器比前 3 位有效數字，所以單位換算（萬、億、K、M）不算不一致；月份英文名稱會換成數字比對。英文版裡，中文寫成數字的地方也要寫數字（`4 quarters`，不寫 `four quarters`）。
-- **B3 必須**：有語言與主題兩個切換鈕、切換用的內嵌 script，以及 `data-title-en`。
+- **B3 必須**：有語言切換鈕、切換用的內嵌 script，以及 `data-title-en`。
+- 沒有 `data-langs` 兩種語言時，B1–B3 不適用。
 
-## 14. 淺色與深色（D）
+## 14. 選用：深色（D）
 
+- 使用者要求時才加：把 `templates/options/dark.css` 貼在 tokens 後面，值不要改。想讓讀者手動切換時，再加切換 script 與主題鈕。
 - 預設跟系統（`prefers-color-scheme`）；讀者也能用按鈕手動切換，選擇會記住。列印一律用淺色。
 - 深色只換 token 值，不改版面；好壞色、強調色的用法完全一樣。
 
@@ -238,4 +238,5 @@ v0.2 起，每份報表都是**同一份檔案裡繁中、英文兩種語言**�
 | `--series` `--series-2` | `#566070` `#3C4350` |
 
 - **D1 必須**：`@media (prefers-color-scheme: dark)` 和 `:root[data-theme="dark"]` 兩處都宣告全部 15 個顏色 token，值等於上表（品牌檔可用 `accent_dark`、`accent_soft_dark` 覆寫強調色）；`:root` 宣告 `color-scheme: light dark`。
-- **D2 必須**：淺色、深色兩種主題裡，文字色（ink、ink-2、muted、neutral、accent、good、bad、up、down）對背景色（bg、surface、accent-soft）的對比度都至少 4.5:1（WCAG AA）。v0.2 因此把淺色的 muted、neutral 從 `#8A93A3` 調深到 `#646C7B`，good 從 `#2E7D32` 調深到 `#277230`。
+- 沒有深色 token 時，D1 不適用。
+- **D2 必須**：淺色（有深色時也算深色）裡，文字色（ink、ink-2、muted、neutral、accent、good、bad、up、down）對背景色（bg、surface、accent-soft）的對比度都至少 4.5:1（WCAG AA）。v0.2 因此把淺色的 muted、neutral 從 `#8A93A3` 調深到 `#646C7B`，good 從 `#2E7D32` 調深到 `#277230`。

@@ -1,6 +1,6 @@
 # data-analyst-skills
 
-An agent skill that turns a data file into a **one-page summary** or a **decision memo**: a single HTML file where every number comes from computed facts, common data traps are checked before writing, and the look is the same every time you run it. Each report carries **Traditional Chinese and English** in the same file (the reader switches with a button) and has **light and dark themes** that follow the system.
+An agent skill that turns a data file into a **one-page summary** or a **decision memo**: a single HTML file where every number comes from computed facts, common data traps are checked before writing, and the look is the same every time you run it. Two optional features, added when you ask for them: **Traditional Chinese and English in one report** with a switch button, and a **dark theme** that follows the system. The examples and the showcase use both.
 
 [繁體中文說明](README.zh-TW.md) · [Before/after showcase](site/) · [Appearance spec](skills/data-analyst/reference/appearance.md) · [Evals](evals/)
 
@@ -18,8 +18,8 @@ This pack gives the agent a fixed document structure, a design spec with a templ
 | `skills/data-analyst/reference/appearance.md` | Appearance spec v0: layout, type scale, colour, number formats, charts, reader modes. Each rule has an ID the checker reports |
 | `skills/data-analyst/reference/presets/zh-TW.*`, `en-US.*` | Language presets for the two halves of each report: Taiwan wording, punctuation and 萬/億 units; English K/M/B units and dates |
 | `skills/data-analyst/reference/analysis-rules.md` | Data checks, fact types, chart choice and 22 content rules |
-| `skills/data-analyst/templates/` | One-pager and decision-memo templates with design tokens |
-| `skills/data-analyst/scripts/check_appearance.py` | Checker: 41 checks, run for each language in each theme, plus pairing, number consistency between languages and dark-theme contrast; standard library only, deterministic; `compare` mode diffs two runs |
+| `skills/data-analyst/templates/` | One-pager and decision-memo templates with design tokens; `bilingual-dark/` shows both options, `options/` holds their CSS and switch buttons |
+| `skills/data-analyst/scripts/check_appearance.py` | Checker: up to 41 checks, standard library only, deterministic; for bilingual or dark reports it runs every rule for each language and theme and checks that the languages pair up with the same numbers; `compare` mode diffs two runs |
 | `evals/` | Trap datasets (Simpson's paradox, duplicate rows, partial period), answer keys and a scorer |
 | `examples/` | Raw agent outputs with and without the skill, checker reports, blind-judge verdicts |
 | `site/` | Static before/after showcase built from `examples/public-datasets` |
@@ -49,12 +49,12 @@ All runs below used the same Claude model through Claude Code subagents, each in
 
 | Scenario | Document | Without skill: checks passed | With skill | Checks that differ between the 2 runs (without / with) |
 |---|---|---|---|---|
-| Telco churn (IBM) | Decision memo | 55%, 48% | 100%, 100% | 5 / 1 |
+| Telco churn (IBM) | Decision memo | 55%, 48% | 100%, 100% | 6 / 1 |
 | Online Retail II (UCI) | One-pager for a CEO | 42%, 52% | 100%, 100% | 7 / 0 |
-| Bike Sharing (UCI) | Decision memo | 58%, 55% | 100%, 100% | 4 / 1 |
+| Bike Sharing (UCI) | Decision memo | 58%, 55% | 100%, 100% | 5 / 1 |
 | Taiwan tourism (data.gov.tw) | One-pager | 52%, 52% | 100%, 100% | 4 / 2 |
 
-All 8 with-skill reports pass all 38–41 checks in Chinese and English, light and dark. The percentages leave out 10 checks the task didn't ask for and an agent without the skill can't know about: 5 that test the spec's own markup, and the 5 bilingual and dark-theme checks. The remaining differences between with-skill runs are choices that both pass, such as whether to include a table.
+These with-skill runs had both options on (an earlier draft of v0.2 made them the default; with the current skill an agent adds them only when asked). All 8 pass all 38–41 checks in Chinese and English, light and dark. The percentages leave out 10 checks the task didn't ask for and an agent without the skill can't know about: 5 that test the spec's own markup, and the 5 bilingual and dark-theme checks. The remaining differences between with-skill runs are choices that both pass, such as whether to include a table.
 
 **Five synthetic topics** (`examples/appearance-before-after`, 3 runs per arm, 30 runs, run with spec v0 before the bilingual and dark-theme rules): with the skill 15 of 15 outputs passed every check with 0 differences between runs; without it 44–58% of checks passed, with 6–11 differences. A blind judge preferred the skill's output in 12 of 15 pairs; the one topic it lost (an employee survey) led to two spec changes; after them the average scores were close (7.7 vs 7.3) but the skill won only 1 of 3 pairs.
 

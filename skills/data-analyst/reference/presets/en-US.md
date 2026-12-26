@@ -1,6 +1,6 @@
 # Preset: en-US (English, United States conventions)
 
-The English half of a bilingual report follows this file; the checker reads `en-US.json`, and the two must match. Rules that are only about Chinese (Z1–Z4) don't apply.
+An English report, or the English half of a bilingual report, follows this file; the checker reads `en-US.json`, and the two must match. Rules that are only about Chinese (Z1–Z4) don't apply.
 
 ## Language
 
@@ -9,11 +9,10 @@ The English half of a bilingual report follows this file; the checker reads `en-
 
 ## Font
 
-The report has one font stack for both languages (the primary preset's). For an English-only document:
+Same stack as `tokens.css`, so the template works unchanged for English (these fonts include Latin letters):
 
 ```css
-font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-line-height: 1.5;
+font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 ```
 
 ## Money (F1, F7)

@@ -9,7 +9,7 @@
     "runs": [
      {
       "pass": 17,
-      "applicable": 41,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -30,18 +30,14 @@
        "K2",
        "G2",
        "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
        "D2"
       ],
       "visible_pass": 17,
       "visible_applicable": 31
      },
      {
-      "pass": 15,
-      "applicable": 41,
+      "pass": 16,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -62,18 +58,13 @@
        "H1",
        "K2",
        "G2",
-       "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
-       "D2"
+       "G3"
       ],
       "visible_pass": 15,
       "visible_applicable": 31
      }
     ],
-    "differ": 5,
+    "differ": 6,
     "total": 41
    },
    "spec": {
@@ -108,7 +99,7 @@
     "runs": [
      {
       "pass": 13,
-      "applicable": 41,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -133,10 +124,6 @@
        "K2",
        "G2",
        "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
        "D2"
       ],
       "visible_pass": 13,
@@ -144,7 +131,7 @@
      },
      {
       "pass": 16,
-      "applicable": 41,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -166,10 +153,6 @@
        "K2",
        "G2",
        "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
        "D2"
       ],
       "visible_pass": 16,
@@ -211,7 +194,7 @@
     "runs": [
      {
       "pass": 18,
-      "applicable": 41,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -231,18 +214,14 @@
        "K2",
        "G2",
        "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
        "D2"
       ],
       "visible_pass": 18,
       "visible_applicable": 31
      },
      {
-      "pass": 17,
-      "applicable": 41,
+      "pass": 18,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -262,18 +241,13 @@
        "H1",
        "K2",
        "G2",
-       "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
-       "D2"
+       "G3"
       ],
       "visible_pass": 17,
       "visible_applicable": 31
      }
     ],
-    "differ": 4,
+    "differ": 5,
     "total": 41
    },
    "spec": {
@@ -308,7 +282,7 @@
     "runs": [
      {
       "pass": 16,
-      "applicable": 41,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -330,10 +304,6 @@
        "K2",
        "G2",
        "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
        "D2"
       ],
       "visible_pass": 16,
@@ -341,7 +311,7 @@
      },
      {
       "pass": 16,
-      "applicable": 41,
+      "applicable": 37,
       "fails": [
        "M2",
        "M3",
@@ -363,10 +333,6 @@
        "K2",
        "G2",
        "G3",
-       "B1",
-       "B2",
-       "B3",
-       "D1",
        "D2"
       ],
       "visible_pass": 16,

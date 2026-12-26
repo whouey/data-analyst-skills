@@ -1,4 +1,4 @@
-2 份檔案，41 項檢查中 5 項不一致
+2 份檔案，41 項檢查中 6 項不一致
   = M1  lang 屬性：✓ zh-Hant-TW ｜ ✓ zh-Hant-TW
   = M2  viewport 與 title＝h1：✗ viewport=有，title≠h1 ｜ ✗ viewport=有，title≠h1
   = M3  html 參數：✗ 缺 data-doc、data-preset、data-reader ｜ ✗ 缺 data-doc、data-preset、data-reader
@@ -35,8 +35,8 @@
   = G1  內嵌 SVG 圖：✓ SVG ｜ ✓ SVG
   = G2  figure＋圖說含單位：✗ 0/1 ｜ ✗ 0/1
   = G3  每圖最多一個強調色：✗ 最多 3 個 ｜ ✗ 最多 3 個
-  = B1  雙語成對、沒有漏翻：✗ 單一語言（html 沒有 data-langs 兩種語言） ｜ ✗ 單一語言（html 沒有 data-langs 兩種語言）
-  = B2  兩種語言的數字一致：✗ 單一語言（html 沒有 data-langs 兩種語言） ｜ ✗ 單一語言（html 沒有 data-langs 兩種語言）
-  = B3  語言與主題切換：✗ 單一語言（html 沒有 data-langs 兩種語言） ｜ ✗ 單一語言（html 沒有 data-langs 兩種語言）
-  = D1  深色主題 token：✗ 缺 prefers-color-scheme 深色區塊；缺 [data-theme="dark"] 區塊；沒宣告 color-scheme: light dark ｜ ✗ 缺 prefers-color-scheme 深色區塊；缺 [data-theme="dark"] 區塊；沒宣告 color-scheme: light dark
-  = D2  文字對比度 ≥ 4.5：✗ 找不到顏色 token ｜ ✗ 最低 5.09（淺 good/bg）
+  = B1  雙語成對、沒有漏翻：– 單一語言（選用的雙語沒有啟用） ｜ – 單一語言（選用的雙語沒有啟用）
+  = B2  兩種語言的數字一致：– 單一語言（選用的雙語沒有啟用） ｜ – 單一語言（選用的雙語沒有啟用）
+  = B3  語言切換：– 單一語言（選用的雙語沒有啟用） ｜ – 單一語言（選用的雙語沒有啟用）
+  = D1  深色主題 token：– 只有淺色（選用的深色沒有啟用） ｜ – 只有淺色（選用的深色沒有啟用）
+  ≠ D2  文字對比度 ≥ 4.5：✗ 找不到顏色 token ｜ ✓ 最低 5.09（淺 good/bg）

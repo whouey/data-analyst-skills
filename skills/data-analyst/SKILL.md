@@ -1,6 +1,6 @@
 ---
 name: data-analyst
-description: Turn a data file (CSV, Excel, Parquet, JSON or pasted query results, up to about a million rows) into a one-page summary or a decision memo as a single HTML file in Traditional Chinese and English (switchable in the page) with light and dark themes, with every number traced to a computed fact, data traps checked before writing, and a consistent, checkable look. Use when someone asks for an analysis, a monthly or weekly KPI summary, a recommendation between options, or "what does this data say" and wants a document a manager can read. Not for dashboards, slide decks, long reports, pipelines or database connections.
+description: Turn a data file (CSV, Excel, Parquet, JSON or pasted query results, up to about a million rows) into a one-page summary or a decision memo as a single HTML file, with every number traced to a computed fact, data traps checked before writing, and a consistent, checkable look. Use when someone asks for an analysis, a monthly or weekly KPI summary, a recommendation between options, or "what does this data say" and wants a document a manager can read. Not for dashboards, slide decks, long reports, pipelines or database connections.
 license: MIT for scripts; CC BY-SA 4.0 for files in reference/ (see LICENSE.md there)
 ---
 
@@ -13,8 +13,6 @@ You produce one of two documents:
 | One-page summary | `one-pager` | Understand where things stand in 30 seconds | Conclusion title → 3–5 KPIs → 1–3 charts → optional table → caveats → 1–3 actions |
 | Decision memo | `decision-memo` | Pick one of 2–3 options | Recommendation as title (BLUF) → decision request → context (SCQA) → options table → evidence → risks → next steps |
 
-Every report is one file with **both Traditional Chinese and English** (the reader switches with a button) and **light and dark themes** (following the system by default). Numbers, charts and layout are shared; only the words are written twice.
-
 The principle: **compute first, then write, then check.** Facts come from code you run, not from reading the data by eye. Every number in the text must match a computed fact. The finished HTML must pass `scripts/check_appearance.py`.
 
 ## Files
@@ -22,12 +20,12 @@ The principle: **compute first, then write, then check.** Facts come from code y
 | Read when | File |
 |---|---|
 | Step 6–8, always | `reference/appearance.md` (layout, type, colour, numbers, charts; rule IDs the checker reports) |
-| Step 6–8 | `reference/presets/zh-TW.md` (Chinese half: punctuation, dates, 萬/億 units) and `reference/presets/en-US.md` (English half: K/M/B units, dates) |
+| Step 6–8 | `reference/presets/zh-TW.md` (Traditional Chinese: punctuation, dates, 萬/億 units) or `reference/presets/en-US.md` (English: K/M/B units, dates) |
 | Steps 2–7 | `reference/analysis-rules.md` (data checks, fact types, chart choice, writing and content rules) |
 | Step 7 | `templates/one-pager.html` or `templates/decision-memo.html` (start from these, never from a blank page) |
 | Step 8 | `scripts/check_appearance.py` |
 
-The language pair is `zh-TW` (primary) + `en-US`. Sections 13 and 14 of `appearance.md` say how to mark the two languages and the dark theme.
+Write the report in one language: the one the user writes in, or the reader's if the user says so. Set `data-preset` to `zh-TW` or `en-US` and `lang` to match. A light theme is the default.
 
 ## Workflow
 
@@ -39,8 +37,14 @@ Keep the intermediate files in the working folder so the user (or a reviewer) ca
 4. **Compute facts** → `facts.json`: each fact has an `id`, value, formula, `n` and flags (small sample, partial period, driven by one record). Use the ten fact types in `reference/analysis-rules.md`. Always compute the overall figure and the segment figures together, so a Simpson's paradox shows up.
 5. **Choose charts**: write the message first, then the comparison type (composition, ranking, time, distribution, correlation, deviation), then the chart.
 6. **Draft** → `draft.json` (or notes): conclusion, supporting points, chart specs, caveats, actions. Mark which fact ids each sentence uses. A causal sentence needs a decomposition fact behind it; otherwise word it as a correlation.
-7. **Write the HTML** from the template. Replace content only; keep the CSS, the toggle buttons and the toggle script (change only the `/* brand */` and `/* brand-dark */` blocks if a `brand.json` is given). Put the parameters on `<html>` (`data-langs="zh-TW en-US"`, `data-title-en`) and the reader's title in two `<meta name="audience">` tags, one per language. Write every piece of visible text twice, as a `lang="zh-Hant-TW"` element followed by a `lang="en"` element. Every number in both languages must equal a fact in `facts.json`, formatted per each preset (`1.86 億元` and `NT$186M`).
-8. **Check**: run `python3 scripts/check_appearance.py output.html` (add `--brand brand.json` if there is one). It checks both languages in both themes, plus that the two languages pair up and carry the same numbers. Fix every `fail`. A `warn` may stay if the caveats say why. Then self-check the judgment rules (I5, I6, W1–W3, A2 in `reference/analysis-rules.md`). At most three rounds; anything still wrong goes into the caveats, plainly.
+7. **Write the HTML** from the template. Replace content only; don't change the CSS except the `/* brand */` block if a `brand.json` is given. Put the parameters on `<html>` and the reader's title in `<meta name="audience">`. Every number in the text must equal a fact in `facts.json`, formatted per the preset.
+8. **Check**: run `python3 scripts/check_appearance.py output.html` (add `--brand brand.json` if there is one). If the report uses the options below, it also checks each language and each theme. Fix every `fail`. A `warn` may stay if the caveats say why. Then self-check the judgment rules (I5, I6, W1–W3, A2 in `reference/analysis-rules.md`). At most three rounds; anything still wrong goes into the caveats, plainly.
+
+## Options, only when the user asks
+
+- **Two languages in one report** (Traditional Chinese and English, with a switch button): start from `templates/bilingual-dark/`, write every piece of visible text twice as a `lang="zh-Hant-TW"` element followed by a `lang="en"` element, and keep the numbers the same in both (`1.86 億元` and `NT$186M`). See `appearance.md` §13.
+- **Dark theme** (follows the system, with an optional switch): add `templates/options/dark.css` after the tokens without changing its values. See `appearance.md` §14.
+- The two options are independent. `templates/bilingual-dark/` shows both together; drop the parts you don't need (`options/bilingual.css`, the language button and the script for bilingual; `options/dark.css` and the theme button for dark).
 
 ## Hard rules
 

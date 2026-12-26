@@ -1,5 +1,5 @@
 {
-  "examples/public-datasets/tw-tourism/runs/spec-2/output.html": [
+  "tw-tourism/runs/spec-2/output.html": [
     {
       "id": "M1",
       "name": "lang 屬性",
@@ -306,7 +306,7 @@
     },
     {
       "id": "B3",
-      "name": "語言與主題切換",
+      "name": "語言切換",
       "status": "pass",
       "observed": "齊全",
       "detail": "",

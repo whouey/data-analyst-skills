@@ -1,7 +1,7 @@
 {
   "files": [
-    "examples/public-datasets/telco-churn/runs/bare-1/output.html",
-    "examples/public-datasets/telco-churn/runs/bare-2/output.html"
+    "telco-churn/runs/bare-1/output.html",
+    "telco-churn/runs/bare-2/output.html"
   ],
   "checks": [
     {
@@ -333,8 +333,8 @@
       "name": "雙語成對、沒有漏翻",
       "same": true,
       "values": [
-        "✗ 單一語言（html 沒有 data-langs 兩種語言）",
-        "✗ 單一語言（html 沒有 data-langs 兩種語言）"
+        "– 單一語言（選用的雙語沒有啟用）",
+        "– 單一語言（選用的雙語沒有啟用）"
       ]
     },
     {
@@ -342,17 +342,17 @@
       "name": "兩種語言的數字一致",
       "same": true,
       "values": [
-        "✗ 單一語言（html 沒有 data-langs 兩種語言）",
-        "✗ 單一語言（html 沒有 data-langs 兩種語言）"
+        "– 單一語言（選用的雙語沒有啟用）",
+        "– 單一語言（選用的雙語沒有啟用）"
       ]
     },
     {
       "id": "B3",
-      "name": "語言與主題切換",
+      "name": "語言切換",
       "same": true,
       "values": [
-        "✗ 單一語言（html 沒有 data-langs 兩種語言）",
-        "✗ 單一語言（html 沒有 data-langs 兩種語言）"
+        "– 單一語言（選用的雙語沒有啟用）",
+        "– 單一語言（選用的雙語沒有啟用）"
       ]
     },
     {
@@ -360,20 +360,20 @@
       "name": "深色主題 token",
       "same": true,
       "values": [
-        "✗ 缺 prefers-color-scheme 深色區塊；缺 [data-theme=\"dark\"] 區塊；沒宣告 color-scheme: light dark",
-        "✗ 缺 prefers-color-scheme 深色區塊；缺 [data-theme=\"dark\"] 區塊；沒宣告 color-scheme: light dark"
+        "– 只有淺色（選用的深色沒有啟用）",
+        "– 只有淺色（選用的深色沒有啟用）"
       ]
     },
     {
       "id": "D2",
       "name": "文字對比度 ≥ 4.5",
-      "same": true,
+      "same": false,
       "values": [
         "✗ 找不到顏色 token",
-        "✗ 最低 5.09（淺 good/bg）"
+        "✓ 最低 5.09（淺 good/bg）"
       ]
     }
   ],
-  "differ": 5,
+  "differ": 6,
   "total": 41
 }

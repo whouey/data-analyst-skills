@@ -1,5 +1,5 @@
 
-examples/public-datasets/bike-sharing/runs/bare-2/output.html  [one-pager / manager]  通過 17、未過 24、提醒 0
+bike-sharing/runs/bare-2/output.html  [one-pager / manager]  通過 18、未過 19、提醒 0
   ✓ M1  lang 屬性：zh-Hant-TW
   ✗ M2  viewport 與 title＝h1：viewport=有，title≠h1
   ✗ M3  html 參數：缺 data-doc、data-preset、data-reader
@@ -36,8 +36,8 @@ examples/public-datasets/bike-sharing/runs/bare-2/output.html  [one-pager / mana
   ✓ G1  內嵌 SVG 圖：SVG
   ✗ G2  figure＋圖說含單位：0/2
   ✗ G3  每圖最多一個強調色：最多 5 個
-  ✗ B1  雙語成對、沒有漏翻：單一語言（html 沒有 data-langs 兩種語言）
-  ✗ B2  兩種語言的數字一致：單一語言（html 沒有 data-langs 兩種語言）
-  ✗ B3  語言與主題切換：單一語言（html 沒有 data-langs 兩種語言）
-  ✗ D1  深色主題 token：缺 prefers-color-scheme 深色區塊；缺 [data-theme="dark"] 區塊；沒宣告 color-scheme: light dark
-  ✗ D2  文字對比度 ≥ 4.5：最低 4.64（淺 muted/accent_soft）  （沒有深色）
+  – B1  雙語成對、沒有漏翻：單一語言（選用的雙語沒有啟用）
+  – B2  兩種語言的數字一致：單一語言（選用的雙語沒有啟用）
+  – B3  語言切換：單一語言（選用的雙語沒有啟用）
+  – D1  深色主題 token：只有淺色（選用的深色沒有啟用）
+  ✓ D2  文字對比度 ≥ 4.5：最低 4.64（淺 muted/accent_soft）
