@@ -1,5 +1,5 @@
 
-examples/public-datasets/telco-churn/runs/bare-1/output.html  [decision-memo / manager]  通過 16、未過 18、提醒 0
+telco-churn/runs/bare-1/output.html  [one-pager / manager]  通過 17、未過 20、提醒 0
   ✓ M1  lang 屬性：zh-Hant-TW
   ✗ M2  viewport 與 title＝h1：viewport=有，title≠h1
   ✗ M3  html 參數：缺 data-doc、data-preset、data-reader
@@ -7,14 +7,14 @@ examples/public-datasets/telco-churn/runs/bare-1/output.html  [decision-memo / m
   ✗ M6  讀者職稱與 data-reader：（無） → （無）  （缺 meta audience）
   ✗ M5  頁尾 notes 四項：無頁尾：無
   ✗ L1  區塊順序：無 data-role 標記
-  ✗ L2  數量上限：KPI 4、圖 1、表 2（5 列）、行動 ?  （行動 未標記 點）
-  ✗ L3  正文字數：1391 字（上限 1200）
+  ✗ L2  數量上限：KPI 4、圖 1、表 2（5 列）、行動 ?  （表 2 張／5 列；行動 未標記 點）
+  ✗ L3  正文字數：1391 字（上限 600）
   ✗ Y1  字體堆疊：-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif
   ✓ Y2  正文行高：1.7
   ✗ Y3  字級只用 6 級：7 種字級，規範外：14px, 16px, 22px, 24px
   ✓ Y4  中文不用斜體：0 處
   ✓ Y5  等寬數字：有
-  ✗ P1  顏色都在調色盤：規範外 4 色：#59636E, #0B5CAD, #FFF8E5, #9A6700  （#59636E 在 css .meta color；#0B5CAD 在 css .rec border-left；#FFF8E5 在 css .warn background；#9A6700 在 css .warn border-left）
+  ✗ P1  顏色都在調色盤：規範外 5 色：#59636E, #0B5CAD, #8C959F, #FFF8E5, #9A6700  （#59636E 在 css .meta color；#0B5CAD 在 css .rec border-left；#8C959F 在 css .chart .ref stroke；#FFF8E5 在 css .warn background；#9A6700 在 css .warn border-left）
   ✗ P2  唯一強調色：主色 #0B5CAD，另有 2 個彩色：accent, #9A6700
   ✗ P3  增減色：未定義增減色
   ✗ P4  依好壞上色：沒有用好壞色標示的增減值
@@ -31,8 +31,13 @@ examples/public-datasets/telco-churn/runs/bare-1/output.html  [decision-memo / m
   ✓ Z4  台灣用詞：無對岸用詞
   ✗ H1  h1 是結論句：過長  （41 字｜月約客戶「轉一年約享折扣」：建議先做、但先小規模驗證，第一波只針對光纖網路月約客戶）
   ✓ H2  h2 長度：過長 0 個
-  – K1  KPI 數量：備忘錄不檢查
-  – K2  KPI 有比較基準：備忘錄不檢查
+  ✓ K1  KPI 數量：4 張
+  ✗ K2  KPI 有比較基準：2/4
   ✓ G1  內嵌 SVG 圖：SVG
   ✗ G2  figure＋圖說含單位：0/1
-  ✗ G3  每圖最多一個強調色：最多 2 個
+  ✗ G3  每圖最多一個強調色：最多 3 個
+  – B1  雙語成對、沒有漏翻：單一語言（選用的雙語沒有啟用）
+  – B2  兩種語言的數字一致：單一語言（選用的雙語沒有啟用）
+  – B3  語言切換：單一語言（選用的雙語沒有啟用）
+  – D1  深色主題 token：只有淺色（選用的深色沒有啟用）
+  ✗ D2  文字對比度 ≥ 4.5：找不到顏色 token

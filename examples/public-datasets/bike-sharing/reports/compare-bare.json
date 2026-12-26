@@ -1,7 +1,7 @@
 {
   "files": [
-    "examples/public-datasets/bike-sharing/runs/bare-1/output.html",
-    "examples/public-datasets/bike-sharing/runs/bare-2/output.html"
+    "bike-sharing/runs/bare-1/output.html",
+    "bike-sharing/runs/bare-2/output.html"
   ],
   "checks": [
     {
@@ -79,10 +79,10 @@
     {
       "id": "L3",
       "name": "正文字數",
-      "same": false,
+      "same": true,
       "values": [
-        "✗ 1298 字（上限 1200）",
-        "✓ 1098 字（上限 1200）"
+        "✗ 1298 字（上限 600）",
+        "✗ 1098 字（上限 600）"
       ]
     },
     {
@@ -136,7 +136,7 @@
       "same": true,
       "values": [
         "✗ 規範外 8 色：#2E7D4F, #F3E1DA, #8A3B1E, #C9D6E3, #F7E9E4, #C0782A",
-        "✗ 規範外 9 色：#1F2933, #5F6B7A, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC"
+        "✗ 規範外 9 色：#1F2933, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC, #8C97A4"
       ]
     },
     {
@@ -288,8 +288,8 @@
       "name": "KPI 數量",
       "same": true,
       "values": [
-        "– 備忘錄不檢查",
-        "– 備忘錄不檢查"
+        "✓ 3 張",
+        "✓ 3 張"
       ]
     },
     {
@@ -297,8 +297,8 @@
       "name": "KPI 有比較基準",
       "same": true,
       "values": [
-        "– 備忘錄不檢查",
-        "– 備忘錄不檢查"
+        "✗ 0/3",
+        "✗ 0/3"
       ]
     },
     {
@@ -327,8 +327,53 @@
         "✗ 最多 4 個",
         "✗ 最多 5 個"
       ]
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "same": true,
+      "values": [
+        "– 單一語言（選用的雙語沒有啟用）",
+        "– 單一語言（選用的雙語沒有啟用）"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "same": true,
+      "values": [
+        "– 單一語言（選用的雙語沒有啟用）",
+        "– 單一語言（選用的雙語沒有啟用）"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "語言切換",
+      "same": true,
+      "values": [
+        "– 單一語言（選用的雙語沒有啟用）",
+        "– 單一語言（選用的雙語沒有啟用）"
+      ]
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "same": true,
+      "values": [
+        "– 只有淺色（選用的深色沒有啟用）",
+        "– 只有淺色（選用的深色沒有啟用）"
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "same": false,
+      "values": [
+        "✗ 找不到顏色 token",
+        "✓ 最低 4.64（淺 muted/accent_soft）"
+      ]
     }
   ],
   "differ": 5,
-  "total": 36
+  "total": 41
 }

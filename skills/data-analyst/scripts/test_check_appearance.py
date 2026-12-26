@@ -1,6 +1,6 @@
 """檢查器的回歸測試：範本必須全過；已知的裸 agent 輸出必須抓到特定問題。
 用法：python3 test_check_appearance.py"""
-import json, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,7 +14,7 @@ def run(path, *extra):
 
 
 ok = True
-for t in sorted((HERE.parent / "templates").glob("*.html")):
+for t in sorted((HERE.parent / "templates").glob("*.html")) + sorted((HERE.parent / "templates" / "bilingual-dark").glob("*.html")):
     fails = [k for k, r in run(t).items() if r["status"] == "fail"]
     print(("ok  " if not fails else "BAD ") + t.name, fails)
     ok &= not fails
@@ -73,11 +73,57 @@ m6 = {
 for name, subs in m6.items():
     h = tpl
     for a, b in subs:
+        assert a in h, (name, a)
         h = h.replace(a, b, 1)
+    if "exec" in h[:400]:   # exec 版：一頁式不能有明細表，先拿掉
+        h = re.sub(r'<section data-role="table">.*?</section>', '', h, flags=re.S)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(h)
     st = run(Path(f.name))["M6"]["status"]
     want = "pass" if name.endswith("應通過") else "fail"
     print(("ok  " if st == want else "BAD ") + name, st)
     ok &= st == want
+
+# 雙語（B）與深色（D）：選用功能，用 bilingual-dark 範例範本測
+bi = (HERE.parent / "templates" / "bilingual-dark" / "one-pager.html").read_text(encoding="utf-8")
+for name, cid in (("單一語言時 B1 不適用", "B1"), ("只有淺色時 D1 不適用", "D1")):
+    st = run(HERE.parent / "templates" / "one-pager.html")[cid]["status"]
+    print(("ok  " if st == "na" else "BAD ") + name, st)
+    ok &= st == "na"
+bd = {
+    "漏翻一段應不通過 B1": ('<span lang="en">Caveats</span>', '', "B1", "fail"),
+    "英文數字和中文不同應不通過 B2": ('<span lang="en">NT$186<span class="kpi-unit">M</span></span>',
+                                  '<span lang="en">NT$168<span class="kpi-unit">M</span></span>', "B2", "pass_fail"),
+    "沒有語言切換鈕應不通過 B3": ('data-toggle="lang"', 'data-x="lang"', "B3", "fail"),
+    "深色少一個 token 應不通過 D1": (':root[data-theme="dark"] {\n  color-scheme: dark;\n  --ink: #E8EBF0;',
+                                   ':root[data-theme="dark"] {\n  color-scheme: dark;', "D1", "fail"),
+    "淺色灰字太淡應不通過 D2": ('--muted: #646C7B;', '--muted: #9AA2B0;', "D2", "fail"),
+}
+for name, (old, new, cid, want) in bd.items():
+    assert old in bi, name
+    h = bi.replace(old, new, 1)
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+        f.write(h)
+    st = run(Path(f.name))[cid]["status"]
+    want = "fail" if want == "pass_fail" else want
+    print(("ok  " if st == want else "BAD ") + name, st)
+    ok &= st == want
+
+# 英文版也要跑既有檢查：英文 h1 改成主題句，H1 應不通過
+h = bi.replace("Q3 online revenue NT$186M, up 12.4% YoY, nearly 70% from new customers</span></h1>", "Online revenue summary</span></h1>", 1)
+with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+    f.write(h)
+st = run(Path(f.name))["H1"]["status"]
+print(("ok  " if st == "fail" else "BAD ") + "英文 h1 是主題句應不通過 H1", st)
+ok &= st == "fail"
+
+# 單一語言的英文報表：從雙語範本拿掉中文，應全過
+h = re.sub(r'<(span|text|meta)[^>]*lang="zh-Hant-TW"[^>]*?(/>|>.*?</\1>)', "", bi)
+h = h.replace('lang="zh-Hant-TW" data-doc', 'lang="en-US" data-doc').replace('data-preset="zh-TW" data-langs="zh-TW en-US"', 'data-preset="en-US"')
+h = re.sub(r"<title>.*?</title>", "<title>Q3 online revenue NT$186M, up 12.4% YoY, nearly 70% from new customers</title>", h)
+with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+    f.write(h)
+fails = [k for k, r in run(Path(f.name)).items() if r["status"] == "fail"]
+print(("ok  " if not fails else "BAD ") + "只有英文的報表應全過", fails)
+ok &= not fails
 sys.exit(0 if ok else 1)

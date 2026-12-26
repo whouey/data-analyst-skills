@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-langs="zh-TW en-US" data-reader="manager"
+      data-title-en="Recommend raising the free-shipping threshold from NT$990 to NT$1,200">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="audience" lang="zh-Hant-TW" content="營運長">
+<meta name="audience" lang="en" content="COO">
+<title>建議把免運門檻從 990 元調高到 1,200 元</title>
+<script>
+/* 語言與主題切換（不要改）：記住使用者的選擇；沒選過時，語言跟瀏覽器、主題跟系統。 */
+(function () {
+  var d = document.documentElement, title0 = document.title;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var lang = get('da-lang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  var theme = get('da-theme');
+  function apply() {
+    d.setAttribute('data-lang', lang);
+    d.setAttribute('lang', lang === 'en' ? 'en-US' : 'zh-Hant-TW');
+    if (theme) { d.setAttribute('data-theme', theme); } else { d.removeAttribute('data-theme'); }
+    document.title = lang === 'en' ? (d.getAttribute('data-title-en') || title0) : title0;
+  }
+  apply();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-toggle]') : null;
+    if (!b) { return; }
+    if (b.getAttribute('data-toggle') === 'lang') {
+      lang = lang === 'en' ? 'zh' : 'en'; put('da-lang', lang);
+    } else {
+      var dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      theme = dark ? 'light' : 'dark'; put('da-theme', theme);
+    }
+    apply();
+  });
+})();
+</script>
+<style>
+/* data-analyst 外觀 token v0.2。不要改這段；品牌值寫在 brand 區塊。深色與雙語是選用的，見 options/。 */
+:root {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
+  --lh-body: 1.75; --lh-tight: 1.35;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B;
+  --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+  --series: #B8C0CC; --series-2: #D5DAE1;
+  --accent: #1F4E79; --accent-soft: #E8EEF5;
+  --good: #277230; --bad: #C8102E; --neutral: #646C7B;
+  --up: #C8102E; --down: #277230; /* 只給行情圖（data-polarity="market"） */
+  /* brand：品牌檔的淺色值寫在這裡，例如 --accent: #0B6E4F; */
+}
+* { box-sizing: border-box; }
+html { background: var(--surface); }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.page { max-width: var(--w-one-pager); margin: var(--sp-6) auto; padding: var(--sp-6) var(--sp-6) var(--sp-5); background: var(--bg); }
+[data-doc="decision-memo"] .page { max-width: var(--w-memo); }
+[data-reader="mobile"] .page { max-width: var(--w-mobile); padding: var(--sp-4); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: 700; }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+.lede { color: var(--ink-2); margin-bottom: var(--sp-5); }
+section { margin-bottom: var(--sp-5); }
+strong { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(var(--kpi-n, 3), 1fr); gap: var(--sp-3); }
+.kpi { background: var(--surface); padding: var(--sp-4); border-top: 3px solid var(--line); }
+.kpi.is-key { border-top-color: var(--accent); }
+.kpi-label { font-size: var(--fs-small); color: var(--ink-2); }
+.kpi-value { font-size: var(--fs-kpi); font-weight: 700; line-height: var(--lh-tight); margin: var(--sp-1) 0; }
+.kpi-unit { font-size: var(--fs-small); font-weight: 400; color: var(--ink-2); margin-left: var(--sp-1); }
+.kpi-delta { font-size: var(--fs-small); font-weight: 700; }
+.kpi-basis { font-weight: 400; color: var(--muted); margin-left: var(--sp-1); }
+.good { color: var(--good); } .bad { color: var(--bad); } .neutral { color: var(--neutral); }
+.up { color: var(--up); } .down { color: var(--down); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.charts > figure:only-child, .charts > figure.wide { grid-column: 1 / -1; }
+figure.chart { margin: 0; }
+figure.chart figcaption { font-size: var(--fs-body); font-weight: 700; margin-bottom: var(--sp-2); }
+figure.chart figcaption .unit { display: block; font-size: var(--fs-tiny); font-weight: 400; color: var(--muted); }
+figure.chart svg { width: 100%; height: auto; display: block; }
+svg text { font-family: var(--font-sans); font-size: var(--fs-tiny); fill: var(--muted); }
+svg .label { fill: var(--ink-2); }
+svg .label-key { fill: var(--accent); font-weight: 700; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .s-base { fill: var(--series); stroke: var(--series); }
+svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
+svg .s-key { fill: var(--accent); stroke: var(--accent); }
+svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
+svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+svg .line { fill: none; stroke-width: 2; }
+svg .line-key { fill: none; stroke-width: 3; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
+td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; }
+.table-unit { font-size: var(--fs-tiny); color: var(--muted); margin-top: var(--sp-1); }
+th.recommended, td.recommended { background: var(--accent-soft); }
+.decision { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: var(--sp-4); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-tight); }
+ul, ol { margin: 0; padding-left: var(--sp-5); }
+li { margin-bottom: var(--sp-2); }
+.who { color: var(--ink-2); font-size: var(--fs-small); }
+footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-3); font-size: var(--fs-tiny); color: var(--muted); line-height: var(--lh-body); }
+footer.notes p { margin: 0; }
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  html, body { background: var(--bg); }
+  .page { margin: 0; padding: 0; max-width: none; }
+  figure, .kpi, tr, .decision { break-inside: avoid; }
+}
+@media (max-width: 600px) {
+  .page { padding: var(--sp-4); margin: 0; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}
+/* 選用：深色主題。使用者要求深色時，把這段貼在 tokens.css 後面；值不要改。 */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+    --series: #566070; --series-2: #3C4350;
+    --accent: #7DB3E8; --accent-soft: #1D2D3F;
+    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+    --up: #FF7373; --down: #5CBF62;
+    /* brand-dark：品牌檔的深色值寫在這裡 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+  --series: #566070; --series-2: #3C4350;
+  --accent: #7DB3E8; --accent-soft: #1D2D3F;
+  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+  --up: #FF7373; --down: #5CBF62;
+  /* brand-dark：品牌檔的深色值寫在這裡 */
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media print {
+  :root:not([data-theme="light"]), :root[data-theme] {
+    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
+    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
+  }
+}
+/* 選用：同一份報表放繁中與英文。使用者要求雙語時，把這段貼在 tokens.css 後面，並加上 toggle-script.html 與 toggle-buttons.html。 */
+html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
+html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
+nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
+[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
+nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
+@media print { nav.doc-tools { display: none; } }
+</style>
+</head>
+<body>
+<nav class="doc-tools" aria-label="Display">
+  <button type="button" data-toggle="lang"><span lang="zh-Hant-TW">English</span><span lang="en">中文</span></button>
+  <button type="button" data-toggle="theme"><span lang="zh-Hant-TW">深色／淺色</span><span lang="en">Dark / light</span></button>
+</nav>
+<main class="page">
+<!-- 範本：只換文字、數字和 SVG 的資料，不改 CSS、切換鈕與結構。每段文字都要有 lang="zh-Hant-TW" 和 lang="en" 兩個版本並排；
+     兩種語言的數字要一樣（單位可以不同：420 萬元＝NT$4.2M）。範例內容是虛構的電商資料，註解可刪。 -->
+<h1><span lang="zh-Hant-TW">建議把免運門檻從 990 元調高到 1,200 元</span><span lang="en">Recommend raising the free-shipping threshold from NT$990 to NT$1,200</span></h1>
+<p class="lede"><span lang="zh-Hant-TW">試算每月運費補貼可省 420 萬元，訂單數預估減少 2.1%，扣除流失後每月淨增約 180 萬元毛利。</span><span lang="en">The change would cut shipping subsidies by NT$4.2M a month. Orders would fall an estimated 2.1%, leaving a net gain of about NT$1.8M in monthly gross profit.</span></p>
+
+<section data-role="decision" class="decision">
+  <span lang="zh-Hant-TW">請營運長在 2026 年 11 月 14 日前核准方案 B，自 12 月 1 日起實施。</span><span lang="en">Please approve option B by Nov 14, 2026, to take effect on Dec 1.</span>
+</section>
+
+<section data-role="context">
+  <h2><span lang="zh-Hant-TW">運費補貼占營收比重一年內從 3.1% 升到 4.6%</span><span lang="en">Shipping subsidies went from 3.1% to 4.6% of revenue</span></h2>
+  <p><span lang="zh-Hant-TW">物流商 2026 年起調漲運費，但免運門檻三年沒變。每月運費補貼已達 2,860 萬元，成為第二大的行銷支出。</span><span lang="en">Carriers raised rates from 2026, but the threshold hasn't changed in three years. Subsidies now reach NT$28.6M a month, the second-largest marketing cost.</span></p>
+</section>
+
+<section data-role="options">
+  <h2><span lang="zh-Hant-TW">方案 B 省下的補貼最多、流失最少</span><span lang="en">Option B saves the most subsidy for the smallest loss</span></h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th><span lang="zh-Hant-TW">比較項目</span><span lang="en">Measure</span></th><th><span lang="zh-Hant-TW">A 維持 990 元</span><span lang="en">A: keep NT$990</span></th><th class="recommended"><span lang="zh-Hant-TW">B 調到 1,200 元</span><span lang="en">B: raise to NT$1,200</span></th><th><span lang="zh-Hant-TW">C 調到 1,500 元</span><span lang="en">C: raise to NT$1,500</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="zh-Hant-TW">每月運費補貼</span><span lang="en">Monthly shipping subsidy</span></td><td class="num"><span lang="zh-Hant-TW">2,860 萬元</span><span lang="en">NT$28.6M</span></td><td class="num recommended"><span lang="zh-Hant-TW">2,440 萬元</span><span lang="en">NT$24.4M</span></td><td class="num"><span lang="zh-Hant-TW">1,980 萬元</span><span lang="en">NT$19.8M</span></td></tr>
+      <tr data-polarity="higher-better"><td><span lang="zh-Hant-TW">預估訂單數變化</span><span lang="en">Estimated change in orders</span></td><td class="num">—</td><td class="num recommended bad">▼ 2.1%</td><td class="num bad">▼ 6.8%</td></tr>
+      <tr data-polarity="higher-better"><td><span lang="zh-Hant-TW">每月毛利淨變化</span><span lang="en">Net monthly gross profit</span></td><td class="num">—</td><td class="num recommended good"><span lang="zh-Hant-TW">▲ 180 萬元</span><span lang="en">▲ NT$1.8M</span></td><td class="num bad"><span lang="zh-Hant-TW">▼ 90 萬元</span><span lang="en">▼ NT$0.9M</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section data-role="evidence">
+  <h2><span lang="zh-Hant-TW">只有 14.3% 的訂單落在 990 到 1,199 元之間</span><span lang="en">Only 14.3% of orders fall between NT$990 and NT$1,199</span></h2>
+  <figure class="chart" data-chart="bar-h">
+    <figcaption><span lang="zh-Hant-TW">調高門檻只影響 14.3% 的訂單</span><span lang="en">A higher threshold affects only 14.3% of orders</span>
+      <span class="unit" lang="zh-Hant-TW">單位：%；訂單金額分布，資料期間：2026/07–2026/09</span><span class="unit" lang="en">Unit: % of orders by order value; period: Jul 2026 to Sep 2026</span></figcaption>
+    <svg viewBox="0 0 440 190" role="img" aria-label="Share of orders by order value">
+      <line class="axis" x1="120" y1="10" x2="120" y2="180"/>
+      <text class="label" x="112" y="33" text-anchor="end" lang="zh-Hant-TW">990 元以下</text><text class="label" x="112" y="33" text-anchor="end" lang="en">Under 990</text>
+      <rect class="s-base" x="120" y="18" width="250" height="22"/>
+      <text class="label" x="376" y="34">41.2</text>
+      <text class="label" x="112" y="73" text-anchor="end" lang="zh-Hant-TW">990–1,199 元</text><text class="label" x="112" y="73" text-anchor="end" lang="en">990–1,199</text>
+      <rect class="s-key" x="120" y="58" width="87" height="22"/>
+      <text class="label-key" x="213" y="74">14.3</text>
+      <text class="label" x="112" y="113" text-anchor="end" lang="zh-Hant-TW">1,200–1,499 元</text><text class="label" x="112" y="113" text-anchor="end" lang="en">1,200–1,499</text>
+      <rect class="s-base" x="120" y="98" width="113" height="22"/>
+      <text class="label" x="239" y="114">18.6</text>
+      <text class="label" x="112" y="153" text-anchor="end" lang="zh-Hant-TW">1,500 元以上</text><text class="label" x="112" y="153" text-anchor="end" lang="en">1,500 and up</text>
+      <rect class="s-base" x="120" y="138" width="157" height="22"/>
+      <text class="label" x="283" y="154">25.9</text>
+    </svg>
+  </figure>
+</section>
+
+<section data-role="risks">
+  <h2><span lang="zh-Hant-TW">價格敏感的新客可能流失</span><span lang="en">Price-sensitive new customers may leave</span></h2>
+  <ul>
+    <li><span lang="zh-Hant-TW">主要競品的免運門檻多在 1,000 元上下，調高後新客轉換率可能下降；實施後 4 週內若新客轉換率掉超過 1 個百分點，就恢復原門檻。</span><span lang="en">Most competitors set their threshold near NT$1,000, so new-customer conversion may drop. If it falls by more than 1 percentage point within 4 weeks, we restore the old threshold.</span></li>
+  </ul>
+</section>
+
+<section data-role="actions">
+  <h2><span lang="zh-Hant-TW">核准後的下一步</span><span lang="en">Next steps after approval</span></h2>
+  <ol>
+    <li><span lang="zh-Hant-TW">更新結帳頁與活動文案 <span class="who">行銷部，11 月 28 日前</span></span><span lang="en">Update the checkout page and campaign copy <span class="who">Marketing, by Nov 28</span></span></li>
+    <li><span lang="zh-Hant-TW">每週追蹤訂單數與新客轉換率 <span class="who">資料分析組，12 月起每週一</span></span><span lang="en">Track orders and new-customer conversion weekly <span class="who">Analytics, every Monday from Dec</span></span></li>
+  </ol>
+</section>
+
+<footer class="notes">
+  <p><span lang="zh-Hant-TW">資料來源：訂單資料庫（orders 表）、物流帳單</span><span lang="en">Source: order database (orders table), carrier invoices</span></p>
+  <p><span lang="zh-Hant-TW">資料期間：2025 年 10 月至 2026 年 9 月</span><span lang="en">Period: Oct 2025 to Sep 2026</span></p>
+  <p><span lang="zh-Hant-TW">產出日期：2026 年 10 月 20 日</span><span lang="en">Generated: Oct 20, 2026</span></p>
+  <p><span lang="zh-Hant-TW">口徑說明：毛利為營收扣除商品成本與運費補貼；訂單流失率依門檻附近訂單的價格彈性估算。</span><span lang="en">Definitions: gross profit is revenue minus product cost and shipping subsidy; order loss is estimated from price elasticity of orders near the threshold.</span></p>
+</footer>
+</main>
+</body>
+</html>

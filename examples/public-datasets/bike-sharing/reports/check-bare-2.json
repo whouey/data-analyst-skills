@@ -1,5 +1,5 @@
 {
-  "examples/public-datasets/bike-sharing/runs/bare-2/output.html": [
+  "bike-sharing/runs/bare-2/output.html": [
     {
       "id": "M1",
       "name": "lang 屬性",
@@ -67,8 +67,8 @@
     {
       "id": "L3",
       "name": "正文字數",
-      "status": "pass",
-      "observed": "1098 字（上限 1200）",
+      "status": "fail",
+      "observed": "1098 字（上限 600）",
       "detail": "",
       "cmp": "status"
     },
@@ -116,8 +116,8 @@
       "id": "P1",
       "name": "顏色都在調色盤",
       "status": "fail",
-      "observed": "規範外 9 色：#1F2933, #5F6B7A, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC",
-      "detail": "#1F2933 在 css body color；#5F6B7A 在 css dl.meta color；#1F5FA8 在 css h2 border-left；#B9CDE6 在 css .bluf border；#C5CCD5 在 css .chart .s11 fill；#7FA3CC 在 css .chart .s12 fill",
+      "observed": "規範外 9 色：#1F2933, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC, #8C97A4",
+      "detail": "#1F2933 在 css body color；#1F5FA8 在 css h2 border-left；#B9CDE6 在 css .bluf border；#C5CCD5 在 css .chart .s11 fill；#7FA3CC 在 css .chart .s12 fill；#8C97A4 在 css .chart .s11.hi fill",
       "cmp": "status"
     },
     {
@@ -251,16 +251,16 @@
     {
       "id": "K1",
       "name": "KPI 數量",
-      "status": "na",
-      "observed": "備忘錄不檢查",
+      "status": "pass",
+      "observed": "3 張",
       "detail": "",
-      "cmp": "status"
+      "cmp": "observed"
     },
     {
       "id": "K2",
       "name": "KPI 有比較基準",
-      "status": "na",
-      "observed": "備忘錄不檢查",
+      "status": "fail",
+      "observed": "0/3",
       "detail": "",
       "cmp": "status"
     },
@@ -285,6 +285,46 @@
       "name": "每圖最多一個強調色",
       "status": "fail",
       "observed": "最多 5 個",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "status": "na",
+      "observed": "單一語言（選用的雙語沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "status": "na",
+      "observed": "單一語言（選用的雙語沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B3",
+      "name": "語言切換",
+      "status": "na",
+      "observed": "單一語言（選用的雙語沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "status": "na",
+      "observed": "只有淺色（選用的深色沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "status": "pass",
+      "observed": "最低 4.64（淺 muted/accent_soft）",
       "detail": "",
       "cmp": "status"
     }
