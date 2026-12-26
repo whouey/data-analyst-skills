@@ -61,14 +61,14 @@
       "name": "數量上限",
       "status": "fail",
       "observed": "KPI 4、圖 1、表 2（6 列）、行動 ?",
-      "detail": "行動 未標記 點",
+      "detail": "表 2 張／6 列；行動 未標記 點",
       "cmp": "status"
     },
     {
       "id": "L3",
       "name": "正文字數",
       "status": "fail",
-      "observed": "1664 字（上限 1200）",
+      "observed": "1664 字（上限 600）",
       "detail": "",
       "cmp": "status"
     },
@@ -116,8 +116,8 @@
       "id": "P1",
       "name": "顏色都在調色盤",
       "status": "fail",
-      "observed": "規範外 9 色：#1F2933, #5F6B7A, #EEF4FF, #1D4ED8, #FFF7ED, #B42318",
-      "detail": "#1F2933 在 css body color；#5F6B7A 在 css .meta color；#EEF4FF 在 css .bluf background；#1D4ED8 在 css .bluf border-left；#FFF7ED 在 css tr.pri td background；#B42318 在 css .t1 color",
+      "observed": "規範外 8 色：#1F2933, #EEF4FF, #1D4ED8, #FFF7ED, #B42318, #B54708",
+      "detail": "#1F2933 在 css body color；#EEF4FF 在 css .bluf background；#1D4ED8 在 css .bluf border-left；#FFF7ED 在 css tr.pri td background；#B42318 在 css .t1 color；#B54708 在 css .t2 color",
       "cmp": "status"
     },
     {
@@ -251,16 +251,16 @@
     {
       "id": "K1",
       "name": "KPI 數量",
-      "status": "na",
-      "observed": "備忘錄不檢查",
+      "status": "pass",
+      "observed": "4 張",
       "detail": "",
-      "cmp": "status"
+      "cmp": "observed"
     },
     {
       "id": "K2",
       "name": "KPI 有比較基準",
-      "status": "na",
-      "observed": "備忘錄不檢查",
+      "status": "fail",
+      "observed": "3/4",
       "detail": "",
       "cmp": "status"
     },
@@ -286,6 +286,46 @@
       "status": "fail",
       "observed": "最多 3 個",
       "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "status": "fail",
+      "observed": "單一語言（html 沒有 data-langs 兩種語言）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "status": "fail",
+      "observed": "單一語言（html 沒有 data-langs 兩種語言）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B3",
+      "name": "語言與主題切換",
+      "status": "fail",
+      "observed": "單一語言（html 沒有 data-langs 兩種語言）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "status": "fail",
+      "observed": "缺 prefers-color-scheme 深色區塊；缺 [data-theme=\"dark\"] 區塊；沒宣告 color-scheme: light dark",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "status": "fail",
+      "observed": "最低 5.09（淺 good/bg）",
+      "detail": "沒有深色",
       "cmp": "status"
     }
   ]

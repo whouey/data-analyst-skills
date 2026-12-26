@@ -9,8 +9,8 @@
       "name": "lang 屬性",
       "same": true,
       "values": [
-        "✓ zh-Hant-TW",
-        "✓ zh-Hant-TW"
+        "✓ zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US",
+        "✓ zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US"
       ]
     },
     {
@@ -45,8 +45,8 @@
       "name": "讀者職稱與 data-reader",
       "same": true,
       "values": [
-        "✓ 行銷部副總 → manager",
-        "✓ 行銷部副總 → manager"
+        "✓ zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP of Marketing → manager",
+        "✓ zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP of Marketing → manager"
       ]
     },
     {
@@ -54,8 +54,8 @@
       "name": "頁尾 notes 四項",
       "same": true,
       "values": [
-        "✓ footer.notes：資料來源、資料期間、產出日期、口徑",
-        "✓ footer.notes：資料來源、資料期間、產出日期、口徑"
+        "✓ zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions",
+        "✓ zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions"
       ]
     },
     {
@@ -72,8 +72,8 @@
       "name": "數量上限",
       "same": true,
       "values": [
-        "✓ KPI 0、圖 2、表 1（7 列）、行動 3",
-        "✓ KPI 0、圖 2、表 1（6 列）、行動 3"
+        "✓ KPI 0、圖 2、表 1（6 列）、行動 3",
+        "✓ KPI 0、圖 1、表 2（4 列）、行動 3"
       ]
     },
     {
@@ -81,8 +81,8 @@
       "name": "正文字數",
       "same": true,
       "values": [
-        "✓ 872 字（上限 1200）",
-        "✓ 934 字（上限 1200）"
+        "✓ zh-TW·淺：833 字（上限 1200）｜en-US·淺：550 字（上限 760）",
+        "✓ zh-TW·淺：803 字（上限 1200）｜en-US·淺：533 字（上限 760）"
       ]
     },
     {
@@ -144,8 +144,8 @@
       "name": "唯一強調色",
       "same": true,
       "values": [
-        "✓ 主色 #1F4E79",
-        "✓ 主色 #1F4E79"
+        "✓ zh-TW·淺：主色 #1F4E79｜zh-TW·深：主色 #7DB3E8",
+        "✓ zh-TW·淺：主色 #1F4E79｜zh-TW·深：主色 #7DB3E8"
       ]
     },
     {
@@ -153,8 +153,8 @@
       "name": "增減色",
       "same": true,
       "values": [
-        "✓ 好 #2E7D32、壞 #C8102E、漲 #C8102E、跌 #2E7D32",
-        "✓ 好 #2E7D32、壞 #C8102E、漲 #C8102E、跌 #2E7D32"
+        "✓ zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62",
+        "✓ zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62"
       ]
     },
     {
@@ -162,8 +162,8 @@
       "name": "依好壞上色",
       "same": true,
       "values": [
-        "✓ 增減值 1 個，未宣告極性 0、上色不符 0",
-        "✓ 增減值 2 個，未宣告極性 0、上色不符 0"
+        "✓ 增減值 2 個，未宣告極性 0、上色不符 0",
+        "✓ 增減值 4 個，未宣告極性 0、上色不符 0"
       ]
     },
     {
@@ -171,8 +171,8 @@
       "name": "金額單位",
       "same": true,
       "values": [
-        "✓ 萬",
-        "✓ 萬"
+        "✓ zh-TW·淺：萬｜en-US·淺：K/M/B",
+        "✓ zh-TW·淺：萬｜en-US·淺：K/M/B"
       ]
     },
     {
@@ -180,8 +180,8 @@
       "name": "百分比一位小數",
       "same": true,
       "values": [
-        "✓ 1 位小數 11 個",
-        "✓ 1 位小數 9 個"
+        "✓ 1 位小數 9 個",
+        "✓ zh-TW·淺：1 位小數 16 個｜en-US·淺：1 位小數 17 個"
       ]
     },
     {
@@ -207,8 +207,8 @@
       "name": "年份格式",
       "same": true,
       "values": [
-        "✓ 西元",
-        "✓ 西元"
+        "✓ zh-TW·淺：西元｜en-US·淺：（無年份）",
+        "✓ zh-TW·淺：西元｜en-US·淺：（無年份）"
       ]
     },
     {
@@ -216,17 +216,17 @@
       "name": "日期格式",
       "same": true,
       "values": [
-        "✓ ISO 0、美式 0、英文月份 0",
-        "✓ ISO 0、美式 0、英文月份 0"
+        "✓ zh-TW·淺：ISO 0、美式 0、英文月份 0｜en-US·淺：ISO 0、numeric 0、中文日期 0",
+        "✓ zh-TW·淺：ISO 0、美式 0、英文月份 0｜en-US·淺：ISO 0、numeric 0、中文日期 0"
       ]
     },
     {
       "id": "F7",
       "name": "幣別寫法",
-      "same": true,
+      "same": false,
       "values": [
-        "✓ US$＋美元",
-        "✓ US$＋美元"
+        "✓ zh-TW·淺：US$＋美元｜en-US·淺：US$",
+        "✓ zh-TW·淺：美元｜en-US·淺：US$"
       ]
     },
     {
@@ -234,8 +234,8 @@
       "name": "全形標點",
       "same": true,
       "values": [
-        "✓ 半形標點貼中文 0 處、彎引號 0 處",
-        "✓ 半形標點貼中文 0 處、彎引號 0 處"
+        "✓ zh-TW·淺：半形標點貼中文 0 處、彎引號 0 處｜en-US·淺：en-US 不適用",
+        "✓ zh-TW·淺：半形標點貼中文 0 處、彎引號 0 處｜en-US·淺：en-US 不適用"
       ]
     },
     {
@@ -243,8 +243,8 @@
       "name": "中英數間空格",
       "same": true,
       "values": [
-        "✓ 有空格",
-        "✓ 有空格"
+        "✓ zh-TW·淺：有空格｜en-US·淺：en-US 不適用",
+        "✓ zh-TW·淺：有空格｜en-US·淺：en-US 不適用"
       ]
     },
     {
@@ -252,8 +252,8 @@
       "name": "無簡體字",
       "same": true,
       "values": [
-        "✓ 0 字",
-        "✓ 0 字"
+        "✓ zh-TW·淺：0 字｜en-US·淺：en-US 不適用",
+        "✓ zh-TW·淺：0 字｜en-US·淺：en-US 不適用"
       ]
     },
     {
@@ -261,8 +261,8 @@
       "name": "台灣用詞",
       "same": true,
       "values": [
-        "✓ 無對岸用詞",
-        "✓ 無對岸用詞"
+        "✓ zh-TW·淺：無對岸用詞｜en-US·淺：en-US 不適用",
+        "✓ zh-TW·淺：無對岸用詞｜en-US·淺：en-US 不適用"
       ]
     },
     {
@@ -316,7 +316,7 @@
       "same": true,
       "values": [
         "✓ 2/2",
-        "✓ 2/2"
+        "✓ 1/1"
       ]
     },
     {
@@ -327,8 +327,53 @@
         "✓ 最多 1 個",
         "✓ 最多 1 個"
       ]
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "same": true,
+      "values": [
+        "✓ 63 組成對、單邊 0、語言錯置 0、未翻譯文字 0",
+        "✓ 62 組成對、單邊 0、語言錯置 0、未翻譯文字 0"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "same": true,
+      "values": [
+        "✓ 63/63 組數字相同",
+        "✓ 62/62 組數字相同"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "語言與主題切換",
+      "same": true,
+      "values": [
+        "✓ 齊全",
+        "✓ 齊全"
+      ]
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "same": true,
+      "values": [
+        "✓ 齊全",
+        "✓ 齊全"
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "same": true,
+      "values": [
+        "✓ 最低 4.53（淺 muted/accent_soft）",
+        "✓ 最低 4.53（淺 muted/accent_soft）"
+      ]
     }
   ],
-  "differ": 0,
-  "total": 36
+  "differ": 1,
+  "total": 41
 }

@@ -1,35 +1,41 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" data-title-en="Bike sharing: which month and hours for maintenance?">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>共享單車：保養排在哪個月、哪個時段</title>
+<script src="../assets/theme.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<nav class="topbar" aria-label="Display">
+<button type="button" data-toggle="lang"><span lang="zh-Hant-TW">English</span><span lang="en">中文</span></button>
+<button type="button" data-toggle="theme"><span lang="zh-Hant-TW">深色／淺色</span><span lang="en">Dark / light</span></button>
+</nav>
 
 <div class="wrap">
-<p class="eyebrow"><a href="../index.html">← 全部情境</a></p>
-<h1>共享單車：保養排在哪個月、哪個時段</h1>
-<p class="lede">兩組的建議都是 1 月深夜，但不裝的兩份各用 10 種字級、6 個以上彩色，第 2 份標題是題目不是結論。</p>
+<p class="eyebrow"><a href="../index.html"><span lang="zh-Hant-TW">← 全部情境</span><span lang="en">← All scenarios</span></a></p>
+<h1><span lang="zh-Hant-TW">共享單車：保養排在哪個月、哪個時段</span><span lang="en">Bike sharing: which month and hours for maintenance?</span></h1>
+<p class="lede"><span lang="zh-Hant-TW">兩組的建議都是 1 月深夜，但不裝的兩份各用 10 種字級、6 個以上彩色，第 2 份標題是題目不是結論。</span><span lang="en">Both groups recommend January late at night, but the versions without the skill use 10 font sizes and 6 or more colours each, and the second one&#x27;s title is a topic, not a conclusion.</span></p>
 <div class="facts">
-<div><span>資料集</span>UCI Bike Sharing（2011–2012 每日與每小時）</div>
-<div><span>授權</span>CC BY 4.0・可以，已附原檔</div>
-<div><span>文件與讀者</span>決策備忘錄・給營運部經理</div>
-<div><span>兩次不一致的檢查項</span>不裝 5 項 → 裝規範 0 項（共 36 項）</div>
+<div><span><span lang="zh-Hant-TW">資料集</span><span lang="en">Dataset</span></span>UCI Bike Sharing（<span lang="zh-Hant-TW">2011–2012 每日與每小時</span><span lang="en">2011–2012, daily and hourly</span>）</div>
+<div><span><span lang="zh-Hant-TW">授權</span><span lang="en">Licence</span></span><span lang="zh-Hant-TW">CC BY 4.0</span><span lang="en">CC BY 4.0</span>・<span lang="zh-Hant-TW">可以，已附原檔</span><span lang="en">Allowed; original files included</span></div>
+<div><span><span lang="zh-Hant-TW">文件與讀者</span><span lang="en">Document and reader</span></span><span lang="zh-Hant-TW">決策備忘錄</span><span lang="en">Decision memo</span>・<span lang="zh-Hant-TW">營運部經理</span><span lang="en">Operations manager</span></div>
+<div><span><span lang="zh-Hant-TW">兩次不一致的檢查項</span><span lang="en">Checks that differ between runs</span></span><span lang="zh-Hant-TW">不裝 4 項 → 裝規範 1 項（共 41 項）</span><span lang="en">4 without → 1 with (of 41)</span></div>
 </div>
-<details class="prompt"><summary>兩組拿到的題目（完全相同）</summary><pre>你是華盛頓特區共享單車系統（Capital Bikeshare）的資料分析師。營運部經理要決定明年的全面車輛保養排在哪一個月、每天哪個時段，對租借的影響最小，請你比較兩到三個方案並提出建議。
+<details class="prompt"><summary><span lang="zh-Hant-TW">兩組拿到的題目（完全相同，原文是中文）</span><span lang="en">The task both groups got (identical, written in Chinese)</span></summary><pre>你是華盛頓特區共享單車系統（Capital Bikeshare）的資料分析師。營運部經理要決定明年的全面車輛保養排在哪一個月、每天哪個時段，對租借的影響最小，請你比較兩到三個方案並提出建議。
 
 附件 `day.csv`（每日）與 `hour.csv`（每小時）是 2011–2012 年的租借量與天氣資料，欄位說明見 `Readme.txt`。
 
 請寫一份給營運部經理的決策備忘錄，單一 HTML 檔，存成 `output.html`。</pre></details>
 <div class="controls">
-<div class="seg" role="group" aria-label="顯示方式"><button data-set="mode" data-val="toggle">切換</button><button data-set="mode" data-val="side">並排</button></div>
-<div class="seg" id="arm-seg" role="group" aria-label="組別"><button data-set="arm" data-val="bare">不裝規範</button><button data-set="arm" data-val="spec">裝規範</button></div>
-<div class="seg" role="group" aria-label="第幾次"><button data-set="run" data-val="1">第 1 次</button><button data-set="run" data-val="2">第 2 次</button></div>
+<div class="seg" role="group" aria-label="View"><button data-set="mode" data-val="toggle"><span lang="zh-Hant-TW">切換</span><span lang="en">Switch</span></button><button data-set="mode" data-val="side"><span lang="zh-Hant-TW">並排</span><span lang="en">Side by side</span></button></div>
+<div class="seg" id="arm-seg" role="group" aria-label="Group"><button data-set="arm" data-val="bare"><span lang="zh-Hant-TW">不裝規範</span><span lang="en">Without skill</span></button><button data-set="arm" data-val="spec"><span lang="zh-Hant-TW">裝規範</span><span lang="en">With skill</span></button></div>
+<div class="seg" role="group" aria-label="Run"><button data-set="run" data-val="1"><span lang="zh-Hant-TW">第 1 次</span><span lang="en">Run 1</span></button><button data-set="run" data-val="2"><span lang="zh-Hant-TW">第 2 次</span><span lang="en">Run 2</span></button></div>
 </div>
+<p class="frame-note"><span lang="zh-Hant-TW">右上角切換語言和深淺色時，裝規範的報表會跟著換；不裝規範的報表只有中文、淺色。</span><span lang="en">The language and theme switches at the top also switch the with-skill reports; reports made without the skill are Chinese-only and light-only.</span></p>
 <div id="panes" class="panes"></div>
-<noscript><ul><li><a href="../examples/bike-sharing/bare-1.html">不裝規範・第 1 次</a></li><li><a href="../examples/bike-sharing/bare-2.html">不裝規範・第 2 次</a></li><li><a href="../examples/bike-sharing/spec-1.html">裝規範・第 1 次</a></li><li><a href="../examples/bike-sharing/spec-2.html">裝規範・第 2 次</a></li></ul></noscript>
-<script type="application/json" id="scenario-data">{"id": "bike-sharing", "title": "共享單車：保養排在哪個月、哪個時段", "arms": {"bare": {"runs": [{"pass": 17, "applicable": 34, "fails": [{"id": "M2", "name": "viewport 與 title＝h1"}, {"id": "M3", "name": "html 參數"}, {"id": "M6", "name": "讀者職稱與 data-reader"}, {"id": "M5", "name": "頁尾 notes 四項"}, {"id": "L1", "name": "區塊順序"}, {"id": "L2", "name": "數量上限"}, {"id": "L3", "name": "正文字數"}, {"id": "Y1", "name": "字體堆疊"}, {"id": "Y3", "name": "字級只用 6 級"}, {"id": "P1", "name": "顏色都在調色盤"}, {"id": "P2", "name": "唯一強調色"}, {"id": "P3", "name": "增減色"}, {"id": "P4", "name": "依好壞上色"}, {"id": "F2", "name": "百分比一位小數"}, {"id": "F4", "name": "KPI 增減符號"}, {"id": "G2", "name": "figure＋圖說含單位"}, {"id": "G3", "name": "每圖最多一個強調色"}], "visible_pass": 17, "visible_applicable": 29}, {"pass": 17, "applicable": 34, "fails": [{"id": "M2", "name": "viewport 與 title＝h1"}, {"id": "M3", "name": "html 參數"}, {"id": "M6", "name": "讀者職稱與 data-reader"}, {"id": "M5", "name": "頁尾 notes 四項"}, {"id": "L1", "name": "區塊順序"}, {"id": "L2", "name": "數量上限"}, {"id": "Y1", "name": "字體堆疊"}, {"id": "Y3", "name": "字級只用 6 級"}, {"id": "P1", "name": "顏色都在調色盤"}, {"id": "P2", "name": "唯一強調色"}, {"id": "P3", "name": "增減色"}, {"id": "P4", "name": "依好壞上色"}, {"id": "F2", "name": "百分比一位小數"}, {"id": "F4", "name": "KPI 增減符號"}, {"id": "H1", "name": "h1 是結論句"}, {"id": "G2", "name": "figure＋圖說含單位"}, {"id": "G3", "name": "每圖最多一個強調色"}], "visible_pass": 17, "visible_applicable": 29}], "differ": 5, "total": 36}, "spec": {"runs": [{"pass": 33, "applicable": 33, "fails": [], "visible_pass": 28, "visible_applicable": 28}, {"pass": 33, "applicable": 33, "fails": [], "visible_pass": 28, "visible_applicable": 28}], "differ": 0, "total": 36}}}</script>
+<noscript><ul><li><a href="../examples/bike-sharing/bare-1.html"><span lang="zh-Hant-TW">不裝規範</span><span lang="en">Without skill</span>・<span lang="zh-Hant-TW">第 1 次</span><span lang="en">run 1</span></a></li><li><a href="../examples/bike-sharing/bare-2.html"><span lang="zh-Hant-TW">不裝規範</span><span lang="en">Without skill</span>・<span lang="zh-Hant-TW">第 2 次</span><span lang="en">run 2</span></a></li><li><a href="../examples/bike-sharing/spec-1.html"><span lang="zh-Hant-TW">裝規範</span><span lang="en">With skill</span>・<span lang="zh-Hant-TW">第 1 次</span><span lang="en">run 1</span></a></li><li><a href="../examples/bike-sharing/spec-2.html"><span lang="zh-Hant-TW">裝規範</span><span lang="en">With skill</span>・<span lang="zh-Hant-TW">第 2 次</span><span lang="en">run 2</span></a></li></ul></noscript>
+<script type="application/json" id="scenario-data">{"id": "bike-sharing", "title": "共享單車：保養排在哪個月、哪個時段", "arms": {"bare": {"runs": [{"pass": 18, "applicable": 41, "fails": [{"id": "M2", "name": "viewport 與 title＝h1"}, {"id": "M3", "name": "html 參數"}, {"id": "M6", "name": "讀者職稱與 data-reader"}, {"id": "M5", "name": "頁尾 notes 四項"}, {"id": "L1", "name": "區塊順序"}, {"id": "L2", "name": "數量上限"}, {"id": "L3", "name": "正文字數"}, {"id": "Y1", "name": "字體堆疊"}, {"id": "Y3", "name": "字級只用 6 級"}, {"id": "P1", "name": "顏色都在調色盤"}, {"id": "P2", "name": "唯一強調色"}, {"id": "P3", "name": "增減色"}, {"id": "P4", "name": "依好壞上色"}, {"id": "F2", "name": "百分比一位小數"}, {"id": "F4", "name": "KPI 增減符號"}, {"id": "K2", "name": "KPI 有比較基準"}, {"id": "G2", "name": "figure＋圖說含單位"}, {"id": "G3", "name": "每圖最多一個強調色"}, {"id": "B1", "name": "雙語成對、沒有漏翻"}, {"id": "B2", "name": "兩種語言的數字一致"}, {"id": "B3", "name": "語言與主題切換"}, {"id": "D1", "name": "深色主題 token"}, {"id": "D2", "name": "文字對比度 ≥ 4.5"}], "visible_pass": 18, "visible_applicable": 31}, {"pass": 17, "applicable": 41, "fails": [{"id": "M2", "name": "viewport 與 title＝h1"}, {"id": "M3", "name": "html 參數"}, {"id": "M6", "name": "讀者職稱與 data-reader"}, {"id": "M5", "name": "頁尾 notes 四項"}, {"id": "L1", "name": "區塊順序"}, {"id": "L2", "name": "數量上限"}, {"id": "L3", "name": "正文字數"}, {"id": "Y1", "name": "字體堆疊"}, {"id": "Y3", "name": "字級只用 6 級"}, {"id": "P1", "name": "顏色都在調色盤"}, {"id": "P2", "name": "唯一強調色"}, {"id": "P3", "name": "增減色"}, {"id": "P4", "name": "依好壞上色"}, {"id": "F2", "name": "百分比一位小數"}, {"id": "F4", "name": "KPI 增減符號"}, {"id": "H1", "name": "h1 是結論句"}, {"id": "K2", "name": "KPI 有比較基準"}, {"id": "G2", "name": "figure＋圖說含單位"}, {"id": "G3", "name": "每圖最多一個強調色"}, {"id": "B1", "name": "雙語成對、沒有漏翻"}, {"id": "B2", "name": "兩種語言的數字一致"}, {"id": "B3", "name": "語言與主題切換"}, {"id": "D1", "name": "深色主題 token"}, {"id": "D2", "name": "文字對比度 ≥ 4.5"}], "visible_pass": 17, "visible_applicable": 31}], "differ": 4, "total": 41}, "spec": {"runs": [{"pass": 38, "applicable": 38, "fails": [], "visible_pass": 28, "visible_applicable": 28}, {"pass": 38, "applicable": 38, "fails": [], "visible_pass": 28, "visible_applicable": 28}], "differ": 1, "total": 41}}}</script>
 <script src="../assets/compare.js"></script>
 </div></body></html>

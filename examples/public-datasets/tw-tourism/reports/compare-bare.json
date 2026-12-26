@@ -327,8 +327,53 @@
         "✗ 最多 3 個",
         "✗ 最多 6 個"
       ]
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "same": true,
+      "values": [
+        "✗ 單一語言（html 沒有 data-langs 兩種語言）",
+        "✗ 單一語言（html 沒有 data-langs 兩種語言）"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "same": true,
+      "values": [
+        "✗ 單一語言（html 沒有 data-langs 兩種語言）",
+        "✗ 單一語言（html 沒有 data-langs 兩種語言）"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "語言與主題切換",
+      "same": true,
+      "values": [
+        "✗ 單一語言（html 沒有 data-langs 兩種語言）",
+        "✗ 單一語言（html 沒有 data-langs 兩種語言）"
+      ]
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "same": true,
+      "values": [
+        "✗ 缺 prefers-color-scheme 深色區塊；缺 [data-theme=\"dark\"] 區塊；沒宣告 color-scheme: light dark",
+        "✗ 缺 prefers-color-scheme 深色區塊；缺 [data-theme=\"dark\"] 區塊；沒宣告 color-scheme: light dark"
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "same": true,
+      "values": [
+        "✗ 找不到顏色 token",
+        "✗ 找不到顏色 token"
+      ]
     }
   ],
   "differ": 4,
-  "total": 36
+  "total": 41
 }

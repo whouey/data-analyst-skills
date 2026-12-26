@@ -1,5 +1,5 @@
 
-examples/public-datasets/bike-sharing/runs/bare-1/output.html  [decision-memo / manager]  通過 17、未過 17、提醒 0
+examples/public-datasets/bike-sharing/runs/bare-1/output.html  [one-pager / manager]  通過 18、未過 23、提醒 0
   ✓ M1  lang 屬性：zh-Hant-TW
   ✗ M2  viewport 與 title＝h1：viewport=有，title≠h1
   ✗ M3  html 參數：缺 data-doc、data-preset、data-reader
@@ -7,8 +7,8 @@ examples/public-datasets/bike-sharing/runs/bare-1/output.html  [decision-memo / 
   ✗ M6  讀者職稱與 data-reader：（無） → （無）  （缺 meta audience）
   ✗ M5  頁尾 notes 四項：無頁尾：無
   ✗ L1  區塊順序：無 data-role 標記
-  ✗ L2  數量上限：KPI 3、圖 2、表 2（4 列）、行動 ?  （行動 未標記 點）
-  ✗ L3  正文字數：1298 字（上限 1200）
+  ✗ L2  數量上限：KPI 3、圖 2、表 2（4 列）、行動 ?  （表 2 張／4 列；行動 未標記 點）
+  ✗ L3  正文字數：1298 字（上限 600）
   ✗ Y1  字體堆疊："Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif
   ✓ Y2  正文行高：1.7
   ✗ Y3  字級只用 6 級：10 種字級，規範外：11px, 14.1px, 14.4px, 23.2px, 24px
@@ -31,8 +31,13 @@ examples/public-datasets/bike-sharing/runs/bare-1/output.html  [decision-memo / 
   ✓ Z4  台灣用詞：無對岸用詞
   ✓ H1  h1 是結論句：結論句
   ✓ H2  h2 長度：過長 0 個
-  – K1  KPI 數量：備忘錄不檢查
-  – K2  KPI 有比較基準：備忘錄不檢查
+  ✓ K1  KPI 數量：3 張
+  ✗ K2  KPI 有比較基準：0/3
   ✓ G1  內嵌 SVG 圖：SVG
   ✗ G2  figure＋圖說含單位：0/2
   ✗ G3  每圖最多一個強調色：最多 4 個
+  ✗ B1  雙語成對、沒有漏翻：單一語言（html 沒有 data-langs 兩種語言）
+  ✗ B2  兩種語言的數字一致：單一語言（html 沒有 data-langs 兩種語言）
+  ✗ B3  語言與主題切換：單一語言（html 沒有 data-langs 兩種語言）
+  ✗ D1  深色主題 token：缺 prefers-color-scheme 深色區塊；缺 [data-theme="dark"] 區塊；沒宣告 color-scheme: light dark
+  ✗ D2  文字對比度 ≥ 4.5：找不到顏色 token  （沒有深色）

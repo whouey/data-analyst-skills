@@ -287,6 +287,46 @@
       "observed": "最多 6 個",
       "detail": "",
       "cmp": "status"
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "status": "fail",
+      "observed": "單一語言（html 沒有 data-langs 兩種語言）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "status": "fail",
+      "observed": "單一語言（html 沒有 data-langs 兩種語言）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B3",
+      "name": "語言與主題切換",
+      "status": "fail",
+      "observed": "單一語言（html 沒有 data-langs 兩種語言）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "status": "fail",
+      "observed": "缺 prefers-color-scheme 深色區塊；缺 [data-theme=\"dark\"] 區塊；沒宣告 color-scheme: light dark",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "status": "fail",
+      "observed": "找不到顏色 token",
+      "detail": "沒有深色",
+      "cmp": "status"
     }
   ]
 }

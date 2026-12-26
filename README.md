@@ -1,6 +1,6 @@
 # data-analyst-skills
 
-An agent skill that turns a data file into a **one-page summary** or a **decision memo**: a single HTML file where every number comes from computed facts, common data traps are checked before writing, and the look is the same every time you run it.
+An agent skill that turns a data file into a **one-page summary** or a **decision memo**: a single HTML file where every number comes from computed facts, common data traps are checked before writing, and the look is the same every time you run it. Each report carries **Traditional Chinese and English** in the same file (the reader switches with a button) and has **light and dark themes** that follow the system.
 
 [繁體中文說明](README.zh-TW.md) · [Before/after showcase](site/) · [Appearance spec](skills/data-analyst/reference/appearance.md) · [Evals](evals/)
 
@@ -16,10 +16,10 @@ This pack gives the agent a fixed document structure, a design spec with a templ
 |---|---|
 | `skills/data-analyst/SKILL.md` | The skill: an 8-step workflow from brief to checked HTML |
 | `skills/data-analyst/reference/appearance.md` | Appearance spec v0: layout, type scale, colour, number formats, charts, reader modes. Each rule has an ID the checker reports |
-| `skills/data-analyst/reference/presets/zh-TW.*` | Traditional Chinese (Taiwan) preset: wording, punctuation, CJK–Latin spacing, 萬/億 money units, dates |
+| `skills/data-analyst/reference/presets/zh-TW.*`, `en-US.*` | Language presets for the two halves of each report: Taiwan wording, punctuation and 萬/億 units; English K/M/B units and dates |
 | `skills/data-analyst/reference/analysis-rules.md` | Data checks, fact types, chart choice and 22 content rules |
 | `skills/data-analyst/templates/` | One-pager and decision-memo templates with design tokens |
-| `skills/data-analyst/scripts/check_appearance.py` | Checker: 36 checks, standard library only, deterministic; `compare` mode diffs two runs |
+| `skills/data-analyst/scripts/check_appearance.py` | Checker: 41 checks, run for each language in each theme, plus pairing, number consistency between languages and dark-theme contrast; standard library only, deterministic; `compare` mode diffs two runs |
 | `evals/` | Trap datasets (Simpson's paradox, duplicate rows, partial period), answer keys and a scorer |
 | `examples/` | Raw agent outputs with and without the skill, checker reports, blind-judge verdicts |
 | `site/` | Static before/after showcase built from `examples/public-datasets` |
@@ -45,18 +45,18 @@ The pack is designed to sit next to Anthropic's official data plugin ([knowledge
 
 All runs below used the same Claude model through Claude Code subagents, each in a clean folder with the same prompt and data. "With skill" runs also had the `skills/data-analyst` folder.
 
-**Four public datasets** (`examples/public-datasets`, 2 runs per arm):
+**Four public datasets** (`examples/public-datasets`, 2 runs per arm, spec v0.2):
 
 | Scenario | Document | Without skill: checks passed | With skill | Checks that differ between the 2 runs (without / with) |
 |---|---|---|---|---|
-| Telco churn (IBM) | Decision memo | 55%, 48% | 100%, 100% | 5 / 0 |
-| Online Retail II (UCI) | One-pager for a CEO | 39%, 48% | 100%, 100% | 7 / 0 |
-| Bike Sharing (UCI) | Decision memo | 59%, 59% | 100%, 100% | 5 / 0 |
-| Taiwan tourism (data.gov.tw) | One-pager | 52%, 52% | 100%, 100% | 4 / 0 |
+| Telco churn (IBM) | Decision memo | 55%, 48% | 100%, 100% | 5 / 1 |
+| Online Retail II (UCI) | One-pager for a CEO | 42%, 52% | 100%, 100% | 7 / 0 |
+| Bike Sharing (UCI) | Decision memo | 58%, 55% | 100%, 100% | 4 / 1 |
+| Taiwan tourism (data.gov.tw) | One-pager | 52%, 52% | 100%, 100% | 4 / 2 |
 
-These percentages leave out the 5 checks that only test the spec's own markup, which an agent without the skill can't know about.
+All 8 with-skill reports pass all 38–41 checks in Chinese and English, light and dark. The percentages leave out 10 checks the task didn't ask for and an agent without the skill can't know about: 5 that test the spec's own markup, and the 5 bilingual and dark-theme checks. The remaining differences between with-skill runs are choices that both pass, such as whether to include a table.
 
-**Five synthetic topics** (`examples/appearance-before-after`, 3 runs per arm, 30 runs): with the skill 15 of 15 outputs passed every check with 0 differences between runs; without it 44–58% of checks passed, with 6–11 differences. A blind judge preferred the skill's output in 12 of 15 pairs; the one topic it lost (an employee survey) led to two spec changes; after them the average scores were close (7.7 vs 7.3) but the skill won only 1 of 3 pairs.
+**Five synthetic topics** (`examples/appearance-before-after`, 3 runs per arm, 30 runs, run with spec v0 before the bilingual and dark-theme rules): with the skill 15 of 15 outputs passed every check with 0 differences between runs; without it 44–58% of checks passed, with 6–11 differences. A blind judge preferred the skill's output in 12 of 15 pairs; the one topic it lost (an employee survey) led to two spec changes; after them the average scores were close (7.7 vs 7.3) but the skill won only 1 of 3 pairs.
 
 **Data traps** (`evals/`, 3 cases × 3 runs): the agent without the skill caught all three traps every time, so these v0 cases are too easy to show a difference. Harder cases and smaller models are next.
 
@@ -65,7 +65,8 @@ These percentages leave out the 5 checks that only test the spec's own markup, w
 - The spec and the checker were written by the same author, so the "with skill" arm effectively had the answer key. The results show the spec can be followed reliably, not that it is the best-looking design.
 - The blind judge was the same model as the one being tested, and the shared template makes skill outputs easy to recognise. No human has rated the aesthetics yet, and there are no screenshots in this repo.
 - Only one model was tested. Smaller models may behave differently.
-- The spec controls appearance, not analysis. Two runs with the skill can still report different numbers (Online Retail II: net sales of 9.01 M vs 8.97 M GBP).
+- The spec controls appearance, not analysis. Two runs with the skill can still report different numbers (Online Retail II: 2.7% vs 2.9% growth).
+- The checker can tell that the two languages pair up and carry the same numbers, but not whether the English reads well or says the same thing. No one has rendered the pages in a browser for this repo, so the dark theme has been checked by its colour values and contrast ratios, not by eye.
 - The content rules (N, C, I, W, A) are not machine-checked yet; the planned `profile.py`, `facts.py`, `render.py` and `lint.py` don't exist yet.
 - The comparison against the official data plugin, and the plugin plus this pack, hasn't been run.
 
@@ -74,7 +75,7 @@ These percentages leave out the 5 checks that only test the spec's own markup, w
 1. Harder trap cases (v0 to 14, then 24) and runs on smaller models.
 2. Fact scripts and a content linter, so every number in the text is traceable by code.
 3. Four-arm eval: bare agent, official data plugin, this pack, both together; human calibration of the judge.
-4. An en-US preset.
+4. More language pairs (English-first reports, other locales).
 
 ## Licence
 

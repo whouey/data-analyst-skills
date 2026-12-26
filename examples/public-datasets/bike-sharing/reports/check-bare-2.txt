@@ -1,5 +1,5 @@
 
-examples/public-datasets/bike-sharing/runs/bare-2/output.html  [decision-memo / manager]  通過 17、未過 17、提醒 0
+examples/public-datasets/bike-sharing/runs/bare-2/output.html  [one-pager / manager]  通過 17、未過 24、提醒 0
   ✓ M1  lang 屬性：zh-Hant-TW
   ✗ M2  viewport 與 title＝h1：viewport=有，title≠h1
   ✗ M3  html 參數：缺 data-doc、data-preset、data-reader
@@ -8,13 +8,13 @@ examples/public-datasets/bike-sharing/runs/bare-2/output.html  [decision-memo / 
   ✗ M5  頁尾 notes 四項：footer：資料來源
   ✗ L1  區塊順序：無 data-role 標記
   ✗ L2  數量上限：KPI 3、圖 2、表 1（3 列）、行動 ?  （行動 未標記 點）
-  ✓ L3  正文字數：1098 字（上限 1200）
+  ✗ L3  正文字數：1098 字（上限 600）
   ✗ Y1  字體堆疊："Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif
   ✓ Y2  正文行高：1.7
   ✗ Y3  字級只用 6 級：10 種字級，規範外：11px, 14px, 16px, 19px, 24px
   ✓ Y4  中文不用斜體：0 處
   ✓ Y5  等寬數字：有
-  ✗ P1  顏色都在調色盤：規範外 9 色：#1F2933, #5F6B7A, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC  （#1F2933 在 css body color；#5F6B7A 在 css dl.meta color；#1F5FA8 在 css h2 border-left；#B9CDE6 在 css .bluf border；#C5CCD5 在 css .chart .s11 fill；#7FA3CC 在 css .chart .s12 fill）
+  ✗ P1  顏色都在調色盤：規範外 9 色：#1F2933, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC, #8C97A4  （#1F2933 在 css body color；#1F5FA8 在 css h2 border-left；#B9CDE6 在 css .bluf border；#C5CCD5 在 css .chart .s11 fill；#7FA3CC 在 css .chart .s12 fill；#8C97A4 在 css .chart .s11.hi fill）
   ✗ P2  唯一強調色：主色 #1F5FA8，另有 5 個彩色：accent, #B9CDE6, #7FA3CC, #9A5B00
   ✗ P3  增減色：未定義增減色
   ✗ P4  依好壞上色：沒有用好壞色標示的增減值
@@ -31,8 +31,13 @@ examples/public-datasets/bike-sharing/runs/bare-2/output.html  [decision-memo / 
   ✓ Z4  台灣用詞：無對岸用詞
   ✗ H1  h1 是結論句：主題句  （沒有數字或方向詞｜決策備忘錄：明年全面車輛保養排在哪個月、哪個時段）
   ✓ H2  h2 長度：過長 0 個
-  – K1  KPI 數量：備忘錄不檢查
-  – K2  KPI 有比較基準：備忘錄不檢查
+  ✓ K1  KPI 數量：3 張
+  ✗ K2  KPI 有比較基準：0/3
   ✓ G1  內嵌 SVG 圖：SVG
   ✗ G2  figure＋圖說含單位：0/2
   ✗ G3  每圖最多一個強調色：最多 5 個
+  ✗ B1  雙語成對、沒有漏翻：單一語言（html 沒有 data-langs 兩種語言）
+  ✗ B2  兩種語言的數字一致：單一語言（html 沒有 data-langs 兩種語言）
+  ✗ B3  語言與主題切換：單一語言（html 沒有 data-langs 兩種語言）
+  ✗ D1  深色主題 token：缺 prefers-color-scheme 深色區塊；缺 [data-theme="dark"] 區塊；沒宣告 color-scheme: light dark
+  ✗ D2  文字對比度 ≥ 4.5：最低 4.64（淺 muted/accent_soft）  （沒有深色）
