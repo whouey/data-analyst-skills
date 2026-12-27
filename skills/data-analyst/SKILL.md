@@ -20,12 +20,12 @@ The principle: **compute first, then write, then check.** Facts come from code y
 | Read when | File |
 |---|---|
 | Step 6–8, always | `reference/appearance.md` (layout, type, colour, numbers, charts; rule IDs the checker reports) |
-| Step 6–8, zh-TW output | `reference/presets/zh-TW.md` (language, punctuation, dates, money units) |
+| Step 6–8 | `reference/presets/zh-TW.md` (Traditional Chinese: punctuation, dates, 萬/億 units) or `reference/presets/en-US.md` (English: K/M/B units, dates) |
 | Steps 2–7 | `reference/analysis-rules.md` (data checks, fact types, chart choice, writing and content rules) |
 | Step 7 | `templates/one-pager.html` or `templates/decision-memo.html` (start from these, never from a blank page) |
 | Step 8 | `scripts/check_appearance.py` |
 
-`zh-TW` (Traditional Chinese, Taiwan) is the only preset so far. For other languages, keep the structure and colour rules and skip the Z rules; say so in the footer notes.
+Write the report in one language: the one the user writes in, or the reader's if the user says so. Set `data-preset` to `zh-TW` or `en-US` and `lang` to match. A light theme is the default.
 
 ## Workflow
 
@@ -37,8 +37,14 @@ Keep the intermediate files in the working folder so the user (or a reviewer) ca
 4. **Compute facts** → `facts.json`: each fact has an `id`, value, formula, `n` and flags (small sample, partial period, driven by one record). Use the ten fact types in `reference/analysis-rules.md`. Always compute the overall figure and the segment figures together, so a Simpson's paradox shows up.
 5. **Choose charts**: write the message first, then the comparison type (composition, ranking, time, distribution, correlation, deviation), then the chart.
 6. **Draft** → `draft.json` (or notes): conclusion, supporting points, chart specs, caveats, actions. Mark which fact ids each sentence uses. A causal sentence needs a decomposition fact behind it; otherwise word it as a correlation.
-7. **Write the HTML** from the template. Replace content only; don't change the CSS except the `/* brand */` block if a `brand.json` is given. Put the four parameters on `<html>` and the reader's title in `<meta name="audience">`. Every number in the text must equal a fact in `facts.json`, formatted per the preset.
-8. **Check**: run `python3 scripts/check_appearance.py output.html` (add `--brand brand.json` if there is one). Fix every `fail`. A `warn` may stay if the caveats say why. Then self-check the judgment rules (I5, I6, W1–W3, A2 in `reference/analysis-rules.md`). At most three rounds; anything still wrong goes into the caveats, plainly.
+7. **Write the HTML** from the template. Replace content only; don't change the CSS except the `/* brand */` block if a `brand.json` is given. Put the parameters on `<html>` and the reader's title in `<meta name="audience">`. Every number in the text must equal a fact in `facts.json`, formatted per the preset.
+8. **Check**: run `python3 scripts/check_appearance.py output.html` (add `--brand brand.json` if there is one). If the report uses the options below, it also checks each language and each theme. Fix every `fail`. A `warn` may stay if the caveats say why. Then self-check the judgment rules (I5, I6, W1–W3, A2 in `reference/analysis-rules.md`). At most three rounds; anything still wrong goes into the caveats, plainly.
+
+## Options, only when the user asks
+
+- **Two languages in one report** (Traditional Chinese and English, with a switch button): start from `templates/bilingual-dark/`, write every piece of visible text twice as a `lang="zh-Hant-TW"` element followed by a `lang="en"` element, and keep the numbers the same in both (`1.86 億元` and `NT$186M`). See `appearance.md` §13.
+- **Dark theme** (follows the system, with an optional switch): add `templates/options/dark.css` after the tokens without changing its values. See `appearance.md` §14.
+- The two options are independent. `templates/bilingual-dark/` shows both together; drop the parts you don't need (`options/bilingual.css`, the language button and the script for bilingual; `options/dark.css` and the theme button for dark).
 
 ## Hard rules
 

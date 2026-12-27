@@ -6,7 +6,7 @@ Thanks for helping. Issues and pull requests are welcome in English or Tradition
 
 - **A new trap case** for `evals/cases/`: a deterministic `generate.py` (fixed seed), `prompt.md` (the question, with no hint about the trap), `answer.yaml` (must-find points, key numbers with tolerance, forbidden claims, expected action) and `notes.md`. Copy an existing case as a starting point. Don't commit `data.csv`; it is regenerated from `generate.py`, and `answer.yaml` records its SHA-256.
 - **A checker false positive or false negative**: add a failing fixture to `skills/data-analyst/scripts/test_check_appearance.py`, then the fix.
-- **A new locale preset** (for example `en-US`): a `.md` for people and a `.json` for the checker, matching the structure of `presets/zh-TW.*`.
+- **A new locale preset** (for example `ja-JP`): a `.md` for people and a `.json` for the checker, matching the structure of `presets/zh-TW.*` and `presets/en-US.*`.
 - **Runs on other models**: follow `evals/runs/2026-12-19-bare-agent/PROTOCOL.md` and commit outputs under a new `runs/<date>-<arm>/` folder, with the model version in the protocol file.
 
 ## Before you open a pull request

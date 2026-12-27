@@ -1,5 +1,5 @@
 {
-  "examples/public-datasets/tw-tourism/runs/bare-1/output.html": [
+  "tw-tourism/runs/bare-1/output.html": [
     {
       "id": "M1",
       "name": "lang 屬性",
@@ -285,6 +285,46 @@
       "name": "每圖最多一個強調色",
       "status": "fail",
       "observed": "最多 3 個",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "status": "na",
+      "observed": "單一語言（選用的雙語沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "status": "na",
+      "observed": "單一語言（選用的雙語沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B3",
+      "name": "語言切換",
+      "status": "na",
+      "observed": "單一語言（選用的雙語沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "status": "na",
+      "observed": "只有淺色（選用的深色沒有啟用）",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "status": "fail",
+      "observed": "找不到顏色 token",
       "detail": "",
       "cmp": "status"
     }

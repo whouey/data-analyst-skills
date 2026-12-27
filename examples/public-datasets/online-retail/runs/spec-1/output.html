@@ -1,26 +1,86 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-reader="exec">
+<html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-langs="zh-TW en-US" data-reader="exec"
+      data-title-en="2011 sales grew 2.7% YoY, with 81.7% of the growth from abroad">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="audience" content="執行長">
-<title>2011 年淨銷售年增 2.7%，成長主要來自海外，英國持平</title>
+<meta name="audience" lang="zh-Hant-TW" content="執行長">
+<meta name="audience" lang="en" content="CEO">
+<title>2011 年營收年增 2.7%，成長 81.7% 來自海外</title>
+<script>
+/* 語言與主題切換（不要改）：記住使用者的選擇；沒選過時，語言跟瀏覽器、主題跟系統。 */
+(function () {
+  var d = document.documentElement, title0 = document.title;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var lang = get('da-lang') || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  var theme = get('da-theme');
+  function apply() {
+    d.setAttribute('data-lang', lang);
+    d.setAttribute('lang', lang === 'en' ? 'en-US' : 'zh-Hant-TW');
+    if (theme) { d.setAttribute('data-theme', theme); } else { d.removeAttribute('data-theme'); }
+    document.title = lang === 'en' ? (d.getAttribute('data-title-en') || title0) : title0;
+  }
+  apply();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-toggle]') : null;
+    if (!b) { return; }
+    if (b.getAttribute('data-toggle') === 'lang') {
+      lang = lang === 'en' ? 'zh' : 'en'; put('da-lang', lang);
+    } else {
+      var dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      theme = dark ? 'light' : 'dark'; put('da-theme', theme);
+    }
+    apply();
+  });
+})();
+</script>
 <style>
-/* data-analyst 外觀 token v0（preset: zh-TW）。不要改這段；品牌值寫在最後的 brand 區塊。 */
+/* data-analyst 外觀 token v0.2（雙語 zh-TW + en-US、淺色與深色）。不要改這段；品牌值寫在 brand 區塊。 */
 :root {
+  color-scheme: light dark;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
   --lh-body: 1.75; --lh-tight: 1.35;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
   --w-one-pager: 960px; --w-memo: 760px; --w-mobile: 420px;
-  --ink: #1A1D23; --ink-2: #4A5160; --muted: #8A93A3;
+  --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B;
   --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
   --series: #B8C0CC; --series-2: #D5DAE1;
   --accent: #1F4E79; --accent-soft: #E8EEF5;
-  --good: #2E7D32; --bad: #C8102E; --neutral: #8A93A3;
-  --up: #C8102E; --down: #2E7D32; /* 只給行情圖（data-polarity="market"） */
-  /* brand：品牌檔的值寫在這裡，例如 --accent: #0B6E4F; */
+  --good: #277230; --bad: #C8102E; --neutral: #646C7B;
+  --up: #C8102E; --down: #277230; /* 只給行情圖（data-polarity="market"） */
+  /* brand：品牌檔的淺色值寫在這裡，例如 --accent: #0B6E4F; */
 }
+/* 深色：跟系統（沒有手動選淺色時），或手動選深色。兩段的值要一樣。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+    --series: #566070; --series-2: #3C4350;
+    --accent: #7DB3E8; --accent-soft: #1D2D3F;
+    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+    --up: #FF7373; --down: #5CBF62;
+    /* brand-dark：品牌檔的深色值寫在這裡 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+  --series: #566070; --series-2: #3C4350;
+  --accent: #7DB3E8; --accent-soft: #1D2D3F;
+  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+  --up: #FF7373; --down: #5CBF62;
+  /* brand-dark：品牌檔的深色值寫在這裡 */
+}
+:root[data-theme="light"] { color-scheme: light; }
+/* 雙語：同一份文件放兩種語言，用 lang 標記成對；沒選英文時只顯示中文。 */
+html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
+html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
+nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
+[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
+nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
 * { box-sizing: border-box; }
 html { background: var(--surface); }
 body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
@@ -77,6 +137,12 @@ footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); paddi
 footer.notes p { margin: 0; }
 @page { size: A4 portrait; margin: 14mm; }
 @media print {
+  :root, :root[data-theme="dark"] {
+    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
+    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
+  }
+  nav.doc-tools { display: none; }
   html, body { background: var(--bg); }
   .page { margin: 0; padding: 0; max-width: none; }
   figure, .kpi, tr, .decision { break-inside: avoid; }
@@ -89,104 +155,129 @@ footer.notes p { margin: 0; }
 </style>
 </head>
 <body>
+<nav class="doc-tools" aria-label="Display">
+  <button type="button" data-toggle="lang"><span lang="zh-Hant-TW">English</span><span lang="en">中文</span></button>
+  <button type="button" data-toggle="theme"><span lang="zh-Hant-TW">深色／淺色</span><span lang="en">Dark / light</span></button>
+</nav>
 <main class="page">
-<h1>2011 年淨銷售年增 2.7%，成長主要來自海外，英國持平</h1>
-<p class="lede">1 月 1 日至 12 月 9 日淨銷售 901 萬英鎊，比去年同期多 23.5 萬英鎊。海外年增 15.6%，英國只年增 0.6%；訂單變少，靠平均訂單金額提高撐住。</p>
+<h1><span lang="zh-Hant-TW">2011 年營收年增 2.7%，成長 81.7% 來自海外</span><span lang="en">2011 sales grew 2.7% YoY, with 81.7% of the growth from abroad</span></h1>
+<p class="lede"><span lang="zh-Hant-TW">統計到 12 月 9 日，商品銷售淨額 901 萬英鎊，較 2010 年同期年增 2.7%。占 84.2% 的英國只年增 0.6%，海外年增 15.6%；但海外成長有 54.4% 來自澳洲 1 位客戶，扣掉這位客戶，整體只年增 1.5%。</span><span lang="en">Through Dec 9, net product sales were £9.01M, up 2.7% YoY on the same days of 2010. The UK, 84.2% of sales, grew only 0.6%; international sales grew 15.6%, but 54.4% of that came from 1 customer in Australia. Without that customer, growth would be 1.5%.</span></p>
 
 <section data-role="kpis" class="kpis" style="--kpi-n: 3">
   <div class="kpi is-key" data-polarity="higher-better">
-    <div class="kpi-label">淨銷售</div>
-    <div class="kpi-value">901<span class="kpi-unit">萬英鎊</span></div>
-    <div class="kpi-delta good">▲ 2.7%<span class="kpi-basis">年增</span></div>
+    <div class="kpi-label"><span lang="zh-Hant-TW">商品銷售淨額</span><span lang="en">Net product sales</span></div>
+    <div class="kpi-value"><span lang="zh-Hant-TW">901<span class="kpi-unit">萬英鎊</span></span><span lang="en">£9.01<span class="kpi-unit">M</span></span></div>
+    <div class="kpi-delta good">▲ 2.7%<span class="kpi-basis" lang="zh-Hant-TW">去年同期</span><span class="kpi-basis" lang="en">vs last year</span></div>
   </div>
   <div class="kpi" data-polarity="higher-better">
-    <div class="kpi-label">訂單數</div>
-    <div class="kpi-value">2.02<span class="kpi-unit">萬筆</span></div>
-    <div class="kpi-delta bad">▼ 7.9%<span class="kpi-basis">年減</span></div>
+    <div class="kpi-label"><span lang="zh-Hant-TW">英國銷售</span><span lang="en">UK sales</span></div>
+    <div class="kpi-value"><span lang="zh-Hant-TW">759<span class="kpi-unit">萬英鎊</span></span><span lang="en">£7.59<span class="kpi-unit">M</span></span></div>
+    <div class="kpi-delta good">▲ 0.6%<span class="kpi-basis" lang="zh-Hant-TW">去年同期</span><span class="kpi-basis" lang="en">vs last year</span></div>
   </div>
   <div class="kpi" data-polarity="higher-better">
-    <div class="kpi-label">平均訂單金額</div>
-    <div class="kpi-value">457<span class="kpi-unit">英鎊</span></div>
-    <div class="kpi-delta good">▲ 11.2%<span class="kpi-basis">年增</span></div>
+    <div class="kpi-label"><span lang="zh-Hant-TW">海外銷售</span><span lang="en">International sales</span></div>
+    <div class="kpi-value"><span lang="zh-Hant-TW">142<span class="kpi-unit">萬英鎊</span></span><span lang="en">£1.42<span class="kpi-unit">M</span></span></div>
+    <div class="kpi-delta good">▲ 15.6%<span class="kpi-basis" lang="zh-Hant-TW">去年同期</span><span class="kpi-basis" lang="en">vs last year</span></div>
   </div>
 </section>
 
 <section data-role="charts" class="charts">
-  <figure class="chart" data-chart="line">
-    <figcaption>1–4 月落後去年，5 月起追上
-      <span class="unit">單位：萬英鎊；資料期間：2010、2011 年 1–11 月（12 月未滿，不列入）</span></figcaption>
-    <svg viewBox="0 0 440 220" role="img" aria-label="2010 與 2011 年各月淨銷售">
+  <figure class="chart" data-chart="bar" data-polarity="higher-better">
+    <figcaption><span lang="zh-Hant-TW">前 4 個月年減，旺季 10–11 月只年增 1.0%</span><span lang="en">The first 4 months fell; peak Oct–Nov grew only 1.0%</span>
+      <span class="unit" lang="zh-Hant-TW">單位：%（每月年增率，橫軸為月份）；資料期間：2011/01–2011/11</span><span class="unit" lang="en">Unit: % (monthly YoY change; x-axis is the month); period: Jan 2011 to Nov 2011</span></figcaption>
+    <svg viewBox="0 0 440 220" role="img" aria-label="YoY change in net sales by month, Jan to Nov 2011">
       <line class="grid" x1="40" y1="20" x2="430" y2="20"/>
-      <line class="grid" x1="40" y1="80" x2="430" y2="80"/>
+      <text x="34" y="24" text-anchor="end">30</text>
+      <line class="grid" x1="40" y1="60" x2="430" y2="60"/>
+      <text x="34" y="64" text-anchor="end">15</text>
       <line class="grid" x1="40" y1="140" x2="430" y2="140"/>
-      <line class="axis" x1="40" y1="200" x2="430" y2="200"/>
-      <text x="32" y="24" text-anchor="end">150</text>
-      <text x="32" y="84" text-anchor="end">100</text>
-      <text x="32" y="144" text-anchor="end">50</text>
-      <text x="32" y="204" text-anchor="end">0</text>
-      <polyline class="line s-base" points="40,127.4 72,137.0 104,109.8 136,123.7 168,127.3 200,119.6 232,126.1 264,120.6 296,99.0 328,71.7 360,32.7"/>
-      <polyline class="line-key s-key" points="40,130.5 72,140.1 104,118.5 136,142.2 168,112.3 200,113.1 232,118.8 264,115.9 296,78.7 328,72.6 360,28.8"/>
-      <text class="label-key" x="368" y="26">2011 年 142.7</text>
-      <text class="label" x="368" y="44">2010 年 139.4</text>
-      <text class="label-key" x="136" y="160" text-anchor="middle">48.2</text>
-      <text x="40" y="216" text-anchor="middle">1 月</text>
-      <text x="104" y="216" text-anchor="middle">3 月</text>
-      <text x="168" y="216" text-anchor="middle">5 月</text>
-      <text x="232" y="216" text-anchor="middle">7 月</text>
-      <text x="296" y="216" text-anchor="middle">9 月</text>
-      <text x="360" y="216" text-anchor="middle">11 月</text>
-    </svg>
+      <text x="34" y="144" text-anchor="end">−15</text>
+      <line class="grid" x1="40" y1="180" x2="430" y2="180"/>
+      <text x="34" y="184" text-anchor="end">−30</text>
+      <text x="34" y="104" text-anchor="end">0</text>
+      <rect class="s-bad" x="46.7" y="100.0" width="22" height="11.4"/>
+      <text class="label" x="57.7" y="124.4" text-anchor="middle">−4.3</text>
+      <text x="57.7" y="206" text-anchor="middle">1</text>
+      <rect class="s-bad" x="82.2" y="100.0" width="22" height="13.1"/>
+      <text class="label" x="93.2" y="126.1" text-anchor="middle">−4.9</text>
+      <text x="93.2" y="206" text-anchor="middle">2</text>
+      <rect class="s-bad" x="117.6" y="100.0" width="22" height="25.8"/>
+      <text class="label" x="128.6" y="138.8" text-anchor="middle">−9.7</text>
+      <text x="128.6" y="206" text-anchor="middle">3</text>
+      <rect class="s-bad" x="153.1" y="100.0" width="22" height="64.6"/>
+      <text class="label" x="164.1" y="177.6" text-anchor="middle">−24.2</text>
+      <text x="164.1" y="206" text-anchor="middle">4</text>
+      <rect class="s-good" x="188.5" y="45.1" width="22" height="54.9"/>
+      <text class="label" x="199.5" y="41.1" text-anchor="middle">+20.6</text>
+      <text x="199.5" y="206" text-anchor="middle">5</text>
+      <rect class="s-good" x="224.0" y="78.6" width="22" height="21.4"/>
+      <text class="label" x="235.0" y="74.6" text-anchor="middle">+8.0</text>
+      <text x="235.0" y="206" text-anchor="middle">6</text>
+      <rect class="s-good" x="259.5" y="73.6" width="22" height="26.4"/>
+      <text class="label" x="270.5" y="69.6" text-anchor="middle">+9.9</text>
+      <text x="270.5" y="206" text-anchor="middle">7</text>
+      <rect class="s-good" x="294.9" y="84.0" width="22" height="16.0"/>
+      <text class="label" x="305.9" y="80.0" text-anchor="middle">+6.0</text>
+      <text x="305.9" y="206" text-anchor="middle">8</text>
+      <rect class="s-good" x="330.4" y="46.2" width="22" height="53.8"/>
+      <text class="label" x="341.4" y="42.2" text-anchor="middle">+20.2</text>
+      <text x="341.4" y="206" text-anchor="middle">9</text>
+      <rect class="s-bad" x="365.8" y="100.0" width="22" height="1.8"/>
+      <text class="label" x="376.8" y="114.8" text-anchor="middle">−0.7</text>
+      <text x="376.8" y="206" text-anchor="middle">10</text>
+      <rect class="s-good" x="401.3" y="93.8" width="22" height="6.2"/>
+      <text class="label" x="412.3" y="89.8" text-anchor="middle">+2.3</text>
+      <text x="412.3" y="206" text-anchor="middle">11</text>
+      <line class="axis" x1="40" y1="100" x2="430" y2="100"/>
+      </svg>
   </figure>
   <figure class="chart" data-chart="bar-h" data-polarity="higher-better">
-    <figcaption>澳洲、法國帶動成長，愛爾蘭年減 24.0%
-      <span class="unit">單位：萬英鎊；1 月 1 日–12 月 9 日淨銷售年增減金額</span></figcaption>
-    <svg viewBox="0 0 440 220" role="img" aria-label="各市場淨銷售年增減金額">
-      <line class="axis" x1="230" y1="10" x2="230" y2="210"/>
-      <text class="label" x="66" y="31" text-anchor="end">澳洲</text>
-      <rect class="s-good" x="230" y="14" width="170" height="24"/>
-      <text class="label" x="406" y="31">+10.6</text>
-      <text class="label" x="66" y="64" text-anchor="end">法國</text>
-      <rect class="s-good" x="230" y="47" width="99" height="24"/>
-      <text class="label" x="335" y="64">+6.2</text>
-      <text class="label" x="66" y="97" text-anchor="end">英國</text>
-      <rect class="s-good" x="230" y="80" width="69" height="24"/>
-      <text class="label" x="305" y="97">+4.3</text>
-      <text class="label" x="66" y="130" text-anchor="end">荷蘭</text>
-      <rect class="s-good" x="230" y="113" width="43" height="24"/>
-      <text class="label" x="279" y="130">+2.7</text>
-      <text class="label" x="66" y="163" text-anchor="end">其他海外</text>
-      <rect class="s-good" x="230" y="146" width="122" height="24"/>
-      <text class="label" x="358" y="163">+7.6</text>
-      <text class="label" x="66" y="196" text-anchor="end">愛爾蘭</text>
-      <rect class="s-bad" x="104" y="179" width="126" height="24"/>
-      <text class="label" x="98" y="196" text-anchor="end">−7.9</text>
-    </svg>
+    <figcaption><span lang="zh-Hant-TW">澳洲貢獻最多，但幾乎全來自 1 位客戶</span><span lang="en">Australia added the most, almost all from 1 customer</span>
+      <span class="unit" lang="zh-Hant-TW">單位：個百分點（對年增 2.7% 的貢獻）；資料期間：1/1–12/9</span><span class="unit" lang="en">Unit: percentage points of the 2.7% YoY growth; period: Jan 1 to Dec 9</span></figcaption>
+    <svg viewBox="0 0 440 210" role="img" aria-label="Contribution to YoY growth by market, percentage points">
+      <line class="axis" x1="300" y1="14" x2="300" y2="196"/>
+      <text class="label" x="150" y="37" text-anchor="end" lang="zh-Hant-TW">澳洲</text><text class="label" x="150" y="37" text-anchor="end" lang="en">Australia</text>
+      <rect class="s-good" x="300.0" y="20" width="157.1" height="24"/>
+      <text class="label" x="463.1" y="37">+1.2</text>
+      <text class="label" x="150" y="73" text-anchor="end" lang="zh-Hant-TW">其他海外國家</text><text class="label" x="150" y="73" text-anchor="end" lang="en">Other international</text>
+      <rect class="s-good" x="300.0" y="56" width="153.1" height="24"/>
+      <text class="label" x="459.1" y="73">+1.2</text>
+      <text class="label" x="150" y="109" text-anchor="end" lang="zh-Hant-TW">法國</text><text class="label" x="150" y="109" text-anchor="end" lang="en">France</text>
+      <rect class="s-good" x="300.0" y="92" width="91.2" height="24"/>
+      <text class="label" x="397.2" y="109">+0.7</text>
+      <text class="label" x="150" y="145" text-anchor="end" lang="zh-Hant-TW">英國</text><text class="label" x="150" y="145" text-anchor="end" lang="en">UK</text>
+      <rect class="s-good" x="300.0" y="128" width="63.6" height="24"/>
+      <text class="label" x="369.6" y="145">+0.5</text>
+      <text class="label" x="176" y="181" text-anchor="end" lang="zh-Hant-TW">愛爾蘭</text><text class="label" x="176" y="181" text-anchor="end" lang="en">Ireland</text>
+      <rect class="s-bad" x="182.4" y="164" width="117.6" height="24"/>
+      <text class="label" x="306.0" y="181">−0.9</text>
+      </svg>
   </figure>
 </section>
 
 <section data-role="caveats">
-  <h2>海外靠少數客戶，退貨率升高是誤植</h2>
+  <h2><span lang="zh-Hant-TW">比較已排除部分年度與重複資料</span><span lang="en">Comparisons adjust for the partial year and duplicates</span></h2>
   <ul>
-    <li>海外增額的 54.4% 來自一位澳洲客戶；愛爾蘭兩位大客戶合計年減 6.6 萬英鎊。少一位大客戶，海外成長就可能歸零。</li>
-    <li>帳面退貨率從 2.5% 升到 4.8%，原因是兩筆數量誤植的大單（合計 24.6 萬英鎊）下單幾分鐘後取消；排除後只有 2.3%，比去年低。</li>
-    <li>旺季（10 月 1 日–12 月 9 日）只年增 2.3%。去年 12 月 10–31 日還有 35.7 萬英鎊，全年結果要看這三週。</li>
+    <li><span lang="zh-Hant-TW">2011 年資料只到 12 月 9 日，所以都和 2010 年同期（1 月 1 日–12 月 9 日）比較。</span><span lang="en">2011 data end on Dec 9, so all comparisons use the same days of 2010 (Jan 1 to Dec 9).</span></li>
+    <li><span lang="zh-Hant-TW">已刪除 34,335 筆完全重複的交易；14.4% 的營收沒有客戶身分，客戶層級的數字可能偏低。</span><span lang="en">34,335 exact duplicate lines were removed. 14.4% of sales have no customer identity, so customer-level figures may be understated.</span></li>
+    <li><span lang="zh-Hant-TW">營收不含運費、平台手續費與壞帳調整；若含，年增為 1.6%，結論不變。</span><span lang="en">Sales exclude postage, platform fees and bad-debt adjustments; with them, growth is 1.6% and the conclusion holds.</span></li>
   </ul>
 </section>
 
 <section data-role="actions">
-  <h2>下一步：穩住英國訂單與海外大客戶</h2>
+  <h2><span lang="zh-Hant-TW">先查清 2 位大客戶，再補英國旺季</span><span lang="en">Check 2 key accounts first, then fix the UK peak</span></h2>
   <ol>
-    <li>找出英國下單變少的客戶並逐一聯繫 <span class="who">英國業務主管，2012 年 1 月 15 日前</span></li>
-    <li>和澳洲、愛爾蘭三位大客戶確認明年訂購計畫 <span class="who">海外業務主管，2012 年 1 月 31 日前</span></li>
-    <li>在下單系統加上單筆數量上限檢核 <span class="who">資訊主管，2012 年 1 月 31 日前</span></li>
+    <li><span lang="zh-Hant-TW">了解愛爾蘭最大客戶採購減少 6 萬英鎊的原因 <span class="who">業務主管，1 月 31 日前</span></span><span lang="en">Find out why our largest Irish customer bought £60K less <span class="who">Sales lead, by Jan 31</span></span></li>
+    <li><span lang="zh-Hant-TW">確認澳洲大客戶明年是否續訂，並提出其他海外市場的開發計畫 <span class="who">海外業務主管，1 月 31 日前</span></span><span lang="en">Confirm whether the Australian customer will reorder, and plan growth in other markets <span class="who">International sales lead, by Jan 31</span></span></li>
+    <li><span lang="zh-Hant-TW">訂出明年 10–11 月旺季的英國銷售目標與做法 <span class="who">行銷主管，第一季內</span></span><span lang="en">Set UK targets and a plan for next Oct–Nov peak <span class="who">Marketing lead, in Q1</span></span></li>
   </ol>
 </section>
 
 <footer class="notes">
-  <p>資料來源：公司線上交易明細（106.7 萬筆）</p>
-  <p>資料期間：2009 年 12 月 1 日至 2011 年 12 月 9 日；年增一律比較 1 月 1 日至 12 月 9 日。</p>
-  <p>產出日期：2011 年 12 月 12 日</p>
-  <p>口徑說明：金額單位為英鎊。淨銷售為商品銷售扣除退貨與取消，不含運費、平台與銀行手續費、壞帳與手動調整、折扣及樣品；已刪除完全重複的明細 34,335 筆。訂單數與平均訂單金額只算銷售發票，並排除 2011 年 1 月 18 日、12 月 9 日兩筆誤植後立即取消的大單（兩者淨額為零）。2011 年約 14.4% 的淨銷售沒有客戶編號，客戶層級的數字只含有編號的交易。</p>
+  <p><span lang="zh-Hant-TW">資料來源：線上禮品批發交易明細（online_retail_II.csv，1,067,371 筆）</span><span lang="en">Source: online gift wholesale transaction lines (online_retail_II.csv, 1,067,371 lines)</span></p>
+  <p><span lang="zh-Hant-TW">資料期間：2009 年 12 月 1 日至 2011 年 12 月 9 日；本頁比較 2011 年與 2010 年的 1 月 1 日–12 月 9 日</span><span lang="en">Period: Dec 1, 2009 to Dec 9, 2011; this page compares Jan 1 to Dec 9 of 2011 and 2010</span></p>
+  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 26 日</span><span lang="en">Generated: Dec 26, 2026</span></p>
+  <p><span lang="zh-Hant-TW">口徑說明：營收為商品銷售淨額（數量 × 單價，退貨與取消記在發生月份並扣除），單位英鎊；不含運費、手續費、手動與壞帳調整、禮券；海外指英國以外所有國家。2 筆當天下單又取消的大量訂單互相抵銷，不影響淨額。</span><span lang="en">Definitions: sales are net product sales (quantity × price, less returns and cancellations in the month booked), in GBP; postage, fees, manual and bad-debt adjustments and vouchers are excluded; international means all countries other than the UK. 2 bulk orders entered and cancelled the same day net to zero.</span></p>
 </footer>
 </main>
 </body>

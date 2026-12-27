@@ -1,34 +1,34 @@
 
-examples/public-datasets/telco-churn/runs/spec-1/output.html  [decision-memo / manager]  通過 33、未過 0、提醒 0
-  ✓ M1  lang 屬性：zh-Hant-TW
+telco-churn/runs/spec-1/output.html  [decision-memo / manager]  通過 38、未過 0、提醒 0
+  ✓ M1  lang 屬性：zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US
   ✓ M2  viewport 與 title＝h1：viewport=有，title＝h1
   ✓ M3  html 參數：齊全
   ✓ M4  單檔、無外部資源：無
-  ✓ M6  讀者職稱與 data-reader：行銷部副總 → manager
-  ✓ M5  頁尾 notes 四項：footer.notes：資料來源、資料期間、產出日期、口徑
+  ✓ M6  讀者職稱與 data-reader：zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP of Marketing → manager
+  ✓ M5  頁尾 notes 四項：zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions
   ✓ L1  區塊順序：decision → context → options → evidence → risks → actions
-  ✓ L2  數量上限：KPI 0、圖 2、表 1（7 列）、行動 3
-  ✓ L3  正文字數：872 字（上限 1200）
+  ✓ L2  數量上限：KPI 0、圖 2、表 1（6 列）、行動 3
+  ✓ L3  正文字數：zh-TW·淺：833 字（上限 1200）｜en-US·淺：550 字（上限 760）
   ✓ Y1  字體堆疊："Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif
   ✓ Y2  正文行高：1.75
   ✓ Y3  字級只用 6 級：6 種字級
   ✓ Y4  中文不用斜體：0 處
   ✓ Y5  等寬數字：有
   ✓ P1  顏色都在調色盤：規範外 0 色
-  ✓ P2  唯一強調色：主色 #1F4E79
-  ✓ P3  增減色：好 #2E7D32、壞 #C8102E、漲 #C8102E、跌 #2E7D32
-  ✓ P4  依好壞上色：增減值 1 個，未宣告極性 0、上色不符 0
-  ✓ F1  金額單位：萬
-  ✓ F2  百分比一位小數：1 位小數 11 個
+  ✓ P2  唯一強調色：zh-TW·淺：主色 #1F4E79｜zh-TW·深：主色 #7DB3E8
+  ✓ P3  增減色：zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62
+  ✓ P4  依好壞上色：增減值 2 個，未宣告極性 0、上色不符 0
+  ✓ F1  金額單位：zh-TW·淺：萬｜en-US·淺：K/M/B
+  ✓ F2  百分比一位小數：1 位小數 9 個
   ✓ F3  千分位：缺千分位 0 處
   – F4  KPI 增減符號：無 KPI 卡
-  ✓ F5  年份格式：西元
-  ✓ F6  日期格式：ISO 0、美式 0、英文月份 0
-  ✓ F7  幣別寫法：US$＋美元
-  ✓ Z1  全形標點：半形標點貼中文 0 處、彎引號 0 處
-  ✓ Z2  中英數間空格：有空格
-  ✓ Z3  無簡體字：0 字
-  ✓ Z4  台灣用詞：無對岸用詞
+  ✓ F5  年份格式：zh-TW·淺：西元｜en-US·淺：（無年份）
+  ✓ F6  日期格式：zh-TW·淺：ISO 0、美式 0、英文月份 0｜en-US·淺：ISO 0、numeric 0、中文日期 0
+  ✓ F7  幣別寫法：zh-TW·淺：US$＋美元｜en-US·淺：US$
+  ✓ Z1  全形標點：zh-TW·淺：半形標點貼中文 0 處、彎引號 0 處｜en-US·淺：en-US 不適用
+  ✓ Z2  中英數間空格：zh-TW·淺：有空格｜en-US·淺：en-US 不適用
+  ✓ Z3  無簡體字：zh-TW·淺：0 字｜en-US·淺：en-US 不適用
+  ✓ Z4  台灣用詞：zh-TW·淺：無對岸用詞｜en-US·淺：en-US 不適用
   ✓ H1  h1 是結論句：結論句
   ✓ H2  h2 長度：過長 0 個
   – K1  KPI 數量：備忘錄不檢查
@@ -36,3 +36,8 @@ examples/public-datasets/telco-churn/runs/spec-1/output.html  [decision-memo / m
   ✓ G1  內嵌 SVG 圖：SVG
   ✓ G2  figure＋圖說含單位：2/2
   ✓ G3  每圖最多一個強調色：最多 1 個
+  ✓ B1  雙語成對、沒有漏翻：63 組成對、單邊 0、語言錯置 0、未翻譯文字 0
+  ✓ B2  兩種語言的數字一致：63/63 組數字相同
+  ✓ B3  語言切換：齊全
+  ✓ D1  深色主題 token：齊全
+  ✓ D2  文字對比度 ≥ 4.5：最低 4.53（淺 muted/accent_soft）

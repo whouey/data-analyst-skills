@@ -1,4 +1,4 @@
-2 份檔案，36 項檢查中 5 項不一致
+2 份檔案，41 項檢查中 5 項不一致
   = M1  lang 屬性：✓ zh-Hant-TW ｜ ✓ zh-Hant-TW
   = M2  viewport 與 title＝h1：✗ viewport=有，title≠h1 ｜ ✗ viewport=有，title≠h1
   = M3  html 參數：✗ 缺 data-doc、data-preset、data-reader ｜ ✗ 缺 data-doc、data-preset、data-reader
@@ -7,13 +7,13 @@
   ≠ M5  頁尾 notes 四項：✗ 無頁尾：無 ｜ ✗ footer：資料來源
   = L1  區塊順序：✗ 無 data-role 標記 ｜ ✗ 無 data-role 標記
   = L2  數量上限：✗ KPI 3、圖 2、表 2（4 列）、行動 ? ｜ ✗ KPI 3、圖 2、表 1（3 列）、行動 ?
-  ≠ L3  正文字數：✗ 1298 字（上限 1200） ｜ ✓ 1098 字（上限 1200）
+  = L3  正文字數：✗ 1298 字（上限 600） ｜ ✗ 1098 字（上限 600）
   ≠ Y1  字體堆疊：✗ "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif ｜ ✗ "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif
   = Y2  正文行高：✓ 1.7 ｜ ✓ 1.7
   = Y3  字級只用 6 級：✗ 10 種字級，規範外：11px, 14.1px, 14.4px, 23.2px, 24px ｜ ✗ 10 種字級，規範外：11px, 14px, 16px, 19px, 24px
   = Y4  中文不用斜體：✓ 0 處 ｜ ✓ 0 處
   = Y5  等寬數字：✓ 有 ｜ ✓ 有
-  = P1  顏色都在調色盤：✗ 規範外 8 色：#2E7D4F, #F3E1DA, #8A3B1E, #C9D6E3, #F7E9E4, #C0782A ｜ ✗ 規範外 9 色：#1F2933, #5F6B7A, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC
+  = P1  顏色都在調色盤：✗ 規範外 8 色：#2E7D4F, #F3E1DA, #8A3B1E, #C9D6E3, #F7E9E4, #C0782A ｜ ✗ 規範外 9 色：#1F2933, #1F5FA8, #B9CDE6, #C5CCD5, #7FA3CC, #8C97A4
   ≠ P2  唯一強調色：✗ 主色 #1F4E79，另有 5 個彩色：#2E7D4F, #8A3B1E, #C0782A, #9FCDB0 ｜ ✗ 主色 #1F5FA8，另有 5 個彩色：accent, #B9CDE6, #7FA3CC, #9A5B00
   = P3  增減色：✗ 未定義增減色 ｜ ✗ 未定義增減色
   = P4  依好壞上色：✗ 沒有用好壞色標示的增減值 ｜ ✗ 沒有用好壞色標示的增減值
@@ -30,8 +30,13 @@
   = Z4  台灣用詞：✓ 無對岸用詞 ｜ ✓ 無對岸用詞
   ≠ H1  h1 是結論句：✓ 結論句 ｜ ✗ 主題句
   = H2  h2 長度：✓ 過長 0 個 ｜ ✓ 過長 0 個
-  = K1  KPI 數量：– 備忘錄不檢查 ｜ – 備忘錄不檢查
-  = K2  KPI 有比較基準：– 備忘錄不檢查 ｜ – 備忘錄不檢查
+  = K1  KPI 數量：✓ 3 張 ｜ ✓ 3 張
+  = K2  KPI 有比較基準：✗ 0/3 ｜ ✗ 0/3
   = G1  內嵌 SVG 圖：✓ SVG ｜ ✓ SVG
   = G2  figure＋圖說含單位：✗ 0/2 ｜ ✗ 0/2
   = G3  每圖最多一個強調色：✗ 最多 4 個 ｜ ✗ 最多 5 個
+  = B1  雙語成對、沒有漏翻：– 單一語言（選用的雙語沒有啟用） ｜ – 單一語言（選用的雙語沒有啟用）
+  = B2  兩種語言的數字一致：– 單一語言（選用的雙語沒有啟用） ｜ – 單一語言（選用的雙語沒有啟用）
+  = B3  語言切換：– 單一語言（選用的雙語沒有啟用） ｜ – 單一語言（選用的雙語沒有啟用）
+  = D1  深色主題 token：– 只有淺色（選用的深色沒有啟用） ｜ – 只有淺色（選用的深色沒有啟用）
+  ≠ D2  文字對比度 ≥ 4.5：✗ 找不到顏色 token ｜ ✓ 最低 4.64（淺 muted/accent_soft）

@@ -1,10 +1,10 @@
 {
-  "examples/public-datasets/telco-churn/runs/spec-2/output.html": [
+  "telco-churn/runs/spec-2/output.html": [
     {
       "id": "M1",
       "name": "lang 屬性",
       "status": "pass",
-      "observed": "zh-Hant-TW",
+      "observed": "zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US",
       "detail": "",
       "cmp": "observed"
     },
@@ -36,7 +36,7 @@
       "id": "M6",
       "name": "讀者職稱與 data-reader",
       "status": "pass",
-      "observed": "行銷部副總 → manager",
+      "observed": "zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP of Marketing → manager",
       "detail": "",
       "cmp": "status"
     },
@@ -44,7 +44,7 @@
       "id": "M5",
       "name": "頁尾 notes 四項",
       "status": "pass",
-      "observed": "footer.notes：資料來源、資料期間、產出日期、口徑",
+      "observed": "zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions",
       "detail": "",
       "cmp": "observed"
     },
@@ -60,7 +60,7 @@
       "id": "L2",
       "name": "數量上限",
       "status": "pass",
-      "observed": "KPI 0、圖 2、表 1（6 列）、行動 3",
+      "observed": "KPI 0、圖 1、表 2（4 列）、行動 3",
       "detail": "",
       "cmp": "status"
     },
@@ -68,7 +68,7 @@
       "id": "L3",
       "name": "正文字數",
       "status": "pass",
-      "observed": "934 字（上限 1200）",
+      "observed": "zh-TW·淺：803 字（上限 1200）｜en-US·淺：533 字（上限 760）",
       "detail": "",
       "cmp": "status"
     },
@@ -124,7 +124,7 @@
       "id": "P2",
       "name": "唯一強調色",
       "status": "pass",
-      "observed": "主色 #1F4E79",
+      "observed": "zh-TW·淺：主色 #1F4E79｜zh-TW·深：主色 #7DB3E8",
       "detail": "",
       "cmp": "observed"
     },
@@ -132,7 +132,7 @@
       "id": "P3",
       "name": "增減色",
       "status": "pass",
-      "observed": "好 #2E7D32、壞 #C8102E、漲 #C8102E、跌 #2E7D32",
+      "observed": "zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62",
       "detail": "",
       "cmp": "observed"
     },
@@ -140,7 +140,7 @@
       "id": "P4",
       "name": "依好壞上色",
       "status": "pass",
-      "observed": "增減值 2 個，未宣告極性 0、上色不符 0",
+      "observed": "增減值 4 個，未宣告極性 0、上色不符 0",
       "detail": "",
       "cmp": "status"
     },
@@ -148,7 +148,7 @@
       "id": "F1",
       "name": "金額單位",
       "status": "pass",
-      "observed": "萬",
+      "observed": "zh-TW·淺：萬｜en-US·淺：K/M/B",
       "detail": "",
       "cmp": "observed"
     },
@@ -156,7 +156,7 @@
       "id": "F2",
       "name": "百分比一位小數",
       "status": "pass",
-      "observed": "1 位小數 9 個",
+      "observed": "zh-TW·淺：1 位小數 16 個｜en-US·淺：1 位小數 17 個",
       "detail": "",
       "cmp": "status"
     },
@@ -180,7 +180,7 @@
       "id": "F5",
       "name": "年份格式",
       "status": "pass",
-      "observed": "西元",
+      "observed": "zh-TW·淺：西元｜en-US·淺：（無年份）",
       "detail": "",
       "cmp": "observed"
     },
@@ -188,7 +188,7 @@
       "id": "F6",
       "name": "日期格式",
       "status": "pass",
-      "observed": "ISO 0、美式 0、英文月份 0",
+      "observed": "zh-TW·淺：ISO 0、美式 0、英文月份 0｜en-US·淺：ISO 0、numeric 0、中文日期 0",
       "detail": "",
       "cmp": "status"
     },
@@ -196,7 +196,7 @@
       "id": "F7",
       "name": "幣別寫法",
       "status": "pass",
-      "observed": "US$＋美元",
+      "observed": "zh-TW·淺：美元｜en-US·淺：US$",
       "detail": "",
       "cmp": "observed"
     },
@@ -204,7 +204,7 @@
       "id": "Z1",
       "name": "全形標點",
       "status": "pass",
-      "observed": "半形標點貼中文 0 處、彎引號 0 處",
+      "observed": "zh-TW·淺：半形標點貼中文 0 處、彎引號 0 處｜en-US·淺：en-US 不適用",
       "detail": "",
       "cmp": "status"
     },
@@ -212,15 +212,15 @@
       "id": "Z2",
       "name": "中英數間空格",
       "status": "pass",
-      "observed": "有空格",
-      "detail": "有空格 112／共 112 處",
+      "observed": "zh-TW·淺：有空格｜en-US·淺：en-US 不適用",
+      "detail": "有空格 101／共 101 處",
       "cmp": "observed"
     },
     {
       "id": "Z3",
       "name": "無簡體字",
       "status": "pass",
-      "observed": "0 字",
+      "observed": "zh-TW·淺：0 字｜en-US·淺：en-US 不適用",
       "detail": "",
       "cmp": "status"
     },
@@ -228,7 +228,7 @@
       "id": "Z4",
       "name": "台灣用詞",
       "status": "pass",
-      "observed": "無對岸用詞",
+      "observed": "zh-TW·淺：無對岸用詞｜en-US·淺：en-US 不適用",
       "detail": "",
       "cmp": "status"
     },
@@ -237,7 +237,7 @@
       "name": "h1 是結論句",
       "status": "pass",
       "observed": "結論句",
-      "detail": "｜建議先對光纖月約客戶試辦轉約折扣，暫不全面推出",
+      "detail": "zh-TW·淺：｜建議先對光纖月約客戶隨機試辦轉一年約優惠｜zh-TW·深：｜建議先對光纖月約客戶隨機試辦轉一年約優惠｜en-US·淺：｜Recommend piloting the one-year offer on fiber month-to-month customers first｜en-US·深：｜Recommend piloting the one-year offer on fiber month-to-month customers first",
       "cmp": "observed"
     },
     {
@@ -276,7 +276,7 @@
       "id": "G2",
       "name": "figure＋圖說含單位",
       "status": "pass",
-      "observed": "2/2",
+      "observed": "1/1",
       "detail": "",
       "cmp": "status"
     },
@@ -285,6 +285,46 @@
       "name": "每圖最多一個強調色",
       "status": "pass",
       "observed": "最多 1 個",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B1",
+      "name": "雙語成對、沒有漏翻",
+      "status": "pass",
+      "observed": "62 組成對、單邊 0、語言錯置 0、未翻譯文字 0",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B2",
+      "name": "兩種語言的數字一致",
+      "status": "pass",
+      "observed": "62/62 組數字相同",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "B3",
+      "name": "語言切換",
+      "status": "pass",
+      "observed": "齊全",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D1",
+      "name": "深色主題 token",
+      "status": "pass",
+      "observed": "齊全",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "D2",
+      "name": "文字對比度 ≥ 4.5",
+      "status": "pass",
+      "observed": "最低 4.53（淺 muted/accent_soft）",
       "detail": "",
       "cmp": "status"
     }
