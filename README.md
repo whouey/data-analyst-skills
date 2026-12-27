@@ -10,15 +10,17 @@ Ask an AI agent for "a summary of this sales file" twice and you get two documen
 
 This pack gives the agent a fixed document structure, a design spec with a template, a Traditional Chinese (Taiwan) locale preset, and a checker that reports rule by rule what is wrong. The agent fixes the failures before it hands the file over.
 
+By default the agent works with you step by step. It stops at five checkpoints and gives you 2–3 options at each: who reads it and what they decide, which of three candidate conclusions to lead with, which KPIs and chart types to use (and whether to add the optional features), what to change in the draft, and whether to save your choices to `preferences.yaml` so next time it asks only about what changed. It checks the data and writes the report itself in between. Say "just do it" and it does everything in one go, then lists what it chose for you.
+
 ## What's in it
 
 | Path | What |
 |---|---|
-| `skills/data-analyst/SKILL.md` | The skill: an 8-step workflow from brief to checked HTML |
+| `skills/data-analyst/SKILL.md` | The skill: five checkpoints with the user (or a quick mode) around an 8-step workflow from brief to checked HTML |
 | `skills/data-analyst/reference/appearance.md` | Appearance spec v0: layout, type scale, colour, number formats, charts, reader modes. Each rule has an ID the checker reports |
 | `skills/data-analyst/reference/presets/zh-TW.*`, `en-US.*` | Language presets for the two halves of each report: Taiwan wording, punctuation and 萬/億 units; English K/M/B units and dates |
 | `skills/data-analyst/reference/analysis-rules.md` | Data checks, fact types, chart choice and 22 content rules |
-| `skills/data-analyst/templates/` | One-pager and decision-memo templates with design tokens; `bilingual-dark/` shows both options, `options/` holds their CSS and switch buttons |
+| `skills/data-analyst/templates/` | One-pager and decision-memo templates with design tokens; `bilingual-dark/` shows both options, `options/` holds their CSS and switch buttons; `preferences.yaml` shows the fields of the preferences file |
 | `skills/data-analyst/scripts/check_appearance.py` | Checker: up to 46 checks, standard library only, deterministic; for bilingual or dark reports it runs every rule for each language and theme and checks that the languages pair up with the same numbers; `compare` mode diffs two runs |
 | `evals/` | Trap datasets (Simpson's paradox, duplicate rows, partial period), answer keys and a scorer |
 | `examples/` | Raw agent outputs with and without the skill, checker reports, blind-judge verdicts |

@@ -10,15 +10,17 @@
 
 這個技能包給 agent 固定的文件結構、一份附範本的外觀規範、繁體中文（台灣）在地化預設，以及一支會逐條回報哪裡不合規的檢查器。agent 交付前先把不過的地方修掉。
 
+預設是跟你一步一步討論。agent 會在 5 個檢查點停下來，每次給 2 到 3 個選項：誰看、要做什麼決定；三個候選結論挑哪一個；用哪些 KPI 和圖型（要不要加選用功能）；初稿改哪裡；要不要把這次的選擇存進 `preferences.yaml`，下次只問有變的部分。中間的資料檢查和撰寫由 agent 自己做。說「直接做」它就一次做完，再列出它替你選了什麼。
+
 ## 內容
 
 | 路徑 | 內容 |
 |---|---|
-| `skills/data-analyst/SKILL.md` | 技能本體：從釐清需求到檢查完 HTML 的 8 個步驟 |
+| `skills/data-analyst/SKILL.md` | 技能本體：和使用者確認的 5 個檢查點（或快速模式），搭配從釐清需求到檢查完 HTML 的 8 個步驟 |
 | `skills/data-analyst/reference/appearance.md` | 外觀規範 v0：版面、字級、顏色、數字格式、圖表、讀者情境；每條規則有編號，檢查器回報同一個編號 |
 | `skills/data-analyst/reference/presets/zh-TW.*`、`en-US.*` | 報表兩種語言各自的預設：台灣用詞、全形標點、萬／億元；英文的 K/M/B 與日期 |
 | `skills/data-analyst/reference/analysis-rules.md` | 資料檢查、事實類型、選圖與 22 條內容規則 |
-| `skills/data-analyst/templates/` | 一頁式摘要與決策備忘錄範本，含設計變數；`bilingual-dark/` 是兩個選用功能都開的範例，`options/` 放它們的 CSS 與切換鈕 |
+| `skills/data-analyst/templates/` | 一頁式摘要與決策備忘錄範本，含設計變數；`bilingual-dark/` 是兩個選用功能都開的範例，`options/` 放它們的 CSS 與切換鈕；`preferences.yaml` 是偏好檔的欄位範例 |
 | `skills/data-analyst/scripts/check_appearance.py` | 檢查器：最多 46 項，只用標準函式庫，結果固定；雙語或深色的報表會對每種語言、每種主題各跑一次，並檢查兩種語言成對、數字一致；`compare` 模式比對兩次輸出 |
 | `evals/` | 陷阱題資料（辛普森悖論、重複列、不完整期間）、標準答案與評分程式 |
 | `examples/` | 不裝與裝技能的 agent 原始輸出、檢查報告、盲評結果 |
