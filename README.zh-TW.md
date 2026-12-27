@@ -83,4 +83,6 @@ python3 skills/data-analyst/scripts/check_appearance.py compare run1.html run2.h
 - `skills/data-analyst/reference/` 裡的規則文件：[CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt)，因為部分規則改寫自國際商業溝通標準（IBCS®）。
 - 附帶的資料集維持各自的授權，見 [NOTICE.md](NOTICE.md)。
 
+規則參考了 IBCS、英國國家統計局（ONS）服務手冊、英國皇家統計學會，以及 [CREDITS.md](CREDITS.md) 列出的作者。
+
 歡迎貢獻，特別是新的陷阱題，請看 [CONTRIBUTING.md](CONTRIBUTING.md)。

@@ -158,11 +158,27 @@
 ## 9. 圖表（G）
 
 - **G1 必須**：圖是內嵌 `<svg>`（可由 ECharts 伺服器端算繪成 SVG 後貼入），不用 `<canvas>`、不載 CDN 圖表庫。
-- **G2 必須**：每張圖包在 `<figure class="chart" data-chart="bar|line|bar-h|waterfall|dot">` 裡，有 `<figcaption>`：第一行是結論句，第二行 `<span class="unit">單位：…；資料期間：…</span>`。
+- **G2 必須**：每張圖包在 `<figure class="chart" data-chart="bar|line|bar-h|stacked|waterfall|dot|small-multiples">` 裡，有 `<figcaption>`：第一行是結論句，第二行 `<span class="unit">單位：…；資料期間：…</span>`。
 - **G3 必須**：每張圖最多一個強調系列，用 `--accent`；其他系列用 `--series`、`--series-2`。增減的長條可以改用好壞色（`s-good`／`s-bad`），此時不再用強調色。
 - **G4 必須**：長條圖數值軸從 0 開始；折線不從 0 時，軸上第一個刻度旁標「≈」並在圖說註明。
 - **G5 建議**：不用圓餅、3D、雙軸；類別超過 7 個時排序並合併為「其他」。
-- 樣式：格線只留水平線，`--line`、1px；軸標籤 `--muted`、12px；直接在線尾或長條上標數值，盡量不用圖例；長條間距是長條寬度的一半。
+- **G6 建議**：系列名稱直接標在線尾或長條旁，不用圖例。真的需要圖例時放在圖的上方，順序和圖裡一樣。（出處：英國政府分析職能圖表指南、Urban Institute 風格指南，重述）
+- **G7 必須**：每張圖都要讓看不到圖的人也讀得到：`<svg role="img">` 裡有 `<title>`（圖在說什麼）和 `<desc>`（一句話講出重點與關鍵數字），而且同一個 `figure` 裡附一份 `<details class="chart-data">` 資料表，列出圖上的數字。這份資料表不算進 L2 的表格數量。（出處：ONS 服務手冊，依 OGL v3.0 改寫；英國政府分析職能圖表指南，重述）
+
+  ```html
+  <svg viewBox="0 0 440 220" role="img">
+    <title>各季營收年增率</title>
+    <desc>年增率從 2025 Q4 的 6.1% 連續 4 季上升到 2026 Q3 的 12.4%。</desc>
+    …
+  </svg>
+  <details class="chart-data"><summary>圖表資料</summary>
+    <table>…</table>
+  </details>
+  ```
+
+- **G8 必須**：折線圖最多 4 條線、堆疊圖最多 4 段。超過時只畫結論提到的那幾條，其餘併成「其他」，或改成每格一條的小倍數圖（`data-chart="small-multiples"`）。堆疊的每一段用 `data-series` 標名稱。（出處：英國政府分析職能圖表指南；Tufte、Schwabish 的小倍數，重述）
+- **G9 建議**：只有一兩個數字要比時不畫圖，直接寫成大字（KPI 卡或正文）。長條圖只有 2 根以下時，檢查器提醒。（出處：Cole Nussbaumer Knaflic《Storytelling with Data》，重述）
+- 樣式：格線只留水平線，`--line`、1px；軸標籤 `--muted`、12px；直接在線尾或長條上標數值；長條間距是長條寬度的一半。
 
 ## 10. 讀者情境（data-reader）
 
@@ -240,3 +256,17 @@
 - **D1 必須**：`@media (prefers-color-scheme: dark)` 和 `:root[data-theme="dark"]` 兩處都宣告全部 15 個顏色 token，值等於上表（品牌檔可用 `accent_dark`、`accent_soft_dark` 覆寫強調色）；`:root` 宣告 `color-scheme: light dark`。
 - 沒有深色 token 時，D1 不適用。
 - **D2 必須**：淺色（有深色時也算深色）裡，文字色（ink、ink-2、muted、neutral、accent、good、bad、up、down）對背景色（bg、surface、accent-soft）的對比度都至少 4.5:1（WCAG AA）。v0.2 因此把淺色的 muted、neutral 從 `#8A93A3` 調深到 `#646C7B`，good 從 `#2E7D32` 調深到 `#277230`。
+
+## 15. 情境記號（U）
+
+比較實際和去年、計畫或預測時，用固定的填色與外框區分「這是哪一種數字」，不用額外的顏色，所以不會和強調色、好壞色衝突。改寫自 IBCS® 標準 2.0 的 UNIFY 規則（© IBCS Association，CC BY-SA 4.0）。
+
+| `data-scenario` | 意思 | 長相 | class |
+|---|---|---|---|
+| `actual` | 實際 | 實心（照 G3 用 `s-base`、`s-key` 或好壞色） | 不用另加 |
+| `prior` | 去年或前期 | 淺色實心 | `sc-prior` |
+| `plan` | 計畫、預算、目標 | 空心外框 | `sc-plan` |
+| `forecast` | 預測 | 斜線 | `sc-forecast`（圖裡要有 `<pattern id="sc-hatch">`，範本已附） |
+
+- **U1 必須**：圖裡比較不同情境時，每個長條或線段都標 `data-scenario`，class 和上表一致；實際值不能用空心或斜線。圖說提到計畫、預算、目標或預測，卻沒有任何情境記號時，檢查器提醒。
+- 文字也一樣：KPI 卡的比較基準寫清楚是哪一種（「較預算」「較去年」），不寫「較目標值」這種沒說是誰的目標的字。

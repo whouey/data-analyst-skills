@@ -52,9 +52,18 @@ svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
 svg .s-key { fill: var(--accent); stroke: var(--accent); }
 svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
 svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+/* 情境記號（IBCS）：實際＝實心、去年＝淺實心、計畫＝空心外框、預測＝斜線 */
+svg .sc-prior { fill: var(--series-2); stroke: var(--series-2); }
+svg .sc-plan { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+svg .sc-forecast { fill: url(#sc-hatch); stroke: var(--series); stroke-width: 1; }
+svg .sc-hatch-bg { fill: var(--bg); }
+svg .sc-hatch-line { stroke: var(--series); stroke-width: 2; }
 svg .line { fill: none; stroke-width: 2; }
 svg .line-key { fill: none; stroke-width: 3; }
 .table-wrap { overflow-x: auto; }
+details.chart-data { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--ink-2); }
+details.chart-data summary { cursor: pointer; }
+details.chart-data table { margin-top: var(--sp-2); font-size: var(--fs-small); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
 th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
 td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }

@@ -458,7 +458,8 @@ def check(d):
     n_kpi = len(kpis)
     charts = [n for n in d.root.iter() if n.tag == "figure" and "chart" in n.classes()]
     n_chart = len(charts) if charts else len(d.svgs) + sum(1 for n in d.root.iter() if n.tag == "canvas")
-    tables = [n for n in d.root.iter() if n.tag == "table"]
+    tables = [n for n in d.root.iter() if n.tag == "table" and not any(
+        a.tag == "details" and "chart-data" in a.classes() for a in n.ancestors())]
     rows = max((len([r for r in t.iter() if r.tag == "tr" and r.parent.tag != "thead"]) for t in tables), default=0)
     act = next((n for n in d.sections() if n.attrs["data-role"] == "actions"), None)
     n_act = len([n for n in act.iter() if n.tag == "li"]) if act else None
@@ -803,6 +804,85 @@ def check(d):
                 cols.add("accent" if name in ("accent", "accent_soft") else hexs(c))
         worst = max(worst, len(cols))
     out.append(R("G3", "每圖最多一個強調色", "pass" if worst <= 1 else "fail", f"最多 {worst} 個"))
+
+    def marks(fig, tags):
+        return [n for n in fig.iter() if n.tag in tags and not any(a.tag in ("defs", "pattern") for a in n.ancestors())
+                and not (n.classes() & {"grid", "axis", "sc-hatch-bg", "sc-hatch-line"})]
+
+    # G6 直接標籤：有圖例就提醒
+    legends = [f for f in figs if any("legend" in " ".join(n.classes()) for n in f.iter())]
+    out.append(R("G6", "直接標籤、不用圖例", "pass" if not legends else "warn",
+                 f"有圖例的圖 {len(legends)} 張" if legends else "沒有圖例"))
+    # G7 無障礙：svg 有 role=img、title、desc；figure 附資料表
+    probs = []
+    for i, f in enumerate(figs, 1):
+        svgs = [n for n in f.iter() if n.tag == "svg"]
+        if not svgs:
+            continue
+        sv = svgs[0]
+        kids = [c for c in sv.children if c.tag != "#text"]
+        if sv.attrs.get("role") != "img":
+            probs.append(f"圖 {i} 沒有 role=img")
+        if not any(c.tag == "title" and c.get_text(skip=()).strip() for c in kids):
+            probs.append(f"圖 {i} 沒有 title")
+        if not any(c.tag == "desc" and c.get_text(skip=()).strip() for c in kids):
+            probs.append(f"圖 {i} 沒有 desc")
+        if not any(n.tag == "details" and "chart-data" in n.classes() and any(t.tag == "table" for t in n.iter())
+                   for n in f.iter()):
+            probs.append(f"圖 {i} 沒有資料表")
+    if not figs:
+        out.append(R("G7", "圖的文字說明與資料表", "na", "沒有圖"))
+    else:
+        ok_n = len(figs) - len({p_.split(" ")[1] for p_ in probs})
+        out.append(R("G7", "圖的文字說明與資料表", "pass" if not probs else "fail", f"{ok_n}/{len(figs)} 張齊全",
+                     "；".join(probs[:4])))
+    # G8 折線最多 4 條、堆疊最多 4 段
+    over = []
+    for i, f in enumerate(figs, 1):
+        kind = f.attrs.get("data-chart", "")
+        if kind in ("line", "area"):
+            n = len(marks(f, ("polyline", "path")))
+        elif kind in ("stacked", "bar-stacked"):
+            rects = marks(f, ("rect",))
+            series = {r.attrs.get("data-series") for r in rects if r.attrs.get("data-series")}
+            n = len(series) if series else len({" ".join(sorted(r.classes())) for r in rects})
+        else:
+            continue
+        if n > 4:
+            over.append(f"圖 {i}（{kind}）{n} 個系列")
+    out.append(R("G8", "折線、堆疊最多 4 個系列", "pass" if not over else "fail", "；".join(over) or "都在 4 個以內"))
+    # G9 一兩個數字不畫圖
+    few = [i for i, f in enumerate(figs, 1) if f.attrs.get("data-chart", "") in ("bar", "bar-h")
+           and len(marks(f, ("rect",))) <= 2]
+    out.append(R("G9", "一兩個數字不畫圖", "pass" if not few else "warn",
+                 f"只有 2 根以下長條的圖 {len(few)} 張" if few else "沒有"))
+    # U1 情境記號
+    sc_cls = {"prior": "sc-prior", "plan": "sc-plan", "forecast": "sc-forecast"}
+    marked = [n for n in d.root.iter() if n.attrs.get("data-scenario")]
+    bad = []
+    for n in marked:
+        v = n.attrs["data-scenario"]
+        cls = n.classes()
+        if v not in ("actual", "prior", "plan", "forecast"):
+            bad.append(f"未知情境 {v}")
+        elif v == "actual" and cls & set(sc_cls.values()):
+            bad.append("實際值用了空心或斜線")
+        elif v != "actual" and sc_cls[v] not in cls:
+            bad.append(f"{v} 少了 .{sc_cls[v]}")
+    if any(n.attrs.get("data-scenario") == "forecast" for n in marked) and \
+            not any(n.tag == "pattern" and n.attrs.get("id") == "sc-hatch" for n in d.root.iter()):
+        bad.append("缺 pattern#sc-hatch")
+    hint_words = r"計畫|預算|目標|預測|(?i:\b(?:budget|plan|target|forecast)\b)"
+    hinted = [f for f in figs if not any(n.attrs.get("data-scenario") for n in f.iter())
+              and re.search(hint_words, "".join(c.get_text() for c in f.iter() if c.tag == "figcaption"))]
+    if bad:
+        out.append(R("U1", "情境記號", "fail", f"標記 {len(marked)} 個，錯 {len(bad)} 個", "；".join(bad[:4])))
+    elif hinted:
+        out.append(R("U1", "情境記號", "warn", f"{len(hinted)} 張圖說提到計畫或預測，但沒有情境記號"))
+    elif marked:
+        out.append(R("U1", "情境記號", "pass", f"標記 {len(marked)} 個"))
+    else:
+        out.append(R("U1", "情境記號", "na", "沒有比較情境"))
 
     return out
 

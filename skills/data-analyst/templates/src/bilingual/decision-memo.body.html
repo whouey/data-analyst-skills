@@ -15,6 +15,9 @@
 <body>
 <!--NAV-->
 <main class="page">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sc-hatch-bg" width="6" height="6"/><line class="sc-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern>
+</defs></svg>
 <!-- 範本：只換文字、數字和 SVG 的資料，不改 CSS、切換鈕與結構。每段文字都要有 lang="zh-Hant-TW" 和 lang="en" 兩個版本並排；
      兩種語言的數字要一樣（單位可以不同：420 萬元＝NT$4.2M）。範例內容是虛構的電商資料，註解可刪。 -->
 <h1><span lang="zh-Hant-TW">建議把免運門檻從 990 元調高到 1,200 元</span><span lang="en">Recommend raising the free-shipping threshold from NT$990 to NT$1,200</span></h1>
@@ -48,7 +51,9 @@
   <figure class="chart" data-chart="bar-h">
     <figcaption><span lang="zh-Hant-TW">調高門檻只影響 14.3% 的訂單</span><span lang="en">A higher threshold affects only 14.3% of orders</span>
       <span class="unit" lang="zh-Hant-TW">單位：%；訂單金額分布，資料期間：2026/07–2026/09</span><span class="unit" lang="en">Unit: % of orders by order value; period: Jul 2026 to Sep 2026</span></figcaption>
-    <svg viewBox="0 0 440 190" role="img" aria-label="Share of orders by order value">
+    <svg viewBox="0 0 440 190" role="img">
+      <title lang="zh-Hant-TW">各訂單金額區間的訂單占比</title><title lang="en">Share of orders by order value</title>
+      <desc lang="zh-Hant-TW">990 到 1,199 元的訂單占 14.3%，是 4 個區間裡最少的；990 元以下占 41.2%。</desc><desc lang="en">Orders of NT$990 to NT$1,199 are 14.3%, the smallest of the 4 bands; orders under NT$990 are 41.2%.</desc>
       <line class="axis" x1="120" y1="10" x2="120" y2="180"/>
       <text class="label" x="112" y="33" text-anchor="end" lang="zh-Hant-TW">990 元以下</text><text class="label" x="112" y="33" text-anchor="end" lang="en">Under 990</text>
       <rect class="s-base" x="120" y="18" width="250" height="22"/>
@@ -63,6 +68,9 @@
       <rect class="s-base" x="120" y="138" width="157" height="22"/>
       <text class="label" x="283" y="154">25.9</text>
     </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">訂單金額</span><span lang="en">Order value</span></th><th class="num"><span lang="zh-Hant-TW">訂單占比</span><span lang="en">Share of orders</span></th></tr></thead><tbody><tr><td><span lang="zh-Hant-TW">990 元以下</span><span lang="en">Under NT$990</span></td><td class="num">41.2%</td></tr><tr><td><span lang="zh-Hant-TW">990–1,199 元</span><span lang="en">NT$990–1,199</span></td><td class="num">14.3%</td></tr><tr><td><span lang="zh-Hant-TW">1,200–1,499 元</span><span lang="en">NT$1,200–1,499</span></td><td class="num">18.6%</td></tr><tr><td><span lang="zh-Hant-TW">1,500 元以上</span><span lang="en">NT$1,500 and up</span></td><td class="num">25.9%</td></tr></tbody></table>
+    </details>
   </figure>
 </section>
 

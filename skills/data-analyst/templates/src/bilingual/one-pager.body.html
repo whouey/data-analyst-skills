@@ -15,6 +15,9 @@
 <body>
 <!--NAV-->
 <main class="page">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sc-hatch-bg" width="6" height="6"/><line class="sc-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern>
+</defs></svg>
 <!-- 範本：只換文字、數字和 SVG 的資料，不改 CSS、切換鈕與結構。每段文字都要有 lang="zh-Hant-TW" 和 lang="en" 兩個版本並排；
      兩種語言的數字要一樣（單位可以不同：1.86 億元＝NT$186M）。範例內容是虛構的電商資料，註解可刪。 -->
 <h1><span lang="zh-Hant-TW">第三季線上營收 1.86 億元，年增 12.4%，近 70% 來自新客</span><span lang="en">Q3 online revenue NT$186M, up 12.4% YoY, nearly 70% from new customers</span></h1>
@@ -42,7 +45,9 @@
   <figure class="chart" data-chart="bar">
     <figcaption><span lang="zh-Hant-TW">年增率連續 4 季上升</span><span lang="en">YoY growth rose for 4 quarters in a row</span>
       <span class="unit" lang="zh-Hant-TW">單位：%；資料期間：2025 Q4–2026 Q3</span><span class="unit" lang="en">Unit: %; period: 2025 Q4–2026 Q3</span></figcaption>
-    <svg viewBox="0 0 440 220" role="img" aria-label="YoY growth by quarter">
+    <svg viewBox="0 0 440 220" role="img">
+      <title lang="zh-Hant-TW">各季營收年增率</title><title lang="en">YoY revenue growth by quarter</title>
+      <desc lang="zh-Hant-TW">年增率從 2025 Q4 的 6.1% 連續 4 季上升到 2026 Q3 的 12.4%。</desc><desc lang="en">YoY growth rose for 4 quarters in a row, from 6.1% in 2025 Q4 to 12.4% in 2026 Q3.</desc>
       <line class="grid" x1="40" y1="20" x2="430" y2="20"/>
       <line class="grid" x1="40" y1="100" x2="430" y2="100"/>
       <line class="axis" x1="40" y1="180" x2="430" y2="180"/>
@@ -62,11 +67,16 @@
       <text x="278" y="200" text-anchor="middle">2026 Q2</text>
       <text x="368" y="200" text-anchor="middle">2026 Q3</text>
     </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">季</span><span lang="en">Quarter</span></th><th class="num"><span lang="zh-Hant-TW">營收年增率</span><span lang="en">YoY growth</span></th></tr></thead><tbody><tr><td>2025 Q4</td><td class="num">6.1%</td></tr><tr><td>2026 Q1</td><td class="num">7.4%</td></tr><tr><td>2026 Q2</td><td class="num">9.8%</td></tr><tr><td>2026 Q3</td><td class="num">12.4%</td></tr></tbody></table>
+    </details>
   </figure>
   <figure class="chart" data-chart="bar-h" data-polarity="higher-better">
     <figcaption><span lang="zh-Hant-TW">新客帶來的營收增加最多</span><span lang="en">New customers added the most revenue</span>
       <span class="unit" lang="zh-Hant-TW">單位：萬元；第三季年增金額</span><span class="unit" lang="en">Unit: NT$M; Q3 change vs last year</span></figcaption>
-    <svg viewBox="0 0 440 170" role="img" aria-label="Q3 revenue change by customer group">
+    <svg viewBox="0 0 440 170" role="img">
+      <title lang="zh-Hant-TW">第三季各客群營收年增金額</title><title lang="en">Q3 revenue change by customer group</title>
+      <desc lang="zh-Hant-TW">新客營收增加 1,430 萬元最多，舊客增加 620 萬元，團購減少 30 萬元。</desc><desc lang="en">New customers added the most, NT$14.3M; returning customers added NT$6.2M and group buys fell NT$0.3M.</desc>
       <line class="axis" x1="120" y1="20" x2="120" y2="160"/>
       <text class="label" x="112" y="49" text-anchor="end" lang="zh-Hant-TW">新客</text><text class="label" x="112" y="49" text-anchor="end" lang="en">New</text>
       <rect class="s-good" x="120" y="34" width="230" height="24"/>
@@ -78,6 +88,9 @@
       <rect class="s-bad" x="115" y="124" width="5" height="24"/>
       <text class="label" x="126" y="141" lang="zh-Hant-TW">−30</text><text class="label" x="126" y="141" lang="en">−0.3</text>
     </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">客群</span><span lang="en">Customer group</span></th><th class="num"><span lang="zh-Hant-TW">年增金額（萬元）</span><span lang="en">Change (NT$M)</span></th></tr></thead><tbody><tr><td><span lang="zh-Hant-TW">新客</span><span lang="en">New</span></td><td class="num"><span lang="zh-Hant-TW">+1,430</span><span lang="en">+14.3</span></td></tr><tr><td><span lang="zh-Hant-TW">舊客</span><span lang="en">Returning</span></td><td class="num"><span lang="zh-Hant-TW">+620</span><span lang="en">+6.2</span></td></tr><tr><td><span lang="zh-Hant-TW">團購</span><span lang="en">Group buy</span></td><td class="num"><span lang="zh-Hant-TW">−30</span><span lang="en">−0.3</span></td></tr></tbody></table>
+    </details>
   </figure>
 </section>
 

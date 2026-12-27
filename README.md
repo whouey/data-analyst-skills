@@ -83,4 +83,6 @@ These with-skill runs had both options on (an earlier draft of v0.2 made them th
 - Rule documents in `skills/data-analyst/reference/`: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt), because some rules adapt the International Business Communication Standards (IBCS®).
 - Bundled datasets keep their own licences; see [NOTICE.md](NOTICE.md).
 
+The rules draw on IBCS, the ONS Service Manual, the Royal Statistical Society and the authors listed in [CREDITS.md](CREDITS.md).
+
 Contributions, especially new trap cases, are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
