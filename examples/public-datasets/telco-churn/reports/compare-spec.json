@@ -45,7 +45,7 @@
       "name": "讀者職稱與 data-reader",
       "same": true,
       "values": [
-        "✓ zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP of Marketing → manager",
+        "✓ zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP, Marketing → manager",
         "✓ zh-TW·淺：行銷部副總 → manager｜en-US·淺：VP of Marketing → manager"
       ]
     },
@@ -61,10 +61,10 @@
     {
       "id": "L1",
       "name": "區塊順序",
-      "same": true,
+      "same": false,
       "values": [
         "✓ decision → context → options → evidence → risks → actions",
-        "✓ decision → context → options → evidence → risks → actions"
+        "✓ decision → context → options → evidence → evidence → evidence → evidence → risks → actions"
       ]
     },
     {
@@ -72,8 +72,8 @@
       "name": "數量上限",
       "same": true,
       "values": [
-        "✓ KPI 0、圖 2、表 1（6 列）、行動 3",
-        "✓ KPI 0、圖 1、表 2（4 列）、行動 3"
+        "✓ KPI 0、圖 2、表 1（8 列）、行動 3",
+        "✓ KPI 0、圖 3、表 1（7 列）、行動 3"
       ]
     },
     {
@@ -81,8 +81,8 @@
       "name": "正文字數",
       "same": true,
       "values": [
-        "✓ zh-TW·淺：833 字（上限 1200）｜en-US·淺：550 字（上限 760）",
-        "✓ zh-TW·淺：803 字（上限 1200）｜en-US·淺：533 字（上限 760）"
+        "✓ zh-TW·淺：801 字（上限 1200）｜en-US·淺：544 字（上限 760）",
+        "✓ zh-TW·淺：931 字（上限 1200）｜en-US·淺：647 字（上限 760）"
       ]
     },
     {
@@ -163,16 +163,16 @@
       "same": true,
       "values": [
         "✓ 增減值 2 個，未宣告極性 0、上色不符 0",
-        "✓ 增減值 4 個，未宣告極性 0、上色不符 0"
+        "✓ 增減值 6 個，未宣告極性 0、上色不符 0"
       ]
     },
     {
       "id": "F1",
       "name": "金額單位",
-      "same": true,
+      "same": false,
       "values": [
         "✓ zh-TW·淺：萬｜en-US·淺：K/M/B",
-        "✓ zh-TW·淺：萬｜en-US·淺：K/M/B"
+        "✓ zh-TW·淺：（無）｜en-US·淺：K/M/B"
       ]
     },
     {
@@ -180,8 +180,8 @@
       "name": "百分比一位小數",
       "same": true,
       "values": [
-        "✓ 1 位小數 9 個",
-        "✓ zh-TW·淺：1 位小數 16 個｜en-US·淺：1 位小數 17 個"
+        "✓ zh-TW·淺：1 位小數 25 個｜en-US·淺：1 位小數 28 個",
+        "✓ zh-TW·淺：1 位小數 26 個｜en-US·淺：1 位小數 28 個"
       ]
     },
     {
@@ -223,10 +223,10 @@
     {
       "id": "F7",
       "name": "幣別寫法",
-      "same": false,
+      "same": true,
       "values": [
         "✓ zh-TW·淺：US$＋美元｜en-US·淺：US$",
-        "✓ zh-TW·淺：美元｜en-US·淺：US$"
+        "✓ zh-TW·淺：US$＋美元｜en-US·淺：US$"
       ]
     },
     {
@@ -315,8 +315,8 @@
       "name": "figure＋圖說含單位",
       "same": true,
       "values": [
-        "✓ 2/2",
-        "✓ 1/1"
+        "✓ 2/3",
+        "✓ 3/4"
       ]
     },
     {
@@ -329,12 +329,57 @@
       ]
     },
     {
+      "id": "G6",
+      "name": "直接標籤、不用圖例",
+      "same": true,
+      "values": [
+        "✓ 沒有圖例",
+        "✓ 沒有圖例"
+      ]
+    },
+    {
+      "id": "G7",
+      "name": "圖的文字說明與資料表",
+      "same": true,
+      "values": [
+        "✓ 2/2 張齊全",
+        "✓ 3/3 張齊全"
+      ]
+    },
+    {
+      "id": "G8",
+      "name": "折線、堆疊最多 4 個系列",
+      "same": true,
+      "values": [
+        "✓ 都在 4 個以內",
+        "✓ 都在 4 個以內"
+      ]
+    },
+    {
+      "id": "G9",
+      "name": "一兩個數字不畫圖",
+      "same": true,
+      "values": [
+        "✓ 沒有",
+        "✓ 沒有"
+      ]
+    },
+    {
+      "id": "U1",
+      "name": "情境記號",
+      "same": true,
+      "values": [
+        "– 沒有比較情境",
+        "– 沒有比較情境"
+      ]
+    },
+    {
       "id": "B1",
       "name": "雙語成對、沒有漏翻",
       "same": true,
       "values": [
-        "✓ 63 組成對、單邊 0、語言錯置 0、未翻譯文字 0",
-        "✓ 62 組成對、單邊 0、語言錯置 0、未翻譯文字 0"
+        "✓ 80 組成對、單邊 0、語言錯置 0、未翻譯文字 0",
+        "✓ 92 組成對、單邊 0、語言錯置 0、未翻譯文字 0"
       ]
     },
     {
@@ -342,8 +387,8 @@
       "name": "兩種語言的數字一致",
       "same": true,
       "values": [
-        "✓ 63/63 組數字相同",
-        "✓ 62/62 組數字相同"
+        "✓ 80/80 組數字相同",
+        "✓ 92/92 組數字相同"
       ]
     },
     {
@@ -374,6 +419,6 @@
       ]
     }
   ],
-  "differ": 1,
-  "total": 41
+  "differ": 2,
+  "total": 46
 }

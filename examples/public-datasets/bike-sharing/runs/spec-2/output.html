@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-langs="zh-TW en-US" data-reader="manager"
-      data-title-en="Recommend January, 02:00–06:00 daily: only 1.5% of rentals affected">
+      data-title-en="Do fleet maintenance in January, 2–6 a.m.: about 47 rentals a day affected">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="audience" lang="zh-Hant-TW" content="營運部經理">
 <meta name="audience" lang="en" content="Operations Manager">
-<title>建議 1 月每天 02:00–06:00 保養，只影響 1.5% 租借</title>
+<title>建議保養排在 1 月凌晨 2–6 點，每天約影響 47 次租借</title>
 <script>
 /* 語言與主題切換（不要改）：記住使用者的選擇；沒選過時，語言跟瀏覽器、主題跟系統。 */
 (function () {
@@ -36,9 +36,8 @@
 })();
 </script>
 <style>
-/* data-analyst 外觀 token v0.2（雙語 zh-TW + en-US、淺色與深色）。不要改這段；品牌值寫在 brand 區塊。 */
+/* data-analyst 外觀 token v0.2。不要改這段；品牌值寫在 brand 區塊。深色與雙語是選用的，見 options/。 */
 :root {
-  color-scheme: light dark;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
   --lh-body: 1.75; --lh-tight: 1.35;
@@ -52,35 +51,6 @@
   --up: #C8102E; --down: #277230; /* 只給行情圖（data-polarity="market"） */
   /* brand：品牌檔的淺色值寫在這裡，例如 --accent: #0B6E4F; */
 }
-/* 深色：跟系統（沒有手動選淺色時），或手動選深色。兩段的值要一樣。 */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
-    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
-    --series: #566070; --series-2: #3C4350;
-    --accent: #7DB3E8; --accent-soft: #1D2D3F;
-    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
-    --up: #FF7373; --down: #5CBF62;
-    /* brand-dark：品牌檔的深色值寫在這裡 */
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
-  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
-  --series: #566070; --series-2: #3C4350;
-  --accent: #7DB3E8; --accent-soft: #1D2D3F;
-  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
-  --up: #FF7373; --down: #5CBF62;
-  /* brand-dark：品牌檔的深色值寫在這裡 */
-}
-:root[data-theme="light"] { color-scheme: light; }
-/* 雙語：同一份文件放兩種語言，用 lang 標記成對；沒選英文時只顯示中文。 */
-html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
-html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
-nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
-[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
-nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
 * { box-sizing: border-box; }
 html { background: var(--surface); }
 body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
@@ -120,9 +90,18 @@ svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
 svg .s-key { fill: var(--accent); stroke: var(--accent); }
 svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
 svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+/* 情境記號（IBCS）：實際＝實心、去年＝淺實心、計畫＝空心外框、預測＝斜線 */
+svg .sc-prior { fill: var(--series-2); stroke: var(--series-2); }
+svg .sc-plan { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+svg .sc-forecast { fill: url(#sc-hatch); stroke: var(--series); stroke-width: 1; }
+svg .sc-hatch-bg { fill: var(--bg); }
+svg .sc-hatch-line { stroke: var(--series); stroke-width: 2; }
 svg .line { fill: none; stroke-width: 2; }
 svg .line-key { fill: none; stroke-width: 3; }
 .table-wrap { overflow-x: auto; }
+details.chart-data { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--ink-2); }
+details.chart-data summary { cursor: pointer; }
+details.chart-data table { margin-top: var(--sp-2); font-size: var(--fs-small); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
 th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
 td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
@@ -137,12 +116,6 @@ footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); paddi
 footer.notes p { margin: 0; }
 @page { size: A4 portrait; margin: 14mm; }
 @media print {
-  :root, :root[data-theme="dark"] {
-    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
-    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
-    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
-  }
-  nav.doc-tools { display: none; }
   html, body { background: var(--bg); }
   .page { margin: 0; padding: 0; max-width: none; }
   figure, .kpi, tr, .decision { break-inside: avoid; }
@@ -152,6 +125,44 @@ footer.notes p { margin: 0; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .charts { grid-template-columns: 1fr; }
 }
+/* 選用：深色主題。使用者要求深色時，把這段貼在 tokens.css 後面；值不要改。 */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+    --series: #566070; --series-2: #3C4350;
+    --accent: #7DB3E8; --accent-soft: #1D2D3F;
+    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+    --up: #FF7373; --down: #5CBF62;
+    /* brand-dark：品牌檔的深色值寫在這裡 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+  --series: #566070; --series-2: #3C4350;
+  --accent: #7DB3E8; --accent-soft: #1D2D3F;
+  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+  --up: #FF7373; --down: #5CBF62;
+  /* brand-dark：品牌檔的深色值寫在這裡 */
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media print {
+  :root:not([data-theme="light"]), :root[data-theme] {
+    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
+    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
+  }
+}
+/* 選用：同一份報表放繁中與英文。使用者要求雙語時，把這段貼在 tokens.css 後面，並加上 toggle-script.html 與 toggle-buttons.html。 */
+html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
+html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
+nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
+[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
+nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
+@media print { nav.doc-tools { display: none; } }
 </style>
 </head>
 <body>
@@ -160,164 +171,95 @@ footer.notes p { margin: 0; }
   <button type="button" data-toggle="theme"><span lang="zh-Hant-TW">深色／淺色</span><span lang="en">Dark / light</span></button>
 </nav>
 <main class="page">
-<h1><span lang="zh-Hant-TW">建議 1 月每天 02:00–06:00 保養，只影響 1.5% 租借</span><span lang="en">Recommend January, 02:00–06:00 daily: only 1.5% of rentals affected</span></h1>
-<p class="lede"><span lang="zh-Hant-TW">2012 年 1 月每天 02:00–06:00 平均只有 47 次租借，占當月租借 1.5%；改在白天 10:00–14:00 作業，每天會碰到 605 次，是夜間的 12.9 倍。時段比月份重要：2 月夜間和 1 月差不多，但 1 月全天租借兩年都最低，萬一作業延到白天，損失也最小。</span><span lang="en">In January 2012 the 02:00–06:00 window averaged only 47 rentals a day, 1.5% of the month's rentals. Working 10:00–14:00 instead would hit 605 rentals a day, 12.9 times as many. The hours matter more than the month: February nights are about the same as January's, but January had the lowest all-day demand in both years, so any overrun into the day costs least.</span></p>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sc-hatch-bg" width="6" height="6"/><line class="sc-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern>
+</defs></svg>
+<h1><span lang="zh-Hant-TW">建議保養排在 1 月凌晨 2–6 點，每天約影響 47 次租借</span><span lang="en">Do fleet maintenance in January, 2–6 a.m.: about 47 rentals a day affected</span></h1>
+<p class="lede"><span lang="zh-Hant-TW">依 2012 年資料估算，1 月凌晨 2–6 點每天平均只有 47 次租借，全年每 1 萬次租借中只有 7.1 次落在這個時段。2 月同時段一樣低，可當備案。</span><span lang="en">Using 2012 data, January from 2 to 6 a.m. averaged only 47 rentals a day, 7.1 of every 10,000 rentals in the year. The same hours in February are just as quiet and make a good fallback.</span></p>
 
 <section data-role="decision" class="decision">
-  <span lang="zh-Hant-TW">請營運部經理在 1 月排程定案前核准方案 A：明年 1 月的全面保養只在每天 02:00–06:00 作業，1 月做不完的部分順延到 2 月同一時段。</span><span lang="en">Please approve option A before the January schedule is fixed: run next year's full maintenance in January, 02:00–06:00 daily only, and move any work not finished in January to the same hours in February.</span>
+  <span lang="zh-Hant-TW">請營運部經理在 12 月 1 日前核准方案 A：明年 1 月每天凌晨 2–6 點進行全面保養；若人力或零件趕不上 1 月，改用方案 B。</span><span lang="en">Please approve option A by Dec 1: run the full maintenance next January, 2–6 a.m. each day. If crews or parts cannot be ready for January, switch to option B.</span>
 </section>
 
 <section data-role="context">
-  <h2><span lang="zh-Hant-TW">系統一年成長 64.9%，保養的影響會跟著放大</span><span lang="en">Usage grew 64.9% in a year, so maintenance costs more</span></h2>
-  <p><span lang="zh-Hant-TW">2012 年全年租借 2,049,576 次，比 2011 年的 1,243,103 次年增 64.9%。全面保養期間被拉回保修的車借不到，所以要找車最閒的月份和時段。問題是：哪一個月、每天哪 4 小時，損失的租借最少？</span><span lang="en">Rentals reached 2,049,576 in 2012, up 64.9% YoY from 1,243,103 in 2011. Bikes pulled in for maintenance can't be rented, so the work should go where bikes sit idle. The question: which month, and which 4 hours a day, lose the fewest rentals?</span></p>
+  <h2><span lang="zh-Hant-TW">租借一年成長 64.9%，保養時段選錯的代價變大</span><span lang="en">Rentals grew 64.9% in a year; bad timing now costs more</span></h2>
+  <p><span lang="zh-Hant-TW">2012 年全年租借 205 萬次，比 2011 年的 124 萬次年增 64.9%。需求越高，在尖峰月份或時段把車收走，損失就越大。不過兩年的季節與每日型態幾乎相同，所以可以用過去兩年的資料找出需求最低的月份和時段。</span><span lang="en">Rentals reached 2.05M in 2012, up 64.9% YoY from 1.24M in 2011. The higher demand gets, the more it costs to pull bikes in a busy month or hour. The seasonal and daily patterns were almost identical in both years, so the past two years show where demand is lowest.</span></p>
 </section>
 
 <section data-role="options">
-  <h2><span lang="zh-Hant-TW">方案 A 夜間損失低，全天需求也最低</span><span lang="en">Option A has low night losses and the lowest daily demand</span></h2>
+  <h2><span lang="zh-Hant-TW">白天保養受影響的租借是夜間的 15.7 倍</span><span lang="en">Daytime work hits 15.7 times as many rentals as night work</span></h2>
   <div class="table-wrap">
   <table>
-    <thead><tr><th><span lang="zh-Hant-TW">比較項目（2012 年）</span><span lang="en">Measure (2012)</span></th><th class="recommended"><span lang="zh-Hant-TW">A 1 月・02:00–06:00</span><span lang="en">A: Jan, 02:00–06:00</span></th><th><span lang="zh-Hant-TW">B 2 月・02:00–06:00</span><span lang="en">B: Feb, 02:00–06:00</span></th><th><span lang="zh-Hant-TW">C 1 月・10:00–14:00</span><span lang="en">C: Jan, 10:00–14:00</span></th></tr></thead>
+    <thead><tr><th><span lang="zh-Hant-TW">比較項目</span><span lang="en">Measure</span></th><th class="recommended"><span lang="zh-Hant-TW">A 1 月凌晨 2–6 點</span><span lang="en">A: Jan, 2–6 a.m.</span></th><th><span lang="zh-Hant-TW">B 2 月凌晨 2–6 點</span><span lang="en">B: Feb, 2–6 a.m.</span></th><th><span lang="zh-Hant-TW">C 1 月平日 10–16 點</span><span lang="en">C: Jan weekdays, hours 10–16</span></th></tr></thead>
     <tbody>
-      <tr><td><span lang="zh-Hant-TW">時段內每天平均租借</span><span lang="en">Rentals per day in window</span></td><td class="num recommended">47</td><td class="num">40</td><td class="num">605</td></tr>
-      <tr><td><span lang="zh-Hant-TW">整月時段內租借</span><span lang="en">Rentals in window, whole month</span></td><td class="num recommended">1,456</td><td class="num">1,157</td><td class="num">18,756</td></tr>
-      <tr><td><span lang="zh-Hant-TW">占當月租借</span><span lang="en">Share of month's rentals</span></td><td class="num recommended">1.5%</td><td class="num">1.1%</td><td class="num">19.4%</td></tr>
-      <tr data-polarity="lower-better"><td><span lang="zh-Hant-TW">時段內租借，較同月 10:00–14:00</span><span lang="en">Window rentals vs 10:00–14:00 same month</span></td><td class="num recommended good">▼ 92.2%</td><td class="num good">▼ 94.0%</td><td class="num neutral">—</td></tr>
-      <tr><td><span lang="zh-Hant-TW">全天日均租借（延誤時的風險）</span><span lang="en">All-day rentals per day (overrun risk)</span></td><td class="num recommended">3,121</td><td class="num">3,556</td><td class="num">3,121</td></tr>
-      <tr><td><span lang="zh-Hant-TW">對照：2011 年時段內每天平均</span><span lang="en">Check: 2011 rentals per day in window</span></td><td class="num recommended">14</td><td class="num">17</td><td class="num">242</td></tr>
+      <tr><td><span lang="zh-Hant-TW">該月每日平均租借（2012）</span><span lang="en">Average daily rentals that month (2012)</span></td><td class="num recommended">3,121</td><td class="num">3,556</td><td class="num">3,121</td></tr>
+      <tr><td><span lang="zh-Hant-TW">保養時段每天受影響（2012）</span><span lang="en">Rentals per day in the window (2012)</span></td><td class="num recommended">47</td><td class="num">40</td><td class="num">739</td></tr>
+      <tr><td><span lang="zh-Hant-TW">保養時段每天受影響（2011）</span><span lang="en">Rentals per day in the window (2011)</span></td><td class="num recommended">14</td><td class="num">17</td><td class="num">320</td></tr>
+      <tr><td><span lang="zh-Hant-TW">最多的一天（2012）</span><span lang="en">Busiest single day (2012)</span></td><td class="num recommended">140</td><td class="num">93</td><td class="num">1,049</td></tr>
+      <tr><td><span lang="zh-Hant-TW">全年每 1 萬次租借中受影響（2012）</span><span lang="en">Affected per 10,000 rentals a year (2012)</span></td><td class="num recommended">7.1</td><td class="num">5.6</td><td class="num">72.1</td></tr>
+      <tr data-polarity="lower-better"><td><span lang="zh-Hant-TW">每天受影響較 A 增減（2012）</span><span lang="en">Change in rentals per day vs A (2012)</span></td><td class="num recommended neutral">—</td><td class="num good">▼ 7.1</td><td class="num bad">▲ 692.1</td></tr>
+      <tr><td><span lang="zh-Hant-TW">人力</span><span lang="en">Crew</span></td><td class="recommended"><span lang="zh-Hant-TW">夜班</span><span lang="en">Night shift</span></td><td><span lang="zh-Hant-TW">夜班</span><span lang="en">Night shift</span></td><td><span lang="zh-Hant-TW">日班</span><span lang="en">Day shift</span></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="table-unit"><span lang="zh-Hant-TW">單位：租借次數，占比為 %；2012 年 1 月 31 天、2 月 29 天</span><span lang="en">Unit: rentals; share in %; in 2012, Jan had 31 days and Feb 29</span></p>
+  <p class="table-unit"><span lang="zh-Hant-TW">單位：租借次數。C 只算 1 月的 20 個工作日。</span><span lang="en">Unit: rentals. C counts only the 20 working days in January.</span></p>
 </section>
 
 <section data-role="evidence">
-  <h2><span lang="zh-Hant-TW">02:00–06:00 是全天租借最少的 4 小時</span><span lang="en">02:00–06:00 is the quietest 4 hours of the day</span></h2>
-  <figure class="chart" data-chart="bar">
-    <figcaption><span lang="zh-Hant-TW">凌晨 4 點最低，每小時平均只有 3.8 次</span><span lang="en">4am is the low point, at 3.8 rentals an hour</span>
-      <span class="unit" lang="zh-Hant-TW">單位：每小時平均租借次數；資料期間：2012/01</span><span class="unit" lang="en">Unit: mean rentals per hour; period: Jan 2012</span></figcaption>
-      <svg viewBox="0 0 680 232" role="img" aria-label="Mean rentals by hour of day, January 2012">
-      <line class="grid" x1="44" y1="196.0" x2="668" y2="196.0"/>
-      <text x="38" y="200.0" text-anchor="end">0</text>
-      <line class="grid" x1="44" y1="147.4" x2="668" y2="147.4"/>
-      <text x="38" y="151.4" text-anchor="end">100</text>
-      <line class="grid" x1="44" y1="98.9" x2="668" y2="98.9"/>
-      <text x="38" y="102.9" text-anchor="end">200</text>
-      <line class="grid" x1="44" y1="50.3" x2="668" y2="50.3"/>
-      <text x="38" y="54.3" text-anchor="end">300</text>
-      <rect class="s-base" x="48.3" y="180.0" width="17.3" height="16.0"/>
-      <text x="57.0" y="212" text-anchor="middle">0</text>
-      <rect class="s-base" x="74.3" y="184.5" width="17.3" height="11.5"/>
-      <rect class="s-key" x="100.3" y="187.1" width="17.3" height="8.9"/>
-      <rect class="s-key" x="126.3" y="191.5" width="17.3" height="4.5"/>
-      <text x="135.0" y="212" text-anchor="middle">3</text>
-      <rect class="s-key" x="152.3" y="194.2" width="17.3" height="1.8"/>
-      <rect class="s-key" x="178.3" y="188.4" width="17.3" height="7.6"/>
-      <rect class="s-base" x="204.3" y="170.4" width="17.3" height="25.6"/>
-      <text x="213.0" y="212" text-anchor="middle">6</text>
-      <rect class="s-base" x="230.3" y="128.1" width="17.3" height="67.9"/>
-      <rect class="s-base" x="256.3" y="56.6" width="17.3" height="139.4"/>
-      <rect class="s-base" x="282.3" y="115.3" width="17.3" height="80.7"/>
-      <text x="291.0" y="212" text-anchor="middle">9</text>
-      <rect class="s-base" x="308.3" y="139.9" width="17.3" height="56.1"/>
-      <rect class="s-base" x="334.3" y="129.2" width="17.3" height="66.8"/>
-      <rect class="s-base" x="360.3" y="113.4" width="17.3" height="82.6"/>
-      <text x="369.0" y="212" text-anchor="middle">12</text>
-      <rect class="s-base" x="386.3" y="107.6" width="17.3" height="88.4"/>
-      <rect class="s-base" x="412.3" y="114.8" width="17.3" height="81.2"/>
-      <rect class="s-base" x="438.3" y="107.9" width="17.3" height="88.1"/>
-      <text x="447.0" y="212" text-anchor="middle">15</text>
-      <rect class="s-base" x="464.3" y="89.7" width="17.3" height="106.3"/>
-      <rect class="s-base" x="490.3" y="44.8" width="17.3" height="151.2"/>
-      <rect class="s-base" x="516.3" y="58.1" width="17.3" height="137.9"/>
-      <text x="525.0" y="212" text-anchor="middle">18</text>
-      <rect class="s-base" x="542.3" y="94.9" width="17.3" height="101.1"/>
-      <rect class="s-base" x="568.3" y="124.0" width="17.3" height="72.0"/>
-      <rect class="s-base" x="594.3" y="142.2" width="17.3" height="53.8"/>
-      <text x="603.0" y="212" text-anchor="middle">21</text>
-      <rect class="s-base" x="620.3" y="155.9" width="17.3" height="40.1"/>
-      <rect class="s-base" x="646.3" y="169.7" width="17.3" height="26.3"/>
-      <text class="label" x="499.0" y="38.8" text-anchor="middle">311</text>
-      <text class="label-key" x="148.0" y="146" text-anchor="middle" lang="zh-Hant-TW">4 小時合計 47 次</text><text class="label-key" x="148.0" y="146" text-anchor="middle" lang="en">47 in 4 hours</text>
-      <text x="668" y="226" text-anchor="end" lang="zh-Hant-TW">時（0–23）</text><text x="668" y="226" text-anchor="end" lang="en">Hour (0–23)</text>
-      </svg>
+  <h2><span lang="zh-Hant-TW">1 月是兩年裡租借最少的月份</span><span lang="en">January had the fewest rentals in both years</span></h2>
+  <p><span lang="zh-Hant-TW">2012 年 1 月每天平均 3,121 次，比全年日均低 44.3%；2 月比 1 月多 14.0%。2011 年也是 1 月最低，2 月比 1 月多 39.8%。</span><span lang="en">January 2012 averaged 3,121 rentals a day, 44.3% below the year's daily average; February was 14.0% higher than January. January was also lowest in 2011, with February 39.8% higher than January.</span></p>
+  <figure class="chart" data-chart="line">
+    <figcaption><span lang="zh-Hant-TW">兩年都是 1 月最低，2012 年 1 月每天 3,121 次</span><span lang="en">January was lowest in both years: 3,121 a day in January 2012</span>
+      <span class="unit" lang="zh-Hant-TW">單位：每日平均租借次數；橫軸：月份；資料期間：2011/01–2012/12</span><span class="unit" lang="en">Unit: average rentals per day; x-axis: month; period: Jan 2011 to Dec 2012</span></figcaption>
+    <svg viewBox="0 0 680 250" role="img">
+      <title lang="zh-Hant-TW">各月每日平均租借次數，2011 與 2012 年</title><title lang="en">Average daily rentals by month, 2011 and 2012</title>
+      <desc lang="zh-Hant-TW">兩年的最低點都在 1 月：2011 年每天 1,232 次，2012 年每天 3,121 次，比 2012 年全年日均 5,600 次低 44.3%。</desc><desc lang="en">Both years bottom out in January: 1,232 a day in 2011 and 3,121 in 2012, 44.3% below the 2012 daily average of 5,600.</desc>
+      <line class="grid" x1="48" y1="215.0" x2="630" y2="215.0"/><text x="42" y="219.0" text-anchor="end">0</text><line class="grid" x1="48" y1="166.2" x2="630" y2="166.2"/><text x="42" y="170.2" text-anchor="end">2,000</text><line class="grid" x1="48" y1="117.5" x2="630" y2="117.5"/><text x="42" y="121.5" text-anchor="end">4,000</text><line class="grid" x1="48" y1="68.8" x2="630" y2="68.8"/><text x="42" y="72.8" text-anchor="end">6,000</text><line class="grid" x1="48" y1="20.0" x2="630" y2="20.0"/><text x="42" y="24.0" text-anchor="end">8,000</text><text x="48.0" y="233" text-anchor="middle">1</text><text x="100.9" y="233" text-anchor="middle">2</text><text x="153.8" y="233" text-anchor="middle">3</text><text x="206.7" y="233" text-anchor="middle">4</text><text x="259.6" y="233" text-anchor="middle">5</text><text x="312.5" y="233" text-anchor="middle">6</text><text x="365.5" y="233" text-anchor="middle">7</text><text x="418.4" y="233" text-anchor="middle">8</text><text x="471.3" y="233" text-anchor="middle">9</text><text x="524.2" y="233" text-anchor="middle">10</text><text x="577.1" y="233" text-anchor="middle">11</text><text x="630.0" y="233" text-anchor="middle">12</text><polyline class="line s-base" style="fill:none" points="48.0,185.0 100.9,173.0 153.8,164.6 206.7,137.9 259.6,108.2 312.5,98.4 365.5,103.9 418.4,107.5 471.3,111.5 524.2,117.9 577.1,132.0 630.0,146.3"/><polyline class="line-key s-key" style="fill:none" points="48.0,138.9 100.9,128.3 153.8,85.4 206.7,73.4 259.6,61.0 312.5,50.2 365.5,54.9 418.4,46.3 471.3,37.4 524.2,58.7 577.1,91.0 630.0,117.7"/><text class="label" x="638.0" y="150.3">2011</text><circle class="s-base" cx="48.0" cy="185.0" r="4"/><text class="label" x="56.0" y="201.0">1,232</text><text class="label-key" x="638.0" y="121.7">2012</text><circle class="s-key" cx="48.0" cy="138.9" r="4"/><text class="label-key" x="56.0" y="130.9">3,121</text>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">月份</span><span lang="en">Month</span></th><th class="num">2011</th><th class="num">2012</th></tr></thead><tbody><tr><td>1</td><td class="num">1,232</td><td class="num">3,121</td></tr><tr><td>2</td><td class="num">1,722</td><td class="num">3,556</td></tr><tr><td>3</td><td class="num">2,066</td><td class="num">5,318</td></tr><tr><td>4</td><td class="num">3,162</td><td class="num">5,808</td></tr><tr><td>5</td><td class="num">4,381</td><td class="num">6,318</td></tr><tr><td>6</td><td class="num">4,784</td><td class="num">6,761</td></tr><tr><td>7</td><td class="num">4,559</td><td class="num">6,568</td></tr><tr><td>8</td><td class="num">4,409</td><td class="num">6,920</td></tr><tr><td>9</td><td class="num">4,247</td><td class="num">7,286</td></tr><tr><td>10</td><td class="num">3,984</td><td class="num">6,414</td></tr><tr><td>11</td><td class="num">3,406</td><td class="num">5,089</td></tr><tr><td>12</td><td class="num">2,817</td><td class="num">3,991</td></tr></tbody></table>
+    </details>
   </figure>
-  <p><span lang="zh-Hant-TW">1 月和 2 月、2011 年和 2012 年，租借最少的連續 4 小時都是 02:00–06:00。傍晚 17:00 是尖峰，每小時 311 次。</span><span lang="en">In January and February of both 2011 and 2012, the quietest 4 straight hours were always 02:00–06:00. The 17:00 peak averages 311 rentals an hour.</span></p>
-
-  <h2><span lang="zh-Hant-TW">1 月全天租借兩年都是全年最低</span><span lang="en">January had the lowest daily demand in both years</span></h2>
+  <h2><span lang="zh-Hant-TW">凌晨 2–6 點在 24 個月裡都是最安靜的 4 小時</span><span lang="en">2–6 a.m. was the quietest 4 hours in all 24 months</span></h2>
+  <p><span lang="zh-Hant-TW">過去 24 個月，每個月需求最低的連續 4 小時都是凌晨 2–6 點。若平日改在 1–5 點、週末與假日改在 3–7 點，1 月每天受影響的租借可再降到約 27 次。</span><span lang="en">In each of the last 24 months, the quietest 4 hours in a row were 2 to 6 a.m. Using 1–5 a.m. on working days and 3–7 a.m. on weekends and holidays would cut January's affected rentals to about 27 a day.</span></p>
   <figure class="chart" data-chart="bar">
-    <figcaption><span lang="zh-Hant-TW">1 月日均 3,121 次，比全年日均低 44.3%</span><span lang="en">January averaged 3,121 a day, 44.3% below the year's average</span>
-      <span class="unit" lang="zh-Hant-TW">單位：每日平均租借次數；資料期間：2012/01–2012/12</span><span class="unit" lang="en">Unit: mean rentals per day; period: Jan 2012 to Dec 2012</span></figcaption>
-      <svg viewBox="0 0 680 232" role="img" aria-label="Mean daily rentals by month, 2012">
-      <line class="grid" x1="52" y1="196.0" x2="668" y2="196.0"/>
-      <text x="46" y="200.0" text-anchor="end">0</text>
-      <line class="grid" x1="52" y1="153.5" x2="668" y2="153.5"/>
-      <text x="46" y="157.5" text-anchor="end">2,000</text>
-      <line class="grid" x1="52" y1="111.0" x2="668" y2="111.0"/>
-      <text x="46" y="115.0" text-anchor="end">4,000</text>
-      <line class="grid" x1="52" y1="68.5" x2="668" y2="68.5"/>
-      <text x="46" y="72.5" text-anchor="end">6,000</text>
-      <line class="grid" x1="52" y1="26.0" x2="668" y2="26.0"/>
-      <text x="46" y="30.0" text-anchor="end">8,000</text>
-      <rect class="s-key" x="60.6" y="129.7" width="34.2" height="66.3"/>
-      <text x="77.7" y="212" text-anchor="middle">1</text>
-      <text class="label-key" x="77.7" y="123.7" text-anchor="middle">3,121</text>
-      <rect class="s-base" x="111.9" y="120.4" width="34.2" height="75.6"/>
-      <text x="129.0" y="212" text-anchor="middle">2</text>
-      <text class="label" x="129.0" y="114.4" text-anchor="middle">3,556</text>
-      <rect class="s-base" x="163.2" y="83.0" width="34.2" height="113.0"/>
-      <text x="180.3" y="212" text-anchor="middle">3</text>
-      <rect class="s-base" x="214.6" y="72.6" width="34.2" height="123.4"/>
-      <text x="231.7" y="212" text-anchor="middle">4</text>
-      <rect class="s-base" x="265.9" y="61.7" width="34.2" height="134.3"/>
-      <text x="283.0" y="212" text-anchor="middle">5</text>
-      <rect class="s-base" x="317.2" y="52.3" width="34.2" height="143.7"/>
-      <text x="334.3" y="212" text-anchor="middle">6</text>
-      <rect class="s-base" x="368.6" y="56.4" width="34.2" height="139.6"/>
-      <text x="385.7" y="212" text-anchor="middle">7</text>
-      <rect class="s-base" x="419.9" y="49.0" width="34.2" height="147.0"/>
-      <text x="437.0" y="212" text-anchor="middle">8</text>
-      <rect class="s-base" x="471.2" y="41.2" width="34.2" height="154.8"/>
-      <text x="488.3" y="212" text-anchor="middle">9</text>
-      <text class="label" x="488.3" y="35.2" text-anchor="middle">7,286</text>
-      <rect class="s-base" x="522.6" y="59.7" width="34.2" height="136.3"/>
-      <text x="539.7" y="212" text-anchor="middle">10</text>
-      <rect class="s-base" x="573.9" y="87.9" width="34.2" height="108.1"/>
-      <text x="591.0" y="212" text-anchor="middle">11</text>
-      <rect class="s-base" x="625.2" y="111.2" width="34.2" height="84.8"/>
-      <text x="642.3" y="212" text-anchor="middle">12</text>
-      <text class="label" x="642.3" y="105.2" text-anchor="middle">3,991</text>
-      <text x="668" y="226" text-anchor="end" lang="zh-Hant-TW">月（1–12）</text><text x="668" y="226" text-anchor="end" lang="en">Month (1–12)</text>
-      </svg>
+    <figcaption><span lang="zh-Hant-TW">凌晨 2–6 點每小時最多 18.3 次，傍晚 5 點尖峰 311.2 次</span><span lang="en">2–6 a.m. peaks at 18.3 an hour, against 311.2 at 5 p.m.</span>
+      <span class="unit" lang="zh-Hant-TW">單位：每小時平均租借次數；橫軸：幾點開始；資料期間：2012/01</span><span class="unit" lang="en">Unit: average rentals per hour; x-axis: hour starting; period: Jan 2012</span></figcaption>
+    <svg viewBox="0 0 680 240" role="img">
+      <title lang="zh-Hant-TW">2012 年 1 月各小時的平均租借次數</title><title lang="en">Average rentals by hour, January 2012</title>
+      <desc lang="zh-Hant-TW">凌晨 2–6 點這 4 小時每小時 3.8 到 18.3 次，合計每天 47 次；傍晚 5 點是尖峰，每小時 311.2 次。</desc><desc lang="en">The 4 hours from 2 to 6 a.m. range from 3.8 to 18.3 rentals an hour, 47 a day in total; the peak is 5 p.m. at 311.2 an hour.</desc>
+      <line class="grid" x1="44" y1="205.0" x2="672" y2="205.0"/><text x="38" y="209.0" text-anchor="end">0</text><line class="grid" x1="44" y1="148.4" x2="672" y2="148.4"/><text x="38" y="152.4" text-anchor="end">100</text><line class="grid" x1="44" y1="91.9" x2="672" y2="91.9"/><text x="38" y="95.9" text-anchor="end">200</text><line class="grid" x1="44" y1="35.3" x2="672" y2="35.3"/><text x="38" y="39.3" text-anchor="end">300</text><rect class="s-base" x="48.4" y="186.3" width="17.4" height="18.7"/><text x="57.1" y="221" text-anchor="middle">0</text><rect class="s-base" x="74.5" y="191.6" width="17.4" height="13.4"/><rect class="s-key" x="100.7" y="194.6" width="17.4" height="10.4"/><text class="label-key" x="109.4" y="190.6" text-anchor="middle">18.3</text><rect class="s-key" x="126.9" y="199.7" width="17.4" height="5.3"/><text class="label-key" x="135.6" y="195.7" text-anchor="middle">9.3</text><text x="135.6" y="221" text-anchor="middle">3</text><rect class="s-key" x="153.0" y="202.9" width="17.4" height="2.1"/><text class="label-key" x="161.8" y="198.9" text-anchor="middle">3.8</text><rect class="s-key" x="179.2" y="196.2" width="17.4" height="8.8"/><text class="label-key" x="187.9" y="192.2" text-anchor="middle">15.6</text><rect class="s-base" x="205.4" y="175.2" width="17.4" height="29.8"/><text x="214.1" y="221" text-anchor="middle">6</text><rect class="s-base" x="231.5" y="125.9" width="17.4" height="79.1"/><rect class="s-base" x="257.7" y="42.7" width="17.4" height="162.3"/><rect class="s-base" x="283.9" y="111.0" width="17.4" height="94.0"/><text x="292.6" y="221" text-anchor="middle">9</text><rect class="s-base" x="310.0" y="139.6" width="17.4" height="65.4"/><rect class="s-base" x="336.2" y="127.2" width="17.4" height="77.8"/><rect class="s-base" x="362.4" y="108.8" width="17.4" height="96.2"/><text x="371.1" y="221" text-anchor="middle">12</text><rect class="s-base" x="388.5" y="102.1" width="17.4" height="102.9"/><rect class="s-base" x="414.7" y="110.4" width="17.4" height="94.6"/><rect class="s-base" x="440.9" y="102.4" width="17.4" height="102.6"/><text x="449.6" y="221" text-anchor="middle">15</text><rect class="s-base" x="467.0" y="81.2" width="17.4" height="123.8"/><rect class="s-base" x="493.2" y="29.0" width="17.4" height="176.0"/><text class="label" x="501.9" y="25.0" text-anchor="middle">311.2</text><rect class="s-base" x="519.4" y="44.4" width="17.4" height="160.6"/><text x="528.1" y="221" text-anchor="middle">18</text><rect class="s-base" x="545.5" y="87.3" width="17.4" height="117.7"/><rect class="s-base" x="571.7" y="121.1" width="17.4" height="83.9"/><rect class="s-base" x="597.9" y="142.3" width="17.4" height="62.7"/><text x="606.6" y="221" text-anchor="middle">21</text><rect class="s-base" x="624.0" y="158.3" width="17.4" height="46.7"/><rect class="s-base" x="650.2" y="174.4" width="17.4" height="30.6"/><text class="label-key" x="96.3" y="159.8" lang="zh-Hant-TW">保養時段</text><text class="label-key" x="96.3" y="159.8" lang="en">Maintenance window</text>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">幾點開始</span><span lang="en">Hour starting</span></th><th class="num"><span lang="zh-Hant-TW">平均租借次數</span><span lang="en">Average rentals</span></th></tr></thead><tbody><tr><td>0</td><td class="num">33.0</td></tr><tr><td>1</td><td class="num">23.7</td></tr><tr><td>2</td><td class="num">18.3</td></tr><tr><td>3</td><td class="num">9.3</td></tr><tr><td>4</td><td class="num">3.8</td></tr><tr><td>5</td><td class="num">15.6</td></tr><tr><td>6</td><td class="num">52.7</td></tr><tr><td>7</td><td class="num">139.8</td></tr><tr><td>8</td><td class="num">286.9</td></tr><tr><td>9</td><td class="num">166.2</td></tr><tr><td>10</td><td class="num">115.6</td></tr><tr><td>11</td><td class="num">137.5</td></tr><tr><td>12</td><td class="num">170.1</td></tr><tr><td>13</td><td class="num">181.9</td></tr><tr><td>14</td><td class="num">167.2</td></tr><tr><td>15</td><td class="num">181.4</td></tr><tr><td>16</td><td class="num">218.8</td></tr><tr><td>17</td><td class="num">311.2</td></tr><tr><td>18</td><td class="num">284.0</td></tr><tr><td>19</td><td class="num">208.1</td></tr><tr><td>20</td><td class="num">148.3</td></tr><tr><td>21</td><td class="num">110.8</td></tr><tr><td>22</td><td class="num">82.5</td></tr><tr><td>23</td><td class="num">54.1</td></tr></tbody></table>
+    </details>
   </figure>
-  <p><span lang="zh-Hant-TW">2012 年最低的 3 個月是 1 月、2 月、12 月；2011 年是 1 月、2 月、3 月，1 月日均 1,232 次，同樣最低。</span><span lang="en">The 3 lowest months were Jan, Feb and Dec in 2012, and Jan, Feb and Mar in 2011, when January averaged 1,232 a day, again the lowest.</span></p>
-
-  <h2><span lang="zh-Hant-TW">1 月和 2 月的夜間差距在誤差範圍內</span><span lang="en">January and February nights are within noise</span></h2>
-  <p><span lang="zh-Hant-TW">2012 年 1 月夜間每天比 2 月多 7.1 次（95% 信賴區間 −5.0 到 19.1），2011 年反而少 3.1 次（−9.0 到 2.8），兩年方向相反，都不顯著。全天需求則是 1 月較低：2011 年每天少 490 次（−687 到 −293），2012 年少 436 次（−877 到 6，接近顯著）。所以選 1 月，2 月當備案。</span><span lang="en">In 2012, January nights had 7.1 more rentals a day than February (95% CI −5.0 to 19.1); in 2011 they had 3.1 fewer (−9.0 to 2.8). The years point opposite ways and neither is significant. All-day demand favors January: 490 fewer rentals a day in 2011 (−687 to −293) and 436 fewer in 2012 (−877 to 6, borderline). So January first, February as the fallback.</span></p>
 </section>
 
 <section data-role="risks">
-  <h2><span lang="zh-Hant-TW">若作業只在夜間，2 月一樣好</span><span lang="en">If work stays strictly at night, February is as good</span></h2>
+  <h2><span lang="zh-Hant-TW">1 月和 2 月在夜間幾乎打平</span><span lang="en">January and February are nearly tied at night</span></h2>
   <ul>
-    <li><span lang="zh-Hant-TW">反證：照 2012 年的夜間數字，2 月每天 40 次比 1 月的 47 次還少。只要車輛 06:00 前都能歸位，選 2 月也行；1 月的優勢在於作業延誤到白天時損失較小。</span><span lang="en">Counterpoint: on 2012 night figures, February (40 a day) was below January (47). If every bike is back before 06:00, February works too; January's edge is a smaller loss when work runs into the day.</span></li>
-    <li><span lang="zh-Hant-TW">非工作日夜間較忙：2012 年 1 月非工作日每晚 72 次，工作日只有 33 次（非工作日僅 11 天，樣本小）。重的工作盡量排在週一到週四晚上。</span><span lang="en">Non-working nights are busier: in January 2012 they averaged 72 rentals versus 33 on working nights (only 11 non-working days, a small sample). Put the heaviest work on Monday to Thursday nights.</span></li>
-    <li><span lang="zh-Hant-TW">1 月可能遇到雨雪：2011 年 1 月 26 日天氣為雨雪等級，當天和隔天分別只有 16 和 8 個小時有租借紀錄，作業也可能停擺；這也是保留 2 月備案的原因。資料只到 2012 年，用量逐年成長，絕對數字明年會更高，但月份與時段的排名兩年一致。</span><span lang="en">January may bring rain or snow: Jan 26, 2011 was logged as light snow or rain, and only 16 and 8 hours had rentals that day and the next; work could stall then too, which is why February stays as the fallback. The data ends in 2012 and usage keeps growing, so next year's counts will be higher, but the month and hour rankings matched in both years.</span></li>
+    <li><span lang="zh-Hant-TW">只看凌晨 2–6 點，2012 年 2 月每天 40 次，比 1 月少 7.1 次；2011 年則是 1 月較少（14 次對 17 次）。選 1 月是因為全天需求較低：保養若拖過早上 6 點，或車要留在廠內好幾天，1 月少損失的比較多。</span><span lang="en">Looking only at 2–6 a.m., February 2012 averaged 40 rentals a day, 7.1 fewer than January; in 2011 January was lower (14 vs 17). January wins on whole-day demand: if work runs past 6 a.m. or bikes stay in the shop for days, January loses less.</span></li>
+    <li><span lang="zh-Hant-TW">明年需求可能再成長，受影響的次數會跟著放大；但兩年的月份與時段排序相同，建議不受影響。</span><span lang="en">Demand may grow again next year, which would raise the affected counts, but the ranking of months and hours was the same in both years, so the recommendation holds.</span></li>
+    <li><span lang="zh-Hant-TW">小時資料缺了 165 個小時，其中 98 個在凌晨 2–6 點，本文當作 0 次租借（註 1）；夜間實際需求可能略高。</span><span lang="en">The hourly file is missing 165 hours, 98 of them between 2 and 6 a.m.; we count them as 0 rentals (note 1), so true night demand may be slightly higher.</span></li>
   </ul>
 </section>
 
 <section data-role="actions">
   <h2><span lang="zh-Hant-TW">核准後的下一步</span><span lang="en">Next steps after approval</span></h2>
   <ol>
-    <li><span lang="zh-Hant-TW">排定各站保養順序，只用 02:00–06:00，平日夜間優先 <span class="who">營運部，保養開始前 2 週</span></span><span lang="en">Set the station-by-station schedule using only 02:00–06:00, weekday nights first <span class="who">Operations, 2 weeks before work starts</span></span></li>
-    <li><span lang="zh-Hant-TW">用最近 12 個月的資料重算各時段租借量，確認排名不變 <span class="who">資料分析組，排程定案前</span></span><span lang="en">Rerun the hourly figures on the latest 12 months to confirm the ranking holds <span class="who">Analytics, before the schedule is fixed</span></span></li>
-    <li><span lang="zh-Hant-TW">每週回報進度；落後超過 3 晚就把剩下的站移到 2 月 <span class="who">營運部，1 月每週一</span></span><span lang="en">Report progress weekly; if more than 3 nights behind, move the remaining stations to February <span class="who">Operations, every Monday in January</span></span></li>
+    <li><span lang="zh-Hant-TW">排定 1 月凌晨班表，評估平日、假日分開時段 <span class="who">維修組，12 月 15 日前</span></span><span lang="en">Set the January night roster and test separate weekday and weekend hours <span class="who">Maintenance, by Dec 15</span></span></li>
+    <li><span lang="zh-Hant-TW">在 App 與站點公告凌晨保養時段 <span class="who">客服組，12 月 22 日前</span></span><span lang="en">Announce the night maintenance hours in the app and at stations <span class="who">Customer service, by Dec 22</span></span></li>
+    <li><span lang="zh-Hant-TW">保養期間每天比對凌晨租借與每天 47 次的基準 <span class="who">資料分析組，1 月每天</span></span><span lang="en">Compare night rentals each day with the baseline of 47 a day <span class="who">Analytics, daily in January</span></span></li>
   </ol>
 </section>
 
 <footer class="notes">
-  <p><span lang="zh-Hant-TW">資料來源：Capital Bikeshare 系統租借紀錄，經 UCI Bike Sharing Dataset 彙整（Fanaee-T 與 Gama，2013）</span><span lang="en">Source: Capital Bikeshare trip records, aggregated in the UCI Bike Sharing Dataset (Fanaee-T and Gama, 2013)</span></p>
-  <p><span lang="zh-Hant-TW">資料期間：2011 年 1 月 1 日至 2012 年 12 月 31 日，每日 731 筆、每小時 17,379 筆</span><span lang="en">Period: Jan 1, 2011 to Dec 31, 2012; 731 daily rows and 17,379 hourly rows</span></p>
-  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 26 日</span><span lang="en">Generated: Dec 26, 2026</span></p>
-  <p><span lang="zh-Hant-TW">口徑說明：影響＝保養時段內的平均每日租借次數，假設該時段保養中的車借不到；以 2012 年為基準、2011 年驗證。每小時檔缺 165 個小時，多在凌晨，視為 0 次租借（每日檔與每小時檔加總一致）。信賴區間為兩月每日值差的 95% 常態近似。</span><span lang="en">Definitions: impact = mean daily rentals inside the maintenance window, assuming bikes under maintenance can't be rented; 2012 is the base year and 2011 the check. The hourly file lacks 165 hours, mostly overnight, counted as 0 rentals (daily and hourly totals match). Intervals are 95% normal approximations of the difference in daily values between the months.</span></p>
+  <p><span lang="zh-Hant-TW">資料來源：Capital Bikeshare 系統紀錄，經 Fanaee-T 與 Gama（2013）彙整為每日與每小時資料（day.csv、hour.csv）</span><span lang="en">Source: Capital Bikeshare system data, aggregated by day and hour by Fanaee-T and Gama (2013) (day.csv, hour.csv)</span></p>
+  <p><span lang="zh-Hant-TW">資料期間：2011 年 1 月 1 日至 2012 年 12 月 31 日</span><span lang="en">Period: Jan 1, 2011 to Dec 31, 2012</span></p>
+  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 27 日</span><span lang="en">Generated: Dec 27, 2026</span></p>
+  <p><span lang="zh-Hant-TW">口徑說明：租借次數為 cnt（臨時加註冊會員）；每日平均＝當月租借總數除以天數；保養時段影響＝每天該時段的租借數再取當月平均；時間視為華盛頓特區當地時間。C 方案只算工作日。</span><span lang="en">Definitions: rentals are cnt (casual plus registered); daily average is the month total divided by its days; window impact is the rentals inside the window each day, averaged over the month; times are taken as Washington DC local time. Option C counts working days only.</span></p>
+  <p><span lang="zh-Hant-TW">註 1：小時資料應有 17,544 列，實有 17,379 列；缺的小時多在凌晨與 2011 年 1 月，每日加總仍與每日資料一致，因此視為沒有租借。</span><span lang="en">Note 1: the hourly file should have 17,544 rows but has 17,379; the missing hours are mostly at night and in January 2011, and daily totals still match the daily file, so they are treated as no rentals.</span></p>
 </footer>
 </main>
 </body>

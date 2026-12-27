@@ -451,8 +451,8 @@ def build_index(summ):
          "Bilingual and dark are optional features of the skill, turned on in these examples. The task doesn't ask for English or a dark theme, and the without-skill agent can't know the spec's markup, so the rates in the chart leave those 10 checks out."),
         ("規範和檢查器是同一個作者寫的，裝規範的那組等於拿到考卷；這裡證明的是規範能被穩定照做，不是這套外觀一定比較好看。美感和英文寫得好不好，需要人來評。",
          "The spec and the checker have the same author, so the with-skill group effectively has the answer key. This shows the spec is followed reliably, not that the design is better. Looks and the quality of the English need human review."),
-        ("規範管外觀，不管分析：同一題兩次的數字仍可能不同，例如零售情境裝規範的兩份年增率分別是 2.7% 和 2.9%。",
-         "The spec controls appearance, not analysis: two runs can still report different numbers, for example 2.7% and 2.9% growth in the retail scenario."),
+        ("規範管外觀，不管分析：同一題兩次的數字仍可能不同，例如零售情境裝規範的兩份年增率分別是 3.0% 和 2.7%。",
+         "The spec controls appearance, not analysis: two runs can still report different numbers, for example 3.0% and 2.7% growth in the retail scenario."),
         ("不裝規範的報表只有中文、只有淺色，所以切換語言或主題時它們不會變。",
          "Reports made without the skill are Chinese-only and light-only, so the language and theme switches don't change them."),
     ]

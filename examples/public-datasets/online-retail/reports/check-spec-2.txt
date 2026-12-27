@@ -1,5 +1,5 @@
 
-online-retail/runs/spec-2/output.html  [one-pager / exec]  通過 41、未過 0、提醒 0
+online-retail/runs/spec-2/output.html  [one-pager / exec]  通過 46、未過 0、提醒 0
   ✓ M1  lang 屬性：zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US
   ✓ M2  viewport 與 title＝h1：viewport=有，title＝h1
   ✓ M3  html 參數：齊全
@@ -8,7 +8,7 @@ online-retail/runs/spec-2/output.html  [one-pager / exec]  通過 41、未過 0�
   ✓ M5  頁尾 notes 四項：zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions
   ✓ L1  區塊順序：kpis → charts → caveats → actions
   ✓ L2  數量上限：KPI 3、圖 2、表 0（0 列）、行動 3
-  ✓ L3  正文字數：zh-TW·淺：313 字（上限 350）｜en-US·淺：210 字（上限 220）
+  ✓ L3  正文字數：zh-TW·淺：274 字（上限 350）｜en-US·淺：184 字（上限 220）
   ✓ Y1  字體堆疊："Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif
   ✓ Y2  正文行高：1.75
   ✓ Y3  字級只用 6 級：6 種字級
@@ -19,7 +19,7 @@ online-retail/runs/spec-2/output.html  [one-pager / exec]  通過 41、未過 0�
   ✓ P3  增減色：zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62
   ✓ P4  依好壞上色：增減值 3 個，未宣告極性 0、上色不符 0
   ✓ F1  金額單位：zh-TW·淺：萬｜en-US·淺：K/M/B
-  ✓ F2  百分比一位小數：zh-TW·淺：1 位小數 13 個｜en-US·淺：1 位小數 10 個
+  ✓ F2  百分比一位小數：zh-TW·淺：1 位小數 16 個｜en-US·淺：1 位小數 14 個
   ✓ F3  千分位：缺千分位 0 處
   ✓ F4  KPI 增減符號：▲▼
   ✓ F5  年份格式：zh-TW·淺：西元｜en-US·淺：（無年份）
@@ -34,10 +34,15 @@ online-retail/runs/spec-2/output.html  [one-pager / exec]  通過 41、未過 0�
   ✓ K1  KPI 數量：3 張
   ✓ K2  KPI 有比較基準：3/3
   ✓ G1  內嵌 SVG 圖：SVG
-  ✓ G2  figure＋圖說含單位：2/2
+  ✓ G2  figure＋圖說含單位：2/3
   ✓ G3  每圖最多一個強調色：最多 1 個
-  ✓ B1  雙語成對、沒有漏翻：56 組成對、單邊 0、語言錯置 0、未翻譯文字 0
-  ✓ B2  兩種語言的數字一致：56/56 組數字相同
+  ✓ G6  直接標籤、不用圖例：沒有圖例
+  ✓ G7  圖的文字說明與資料表：2/2 張齊全
+  ✓ G8  折線、堆疊最多 4 個系列：都在 4 個以內
+  ✓ G9  一兩個數字不畫圖：沒有
+  ✓ U1  情境記號：標記 8 個
+  ✓ B1  雙語成對、沒有漏翻：73 組成對、單邊 0、語言錯置 0、未翻譯文字 0
+  ✓ B2  兩種語言的數字一致：73/73 組數字相同
   ✓ B3  語言切換：齊全
   ✓ D1  深色主題 token：齊全
   ✓ D2  文字對比度 ≥ 4.5：最低 4.53（淺 muted/accent_soft）

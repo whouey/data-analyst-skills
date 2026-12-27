@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW" data-doc="one-pager" data-preset="zh-TW" data-langs="zh-TW en-US" data-reader="exec"
-      data-title-en="2011 sales grew 2.7% YoY, with 81.7% of the growth from abroad">
+      data-title-en="Net revenue this year £9.01M, up 3.0% YoY; international up 15.6%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="audience" lang="zh-Hant-TW" content="執行長">
 <meta name="audience" lang="en" content="CEO">
-<title>2011 年營收年增 2.7%，成長 81.7% 來自海外</title>
+<title>今年淨營收 901 萬英鎊，年增 3.0%，海外年增 15.6%</title>
 <script>
 /* 語言與主題切換（不要改）：記住使用者的選擇；沒選過時，語言跟瀏覽器、主題跟系統。 */
 (function () {
@@ -36,9 +36,8 @@
 })();
 </script>
 <style>
-/* data-analyst 外觀 token v0.2（雙語 zh-TW + en-US、淺色與深色）。不要改這段；品牌值寫在 brand 區塊。 */
+/* data-analyst 外觀 token v0.2。不要改這段；品牌值寫在 brand 區塊。深色與雙語是選用的，見 options/。 */
 :root {
-  color-scheme: light dark;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
   --lh-body: 1.75; --lh-tight: 1.35;
@@ -52,35 +51,6 @@
   --up: #C8102E; --down: #277230; /* 只給行情圖（data-polarity="market"） */
   /* brand：品牌檔的淺色值寫在這裡，例如 --accent: #0B6E4F; */
 }
-/* 深色：跟系統（沒有手動選淺色時），或手動選深色。兩段的值要一樣。 */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
-    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
-    --series: #566070; --series-2: #3C4350;
-    --accent: #7DB3E8; --accent-soft: #1D2D3F;
-    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
-    --up: #FF7373; --down: #5CBF62;
-    /* brand-dark：品牌檔的深色值寫在這裡 */
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
-  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
-  --series: #566070; --series-2: #3C4350;
-  --accent: #7DB3E8; --accent-soft: #1D2D3F;
-  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
-  --up: #FF7373; --down: #5CBF62;
-  /* brand-dark：品牌檔的深色值寫在這裡 */
-}
-:root[data-theme="light"] { color-scheme: light; }
-/* 雙語：同一份文件放兩種語言，用 lang 標記成對；沒選英文時只顯示中文。 */
-html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
-html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
-nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
-[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
-nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
 * { box-sizing: border-box; }
 html { background: var(--surface); }
 body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
@@ -120,9 +90,18 @@ svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
 svg .s-key { fill: var(--accent); stroke: var(--accent); }
 svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
 svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+/* 情境記號（IBCS）：實際＝實心、去年＝淺實心、計畫＝空心外框、預測＝斜線 */
+svg .sc-prior { fill: var(--series-2); stroke: var(--series-2); }
+svg .sc-plan { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+svg .sc-forecast { fill: url(#sc-hatch); stroke: var(--series); stroke-width: 1; }
+svg .sc-hatch-bg { fill: var(--bg); }
+svg .sc-hatch-line { stroke: var(--series); stroke-width: 2; }
 svg .line { fill: none; stroke-width: 2; }
 svg .line-key { fill: none; stroke-width: 3; }
 .table-wrap { overflow-x: auto; }
+details.chart-data { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--ink-2); }
+details.chart-data summary { cursor: pointer; }
+details.chart-data table { margin-top: var(--sp-2); font-size: var(--fs-small); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
 th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
 td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
@@ -137,12 +116,6 @@ footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); paddi
 footer.notes p { margin: 0; }
 @page { size: A4 portrait; margin: 14mm; }
 @media print {
-  :root, :root[data-theme="dark"] {
-    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
-    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
-    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
-  }
-  nav.doc-tools { display: none; }
   html, body { background: var(--bg); }
   .page { margin: 0; padding: 0; max-width: none; }
   figure, .kpi, tr, .decision { break-inside: avoid; }
@@ -152,6 +125,44 @@ footer.notes p { margin: 0; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .charts { grid-template-columns: 1fr; }
 }
+/* 選用：深色主題。使用者要求深色時，把這段貼在 tokens.css 後面；值不要改。 */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+    --series: #566070; --series-2: #3C4350;
+    --accent: #7DB3E8; --accent-soft: #1D2D3F;
+    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+    --up: #FF7373; --down: #5CBF62;
+    /* brand-dark：品牌檔的深色值寫在這裡 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+  --series: #566070; --series-2: #3C4350;
+  --accent: #7DB3E8; --accent-soft: #1D2D3F;
+  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+  --up: #FF7373; --down: #5CBF62;
+  /* brand-dark：品牌檔的深色值寫在這裡 */
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media print {
+  :root:not([data-theme="light"]), :root[data-theme] {
+    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
+    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
+  }
+}
+/* 選用：同一份報表放繁中與英文。使用者要求雙語時，把這段貼在 tokens.css 後面，並加上 toggle-script.html 與 toggle-buttons.html。 */
+html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
+html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
+nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
+[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
+nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
+@media print { nav.doc-tools { display: none; } }
 </style>
 </head>
 <body>
@@ -160,124 +171,134 @@ footer.notes p { margin: 0; }
   <button type="button" data-toggle="theme"><span lang="zh-Hant-TW">深色／淺色</span><span lang="en">Dark / light</span></button>
 </nav>
 <main class="page">
-<h1><span lang="zh-Hant-TW">2011 年營收年增 2.7%，成長 81.7% 來自海外</span><span lang="en">2011 sales grew 2.7% YoY, with 81.7% of the growth from abroad</span></h1>
-<p class="lede"><span lang="zh-Hant-TW">統計到 12 月 9 日，商品銷售淨額 901 萬英鎊，較 2010 年同期年增 2.7%。占 84.2% 的英國只年增 0.6%，海外年增 15.6%；但海外成長有 54.4% 來自澳洲 1 位客戶，扣掉這位客戶，整體只年增 1.5%。</span><span lang="en">Through Dec 9, net product sales were £9.01M, up 2.7% YoY on the same days of 2010. The UK, 84.2% of sales, grew only 0.6%; international sales grew 15.6%, but 54.4% of that came from 1 customer in Australia. Without that customer, growth would be 1.5%.</span></p>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sc-hatch-bg" width="6" height="6"/><line class="sc-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern>
+</defs></svg>
+<h1><span lang="zh-Hant-TW">今年淨營收 901 萬英鎊，年增 3.0%，海外年增 15.6%</span><span lang="en">Net revenue this year £9.01M, up 3.0% YoY; international up 15.6%</span></h1>
+<p class="lede"><span lang="zh-Hant-TW">比較 1 月 1 日至 12 月 9 日與去年同期。1–8 月與去年持平（年增 0.0%），成長幾乎全部來自 9 月以後（年增 7.1%）。英國訂單數年減 5.4%，但平均訂單金額年增 6.7%，英國營收才維持小幅年增 0.9%。</span><span lang="en">Jan 1 to Dec 9 compared with the same days last year. Jan–Aug was flat (up 0.0% YoY); almost all growth came from Sep onwards (up 7.1%). UK orders fell 5.4%, but average order value rose 6.7%, so UK revenue still edged up 0.9%.</span></p>
 
 <section data-role="kpis" class="kpis" style="--kpi-n: 3">
   <div class="kpi is-key" data-polarity="higher-better">
-    <div class="kpi-label"><span lang="zh-Hant-TW">商品銷售淨額</span><span lang="en">Net product sales</span></div>
+    <div class="kpi-label"><span lang="zh-Hant-TW">淨營收</span><span lang="en">Net revenue</span></div>
     <div class="kpi-value"><span lang="zh-Hant-TW">901<span class="kpi-unit">萬英鎊</span></span><span lang="en">£9.01<span class="kpi-unit">M</span></span></div>
-    <div class="kpi-delta good">▲ 2.7%<span class="kpi-basis" lang="zh-Hant-TW">去年同期</span><span class="kpi-basis" lang="en">vs last year</span></div>
+    <div class="kpi-delta good">▲ 3.0%<span class="kpi-basis" lang="zh-Hant-TW">年增</span><span class="kpi-basis" lang="en">YoY</span></div>
   </div>
   <div class="kpi" data-polarity="higher-better">
-    <div class="kpi-label"><span lang="zh-Hant-TW">英國銷售</span><span lang="en">UK sales</span></div>
-    <div class="kpi-value"><span lang="zh-Hant-TW">759<span class="kpi-unit">萬英鎊</span></span><span lang="en">£7.59<span class="kpi-unit">M</span></span></div>
-    <div class="kpi-delta good">▲ 0.6%<span class="kpi-basis" lang="zh-Hant-TW">去年同期</span><span class="kpi-basis" lang="en">vs last year</span></div>
-  </div>
-  <div class="kpi" data-polarity="higher-better">
-    <div class="kpi-label"><span lang="zh-Hant-TW">海外銷售</span><span lang="en">International sales</span></div>
+    <div class="kpi-label"><span lang="zh-Hant-TW">海外淨營收</span><span lang="en">International revenue</span></div>
     <div class="kpi-value"><span lang="zh-Hant-TW">142<span class="kpi-unit">萬英鎊</span></span><span lang="en">£1.42<span class="kpi-unit">M</span></span></div>
-    <div class="kpi-delta good">▲ 15.6%<span class="kpi-basis" lang="zh-Hant-TW">去年同期</span><span class="kpi-basis" lang="en">vs last year</span></div>
+    <div class="kpi-delta good">▲ 15.6%<span class="kpi-basis" lang="zh-Hant-TW">年增</span><span class="kpi-basis" lang="en">YoY</span></div>
+  </div>
+  <div class="kpi" data-polarity="higher-better">
+    <div class="kpi-label"><span lang="zh-Hant-TW">英國訂單數</span><span lang="en">UK orders</span></div>
+    <div class="kpi-value"><span lang="zh-Hant-TW">1.65<span class="kpi-unit">萬筆</span></span><span lang="en">16.5<span class="kpi-unit">K</span></span></div>
+    <div class="kpi-delta bad">▼ 5.4%<span class="kpi-basis" lang="zh-Hant-TW">年減</span><span class="kpi-basis" lang="en">YoY</span></div>
   </div>
 </section>
 
 <section data-role="charts" class="charts">
-  <figure class="chart" data-chart="bar" data-polarity="higher-better">
-    <figcaption><span lang="zh-Hant-TW">前 4 個月年減，旺季 10–11 月只年增 1.0%</span><span lang="en">The first 4 months fell; peak Oct–Nov grew only 1.0%</span>
-      <span class="unit" lang="zh-Hant-TW">單位：%（每月年增率，橫軸為月份）；資料期間：2011/01–2011/11</span><span class="unit" lang="en">Unit: % (monthly YoY change; x-axis is the month); period: Jan 2011 to Nov 2011</span></figcaption>
-    <svg viewBox="0 0 440 220" role="img" aria-label="YoY change in net sales by month, Jan to Nov 2011">
-      <line class="grid" x1="40" y1="20" x2="430" y2="20"/>
-      <text x="34" y="24" text-anchor="end">30</text>
-      <line class="grid" x1="40" y1="60" x2="430" y2="60"/>
-      <text x="34" y="64" text-anchor="end">15</text>
-      <line class="grid" x1="40" y1="140" x2="430" y2="140"/>
-      <text x="34" y="144" text-anchor="end">−15</text>
-      <line class="grid" x1="40" y1="180" x2="430" y2="180"/>
-      <text x="34" y="184" text-anchor="end">−30</text>
-      <text x="34" y="104" text-anchor="end">0</text>
-      <rect class="s-bad" x="46.7" y="100.0" width="22" height="11.4"/>
-      <text class="label" x="57.7" y="124.4" text-anchor="middle">−4.3</text>
-      <text x="57.7" y="206" text-anchor="middle">1</text>
-      <rect class="s-bad" x="82.2" y="100.0" width="22" height="13.1"/>
-      <text class="label" x="93.2" y="126.1" text-anchor="middle">−4.9</text>
-      <text x="93.2" y="206" text-anchor="middle">2</text>
-      <rect class="s-bad" x="117.6" y="100.0" width="22" height="25.8"/>
-      <text class="label" x="128.6" y="138.8" text-anchor="middle">−9.7</text>
-      <text x="128.6" y="206" text-anchor="middle">3</text>
-      <rect class="s-bad" x="153.1" y="100.0" width="22" height="64.6"/>
-      <text class="label" x="164.1" y="177.6" text-anchor="middle">−24.2</text>
-      <text x="164.1" y="206" text-anchor="middle">4</text>
-      <rect class="s-good" x="188.5" y="45.1" width="22" height="54.9"/>
-      <text class="label" x="199.5" y="41.1" text-anchor="middle">+20.6</text>
-      <text x="199.5" y="206" text-anchor="middle">5</text>
-      <rect class="s-good" x="224.0" y="78.6" width="22" height="21.4"/>
-      <text class="label" x="235.0" y="74.6" text-anchor="middle">+8.0</text>
-      <text x="235.0" y="206" text-anchor="middle">6</text>
-      <rect class="s-good" x="259.5" y="73.6" width="22" height="26.4"/>
-      <text class="label" x="270.5" y="69.6" text-anchor="middle">+9.9</text>
-      <text x="270.5" y="206" text-anchor="middle">7</text>
-      <rect class="s-good" x="294.9" y="84.0" width="22" height="16.0"/>
-      <text class="label" x="305.9" y="80.0" text-anchor="middle">+6.0</text>
-      <text x="305.9" y="206" text-anchor="middle">8</text>
-      <rect class="s-good" x="330.4" y="46.2" width="22" height="53.8"/>
-      <text class="label" x="341.4" y="42.2" text-anchor="middle">+20.2</text>
-      <text x="341.4" y="206" text-anchor="middle">9</text>
-      <rect class="s-bad" x="365.8" y="100.0" width="22" height="1.8"/>
-      <text class="label" x="376.8" y="114.8" text-anchor="middle">−0.7</text>
-      <text x="376.8" y="206" text-anchor="middle">10</text>
-      <rect class="s-good" x="401.3" y="93.8" width="22" height="6.2"/>
-      <text class="label" x="412.3" y="89.8" text-anchor="middle">+2.3</text>
-      <text x="412.3" y="206" text-anchor="middle">11</text>
-      <line class="axis" x1="40" y1="100" x2="430" y2="100"/>
-      </svg>
+  <figure class="chart wide" data-chart="bar" data-polarity="higher-better">
+    <figcaption><span lang="zh-Hant-TW">成長幾乎都在 9 月以後，1–8 月與去年持平</span><span lang="en">Almost all growth came from Sep onwards; Jan–Aug matched last year</span>
+      <span class="unit" lang="zh-Hant-TW">單位：萬英鎊；資料期間：2010、2011 年 1 月 1 日–12 月 9 日（12 月只到 9 日）；橫軸為月份，淺色為 2010 年</span><span class="unit" lang="en">Unit: £K; period: Jan 1–Dec 9 of 2010 and 2011 (Dec to the 9th only); x-axis is the month, light bars are 2010</span></figcaption>
+    <svg viewBox="0 0 900 240" role="img">
+      <title lang="zh-Hant-TW">2010 與 2011 年各月淨營收</title><title lang="en">Net revenue by month, 2010 and 2011</title><desc lang="zh-Hant-TW">1–8 月兩年合計都是 507.3 萬英鎊；9 月 1 日到 12 月 9 日由 367.8 萬英鎊增加到 394.1 萬英鎊。</desc><desc lang="en">Jan–Aug totalled £5,073K in both years; Sep 1 to Dec 9 rose from £3,678K to £3,941K.</desc>
+      <line class="axis" x1="56" y1="210.0" x2="890" y2="210.0"/>
+      <text x="48" y="214.0" text-anchor="end" lang="zh-Hant-TW">0</text><text x="48" y="214.0" text-anchor="end" lang="en">0</text>
+      <line class="grid" x1="56" y1="148.0" x2="890" y2="148.0"/>
+      <text x="48" y="152.0" text-anchor="end" lang="zh-Hant-TW">50</text><text x="48" y="152.0" text-anchor="end" lang="en">500</text>
+      <line class="grid" x1="56" y1="86.0" x2="890" y2="86.0"/>
+      <text x="48" y="90.0" text-anchor="end" lang="zh-Hant-TW">100</text><text x="48" y="90.0" text-anchor="end" lang="en">1,000</text>
+      <line class="grid" x1="56" y1="24.0" x2="890" y2="24.0"/>
+      <text x="48" y="28.0" text-anchor="end" lang="zh-Hant-TW">150</text><text x="48" y="28.0" text-anchor="end" lang="en">1,500</text>
+      <rect class="sc-prior" data-scenario="prior" x="63.2" y="135.0" width="22" height="75.0"/>
+      <rect class="s-key" data-scenario="actual" x="96.2" y="138.2" width="22" height="71.8"/>
+      <text x="90.8" y="228" text-anchor="middle">1</text>
+      <rect class="sc-prior" data-scenario="prior" x="132.8" y="144.9" width="22" height="65.1"/>
+      <rect class="s-key" data-scenario="actual" x="165.8" y="148.1" width="22" height="61.9"/>
+      <text x="160.2" y="228" text-anchor="middle">2</text>
+      <rect class="sc-prior" data-scenario="prior" x="202.2" y="116.7" width="22" height="93.3"/>
+      <rect class="s-key" data-scenario="actual" x="235.2" y="125.8" width="22" height="84.2"/>
+      <text x="229.8" y="228" text-anchor="middle">3</text>
+      <rect class="sc-prior" data-scenario="prior" x="271.8" y="131.1" width="22" height="78.9"/>
+      <rect class="s-key" data-scenario="actual" x="304.8" y="150.2" width="22" height="59.8"/>
+      <text x="299.2" y="228" text-anchor="middle">4</text>
+      <rect class="sc-prior" data-scenario="prior" x="341.2" y="134.8" width="22" height="75.2"/>
+      <rect class="s-key" data-scenario="actual" x="374.2" y="119.4" width="22" height="90.6"/>
+      <text x="368.8" y="228" text-anchor="middle">5</text>
+      <rect class="sc-prior" data-scenario="prior" x="410.8" y="126.9" width="22" height="83.1"/>
+      <rect class="s-key" data-scenario="actual" x="443.8" y="120.2" width="22" height="89.8"/>
+      <text x="438.2" y="228" text-anchor="middle">6</text>
+      <rect class="sc-prior" data-scenario="prior" x="480.2" y="133.6" width="22" height="76.4"/>
+      <rect class="s-key" data-scenario="actual" x="513.2" y="126.1" width="22" height="83.9"/>
+      <text x="507.8" y="228" text-anchor="middle">7</text>
+      <rect class="sc-prior" data-scenario="prior" x="549.8" y="128.0" width="22" height="82.0"/>
+      <rect class="s-key" data-scenario="actual" x="582.8" y="123.0" width="22" height="87.0"/>
+      <text x="577.2" y="228" text-anchor="middle">8</text>
+      <rect class="sc-prior" data-scenario="prior" x="619.2" y="105.6" width="22" height="104.4"/>
+      <rect class="s-key" data-scenario="actual" x="652.2" y="84.6" width="22" height="125.4"/>
+      <text x="646.8" y="228" text-anchor="middle">9</text>
+      <rect class="sc-prior" data-scenario="prior" x="688.8" y="77.4" width="22" height="132.6"/>
+      <rect class="s-key" data-scenario="actual" x="721.8" y="78.3" width="22" height="131.7"/>
+      <text x="716.2" y="228" text-anchor="middle">10</text>
+      <rect class="sc-prior" data-scenario="prior" x="758.2" y="37.1" width="22" height="172.9"/>
+      <rect class="s-key" data-scenario="actual" x="791.2" y="33.0" width="22" height="177.0"/>
+      <text x="785.8" y="228" text-anchor="middle">11</text>
+      <text class="label" x="769.2" y="31.1" text-anchor="middle">2010</text>
+      <text class="label-key" x="802.2" y="27.0" text-anchor="middle">2011</text>
+      <rect class="sc-prior" data-scenario="prior" x="827.8" y="163.8" width="22" height="46.2"/>
+      <rect class="s-key" data-scenario="actual" x="860.8" y="155.4" width="22" height="54.6"/>
+      <text x="855.2" y="228" text-anchor="middle">12</text>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">月</span><span lang="en">Month</span></th><th class="num"><span lang="zh-Hant-TW">2010 年（萬英鎊）</span><span lang="en">2010 (£K)</span></th><th class="num"><span lang="zh-Hant-TW">2011 年（萬英鎊）</span><span lang="en">2011 (£K)</span></th></tr></thead><tbody><tr><td>1</td><td class="num"><span lang="zh-Hant-TW">60.5</span><span lang="en">605</span></td><td class="num"><span lang="zh-Hant-TW">57.9</span><span lang="en">579</span></td></tr><tr><td>2</td><td class="num"><span lang="zh-Hant-TW">52.5</span><span lang="en">525</span></td><td class="num"><span lang="zh-Hant-TW">49.9</span><span lang="en">499</span></td></tr><tr><td>3</td><td class="num"><span lang="zh-Hant-TW">75.2</span><span lang="en">752</span></td><td class="num"><span lang="zh-Hant-TW">67.9</span><span lang="en">679</span></td></tr><tr><td>4</td><td class="num"><span lang="zh-Hant-TW">63.6</span><span lang="en">636</span></td><td class="num"><span lang="zh-Hant-TW">48.2</span><span lang="en">482</span></td></tr><tr><td>5</td><td class="num"><span lang="zh-Hant-TW">60.6</span><span lang="en">606</span></td><td class="num"><span lang="zh-Hant-TW">73.1</span><span lang="en">731</span></td></tr><tr><td>6</td><td class="num"><span lang="zh-Hant-TW">67.0</span><span lang="en">670</span></td><td class="num"><span lang="zh-Hant-TW">72.4</span><span lang="en">724</span></td></tr><tr><td>7</td><td class="num"><span lang="zh-Hant-TW">61.6</span><span lang="en">616</span></td><td class="num"><span lang="zh-Hant-TW">67.7</span><span lang="en">677</span></td></tr><tr><td>8</td><td class="num"><span lang="zh-Hant-TW">66.2</span><span lang="en">662</span></td><td class="num"><span lang="zh-Hant-TW">70.1</span><span lang="en">701</span></td></tr><tr><td>9</td><td class="num"><span lang="zh-Hant-TW">84.2</span><span lang="en">842</span></td><td class="num"><span lang="zh-Hant-TW">101.1</span><span lang="en">1,011</span></td></tr><tr><td>10</td><td class="num"><span lang="zh-Hant-TW">106.9</span><span lang="en">1,069</span></td><td class="num"><span lang="zh-Hant-TW">106.2</span><span lang="en">1,062</span></td></tr><tr><td>11</td><td class="num"><span lang="zh-Hant-TW">139.5</span><span lang="en">1,395</span></td><td class="num"><span lang="zh-Hant-TW">142.7</span><span lang="en">1,427</span></td></tr><tr><td>12</td><td class="num"><span lang="zh-Hant-TW">37.3</span><span lang="en">373</span></td><td class="num"><span lang="zh-Hant-TW">44.0</span><span lang="en">440</span></td></tr></tbody></table>
+    </details>
   </figure>
-  <figure class="chart" data-chart="bar-h" data-polarity="higher-better">
-    <figcaption><span lang="zh-Hant-TW">澳洲貢獻最多，但幾乎全來自 1 位客戶</span><span lang="en">Australia added the most, almost all from 1 customer</span>
-      <span class="unit" lang="zh-Hant-TW">單位：個百分點（對年增 2.7% 的貢獻）；資料期間：1/1–12/9</span><span class="unit" lang="en">Unit: percentage points of the 2.7% YoY growth; period: Jan 1 to Dec 9</span></figcaption>
-    <svg viewBox="0 0 440 210" role="img" aria-label="Contribution to YoY growth by market, percentage points">
-      <line class="axis" x1="300" y1="14" x2="300" y2="196"/>
-      <text class="label" x="150" y="37" text-anchor="end" lang="zh-Hant-TW">澳洲</text><text class="label" x="150" y="37" text-anchor="end" lang="en">Australia</text>
-      <rect class="s-good" x="300.0" y="20" width="157.1" height="24"/>
-      <text class="label" x="463.1" y="37">+1.2</text>
-      <text class="label" x="150" y="73" text-anchor="end" lang="zh-Hant-TW">其他海外國家</text><text class="label" x="150" y="73" text-anchor="end" lang="en">Other international</text>
-      <rect class="s-good" x="300.0" y="56" width="153.1" height="24"/>
-      <text class="label" x="459.1" y="73">+1.2</text>
-      <text class="label" x="150" y="109" text-anchor="end" lang="zh-Hant-TW">法國</text><text class="label" x="150" y="109" text-anchor="end" lang="en">France</text>
-      <rect class="s-good" x="300.0" y="92" width="91.2" height="24"/>
-      <text class="label" x="397.2" y="109">+0.7</text>
-      <text class="label" x="150" y="145" text-anchor="end" lang="zh-Hant-TW">英國</text><text class="label" x="150" y="145" text-anchor="end" lang="en">UK</text>
-      <rect class="s-good" x="300.0" y="128" width="63.6" height="24"/>
-      <text class="label" x="369.6" y="145">+0.5</text>
-      <text class="label" x="176" y="181" text-anchor="end" lang="zh-Hant-TW">愛爾蘭</text><text class="label" x="176" y="181" text-anchor="end" lang="en">Ireland</text>
-      <rect class="s-bad" x="182.4" y="164" width="117.6" height="24"/>
-      <text class="label" x="306.0" y="181">−0.9</text>
-      </svg>
+  <figure class="chart wide" data-chart="bar-h" data-polarity="higher-better">
+    <figcaption><span lang="zh-Hant-TW">海外全年成長；英國 1–8 月年減 2.8%，靠旺季補回</span><span lang="en">International grew all year; the UK fell 2.8% in Jan–Aug and recovered in peak season</span>
+      <span class="unit" lang="zh-Hant-TW">單位：萬英鎊；今年較去年同期的淨營收增減</span><span class="unit" lang="en">Unit: £K; change in net revenue vs the same days last year</span></figcaption>
+    <svg viewBox="0 0 900 200" role="img">
+      <title lang="zh-Hant-TW">各地區、各期間的淨營收增減</title><title lang="en">Change in net revenue by region and period</title><desc lang="zh-Hant-TW">英國 1–8 月減少 12.0 萬英鎊，9 月後增加 19.1 萬英鎊；海外兩段各增加 12.1 萬英鎊與 7.2 萬英鎊。</desc><desc lang="en">The UK lost £120K in Jan–Aug and gained £191K from Sep; international gained £121K and £72K.</desc>
+      <line class="axis" x1="250" y1="12" x2="250" y2="196"/>
+      <text class="label" x="8" y="37" lang="zh-Hant-TW">英國 1–8 月</text><text class="label" x="8" y="37" lang="en">UK Jan–Aug</text>
+      <rect class="s-bad" x="117.5" y="20" width="132.5" height="24"/>
+      <text class="label" x="256.0" y="37" lang="zh-Hant-TW">−12.0</text><text class="label" x="256.0" y="37" lang="en">−120</text>
+      <text class="label" x="8" y="81" lang="zh-Hant-TW">英國 9 月–12 月 9 日</text><text class="label" x="8" y="81" lang="en">UK Sep–Dec 9</text>
+      <rect class="s-good" x="250.0" y="64" width="209.9" height="24"/>
+      <text class="label" x="465.9" y="81" lang="zh-Hant-TW">+19.1</text><text class="label" x="465.9" y="81" lang="en">+191</text>
+      <text class="label" x="8" y="125" lang="zh-Hant-TW">海外 1–8 月</text><text class="label" x="8" y="125" lang="en">Intl Jan–Aug</text>
+      <rect class="s-good" x="250.0" y="108" width="132.6" height="24"/>
+      <text class="label" x="388.6" y="125" lang="zh-Hant-TW">+12.1</text><text class="label" x="388.6" y="125" lang="en">+121</text>
+      <text class="label" x="8" y="169" lang="zh-Hant-TW">海外 9 月–12 月 9 日</text><text class="label" x="8" y="169" lang="en">Intl Sep–Dec 9</text>
+      <rect class="s-good" x="250.0" y="152" width="79.1" height="24"/>
+      <text class="label" x="335.1" y="169" lang="zh-Hant-TW">+7.2</text><text class="label" x="335.1" y="169" lang="en">+72</text>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">地區與期間</span><span lang="en">Region and period</span></th><th class="num"><span lang="zh-Hant-TW">2010 年（萬英鎊）</span><span lang="en">2010 (£K)</span></th><th class="num"><span lang="zh-Hant-TW">2011 年（萬英鎊）</span><span lang="en">2011 (£K)</span></th><th class="num"><span lang="zh-Hant-TW">增減（萬英鎊）</span><span lang="en">Change (£K)</span></th><th class="num"><span lang="zh-Hant-TW">年增率</span><span lang="en">YoY</span></th></tr></thead><tbody><tr><td><span lang="zh-Hant-TW">英國 1–8 月</span><span lang="en">UK Jan–Aug</span></td><td class="num"><span lang="zh-Hant-TW">431.7</span><span lang="en">4,317</span></td><td class="num"><span lang="zh-Hant-TW">419.6</span><span lang="en">4,196</span></td><td class="num"><span lang="zh-Hant-TW">−12.0</span><span lang="en">−120</span></td><td class="num">▼ 2.8%</td></tr><tr><td><span lang="zh-Hant-TW">英國 9 月–12 月 9 日</span><span lang="en">UK Sep–Dec 9</span></td><td class="num"><span lang="zh-Hant-TW">320.4</span><span lang="en">3,204</span></td><td class="num"><span lang="zh-Hant-TW">339.4</span><span lang="en">3,394</span></td><td class="num"><span lang="zh-Hant-TW">+19.1</span><span lang="en">+191</span></td><td class="num">▲ 6.0%</td></tr><tr><td><span lang="zh-Hant-TW">海外 1–8 月</span><span lang="en">Intl Jan–Aug</span></td><td class="num"><span lang="zh-Hant-TW">75.6</span><span lang="en">756</span></td><td class="num"><span lang="zh-Hant-TW">87.7</span><span lang="en">877</span></td><td class="num"><span lang="zh-Hant-TW">+12.1</span><span lang="en">+121</span></td><td class="num">▲ 15.9%</td></tr><tr><td><span lang="zh-Hant-TW">海外 9 月–12 月 9 日</span><span lang="en">Intl Sep–Dec 9</span></td><td class="num"><span lang="zh-Hant-TW">47.4</span><span lang="en">474</span></td><td class="num"><span lang="zh-Hant-TW">54.6</span><span lang="en">546</span></td><td class="num"><span lang="zh-Hant-TW">+7.2</span><span lang="en">+72</span></td><td class="num">▲ 15.2%</td></tr></tbody></table>
+    </details>
   </figure>
 </section>
 
 <section data-role="caveats">
-  <h2><span lang="zh-Hant-TW">比較已排除部分年度與重複資料</span><span lang="en">Comparisons adjust for the partial year and duplicates</span></h2>
+  <h2><span lang="zh-Hant-TW">注意事項</span><span lang="en">Caveats</span></h2>
   <ul>
-    <li><span lang="zh-Hant-TW">2011 年資料只到 12 月 9 日，所以都和 2010 年同期（1 月 1 日–12 月 9 日）比較。</span><span lang="en">2011 data end on Dec 9, so all comparisons use the same days of 2010 (Jan 1 to Dec 9).</span></li>
-    <li><span lang="zh-Hant-TW">已刪除 34,335 筆完全重複的交易；14.4% 的營收沒有客戶身分，客戶層級的數字可能偏低。</span><span lang="en">34,335 exact duplicate lines were removed. 14.4% of sales have no customer identity, so customer-level figures may be understated.</span></li>
-    <li><span lang="zh-Hant-TW">營收不含運費、平台手續費與壞帳調整；若含，年增為 1.6%，結論不變。</span><span lang="en">Sales exclude postage, platform fees and bad-debt adjustments; with them, growth is 1.6% and the conclusion holds.</span></li>
+    <li><span lang="zh-Hant-TW">今年資料只到 12 月 9 日。去年 12 月 10–23 日還有 38.5 萬英鎊營收，全年能否維持成長要看這兩週。</span><span lang="en">Data ends on Dec 9. Last year Dec 10–23 brought in another £385K, so the full-year result depends on these two weeks.</span></li>
+    <li><span lang="zh-Hant-TW">兩筆大單（共 24.6 萬英鎊）下單後隨即全數取消，已互相抵銷；排除後取消率 2.3%，與去年 2.5% 相近。</span><span lang="en">Two large orders (£246K in total) were cancelled in full right after being placed and net to zero; without them the cancellation rate is 2.3%, close to last year's 2.5%.</span></li>
   </ul>
 </section>
 
 <section data-role="actions">
-  <h2><span lang="zh-Hant-TW">先查清 2 位大客戶，再補英國旺季</span><span lang="en">Check 2 key accounts first, then fix the UK peak</span></h2>
+  <h2><span lang="zh-Hant-TW">下一步</span><span lang="en">Next steps</span></h2>
   <ol>
-    <li><span lang="zh-Hant-TW">了解愛爾蘭最大客戶採購減少 6 萬英鎊的原因 <span class="who">業務主管，1 月 31 日前</span></span><span lang="en">Find out why our largest Irish customer bought £60K less <span class="who">Sales lead, by Jan 31</span></span></li>
-    <li><span lang="zh-Hant-TW">確認澳洲大客戶明年是否續訂，並提出其他海外市場的開發計畫 <span class="who">海外業務主管，1 月 31 日前</span></span><span lang="en">Confirm whether the Australian customer will reorder, and plan growth in other markets <span class="who">International sales lead, by Jan 31</span></span></li>
-    <li><span lang="zh-Hant-TW">訂出明年 10–11 月旺季的英國銷售目標與做法 <span class="who">行銷主管，第一季內</span></span><span lang="en">Set UK targets and a plan for next Oct–Nov peak <span class="who">Marketing lead, in Q1</span></span></li>
+    <li><span lang="zh-Hant-TW">按客戶與商品拆解英國 1–8 月年減 2.8% 的來源 <span class="who">英國業務主管，2012 年 1 月 31 日前</span></span><span lang="en">Break down the 2.8% UK decline in Jan–Aug by customer and product <span class="who">Head of UK sales, by Jan 31, 2012</span></span></li>
+    <li><span lang="zh-Hant-TW">每天追蹤 12 月 10–23 日出貨，對照去年同期 38.5 萬英鎊 <span class="who">營運主管，12 月 23 日前</span></span><span lang="en">Track Dec 10–23 shipments daily against last year's £385K <span class="who">Head of operations, until Dec 23</span></span></li>
+    <li><span lang="zh-Hant-TW">提出 2012 年海外市場的投入方案（今年占營收 15.8%、年增 15.6%） <span class="who">海外業務主管，2012 年 2 月底前</span></span><span lang="en">Propose a 2012 plan for international markets (15.8% of revenue this year, up 15.6%) <span class="who">Head of international sales, by end of Feb 2012</span></span></li>
   </ol>
 </section>
 
 <footer class="notes">
-  <p><span lang="zh-Hant-TW">資料來源：線上禮品批發交易明細（online_retail_II.csv，1,067,371 筆）</span><span lang="en">Source: online gift wholesale transaction lines (online_retail_II.csv, 1,067,371 lines)</span></p>
-  <p><span lang="zh-Hant-TW">資料期間：2009 年 12 月 1 日至 2011 年 12 月 9 日；本頁比較 2011 年與 2010 年的 1 月 1 日–12 月 9 日</span><span lang="en">Period: Dec 1, 2009 to Dec 9, 2011; this page compares Jan 1 to Dec 9 of 2011 and 2010</span></p>
-  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 26 日</span><span lang="en">Generated: Dec 26, 2026</span></p>
-  <p><span lang="zh-Hant-TW">口徑說明：營收為商品銷售淨額（數量 × 單價，退貨與取消記在發生月份並扣除），單位英鎊；不含運費、手續費、手動與壞帳調整、禮券；海外指英國以外所有國家。2 筆當天下單又取消的大量訂單互相抵銷，不影響淨額。</span><span lang="en">Definitions: sales are net product sales (quantity × price, less returns and cancellations in the month booked), in GBP; postage, fees, manual and bad-debt adjustments and vouchers are excluded; international means all countries other than the UK. 2 bulk orders entered and cancelled the same day net to zero.</span></p>
+  <p><span lang="zh-Hant-TW">資料來源：線上禮品批發交易明細（online_retail_II.csv）</span><span lang="en">Source: online gift wholesale transaction lines (online_retail_II.csv)</span></p>
+  <p><span lang="zh-Hant-TW">資料期間：2009 年 12 月 1 日至 2011 年 12 月 9 日；本頁比較 2011 年 1 月 1 日至 12 月 9 日 12:50 與 2010 年同一時段</span><span lang="en">Period: Dec 1, 2009 to Dec 9, 2011; this page compares Jan 1 to Dec 9 12:50 in 2011 with the same span of 2010</span></p>
+  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 27 日</span><span lang="en">Generated: Dec 27, 2026</span></p>
+  <p><span lang="zh-Hant-TW">口徑說明：淨營收＝數量 × 單價，已扣除退貨與取消（記在取消當日），不含運費、手續費、手動調整與壞帳調整等非商品項目，並移除 34,335 筆完全重複的資料；海外指英國以外的國家；訂單數為未取消的發票張數；平均訂單金額＝營收 ÷ 訂單數。</span><span lang="en">Definitions: net revenue = quantity × price, net of returns and cancellations (counted on the cancellation date), excluding postage, fees, manual and bad-debt adjustments and other non-product lines, after removing 34,335 exact duplicate rows; international means outside the UK; orders are non-cancelled invoices; average order value = revenue ÷ orders.</span></p>
 </footer>
 </main>
 </body>
