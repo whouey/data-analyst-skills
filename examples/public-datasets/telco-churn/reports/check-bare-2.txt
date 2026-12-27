@@ -1,5 +1,5 @@
 
-telco-churn/runs/bare-2/output.html  [one-pager / manager]  通過 19、未過 20、提醒 1
+telco-churn/runs/bare-2/output.html  [one-pager / manager]  通過 19、未過 19、提醒 1
   ✓ M1  lang 屬性：zh-Hant-TW
   ✗ M2  viewport 與 title＝h1：viewport=有，title≠h1
   ✗ M3  html 參數：缺 data-doc、data-preset、data-reader
@@ -17,7 +17,7 @@ telco-churn/runs/bare-2/output.html  [one-pager / manager]  通過 19、未過 2
   ✗ P1  顏色都在調色盤：規範外 8 色：#1F2933, #EEF4FF, #1D4ED8, #FFF7ED, #B42318, #B54708  （#1F2933 在 css body color；#EEF4FF 在 css .bluf background；#1D4ED8 在 css .bluf border-left；#FFF7ED 在 css tr.pri td background；#B42318 在 css .t1 color；#B54708 在 css .t2 color）
   ✗ P2  唯一強調色：主色 #B42318，另有 4 個彩色：#1D4ED8, #B54708, #027A48, #94A3B8
   ✗ P3  增減色：未定義增減色
-  ✗ P4  依好壞上色：沒有用好壞色標示的增減值
+  – P4  依好壞上色：報表沒有增減值
   ✓ F1  金額單位：萬
   ✗ F2  百分比一位小數：0 位小數 6 個、1 位小數 12 個
   ✓ F3  千分位：缺千分位 0 處

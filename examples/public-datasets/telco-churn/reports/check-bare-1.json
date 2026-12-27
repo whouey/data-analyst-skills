@@ -139,8 +139,8 @@
     {
       "id": "P4",
       "name": "依好壞上色",
-      "status": "fail",
-      "observed": "沒有用好壞色標示的增減值",
+      "status": "na",
+      "observed": "報表沒有增減值",
       "detail": "",
       "cmp": "status"
     },

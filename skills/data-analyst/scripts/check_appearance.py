@@ -376,6 +376,10 @@ def body_decl(d, prop):
     return val
 
 
+# 文字裡的增減值：▲▼ 加數字，或帶正負號的百分比、百分點（不含 2011–2012 這種範圍）
+DELTA_TEXT_RE = re.compile(r"[▲▼△▽]\s*\d|(?:^|[\s（(：:，,])[+＋−-]\s?\d[\d,.]*\s*(?:%|％|個百分點|pp\b|percentage points?)")
+
+
 def visible_text_nodes(d, exclude_tags=()):
     skip = ("style", "script", "title", "head") + tuple(exclude_tags)
     return [t for t in d.root.text_nodes(skip)]
@@ -632,8 +636,20 @@ def check(d):
                 if c2 & {"s-good", "s-bad"} and not pol:
                     missing += 1
                     break
-        st = "pass" if n and not missing and not wrong else "fail"
-        obs = f"增減值 {n} 個，未宣告極性 {missing}、上色不符 {wrong}" if n else "沒有用好壞色標示的增減值"
+        if n:
+            st = "pass" if not missing and not wrong else "fail"
+            obs = f"增減值 {n} 個，未宣告極性 {missing}、上色不符 {wrong}"
+        else:
+            # 沒有上色的增減值：文字裡也找不到增減值才算不適用，找得到就是沒上色
+            plain = [t for t in visible_text_nodes(d)
+                     if not any(a.tag == "svg" for a in t.ancestors()) and DELTA_TEXT_RE.search(t.text)]
+            if plain:
+                st, obs = "fail", f"有 {len(plain)} 處增減值沒用好壞色標示"
+                bad_examples += [DELTA_TEXT_RE.search(t.text).group(0).strip() for t in plain[:3]]
+            elif missing or wrong:
+                st, obs = "fail", f"圖的極性未宣告 {missing}、上色不符 {wrong}"
+            else:
+                st, obs = "na", "報表沒有增減值"
         out.append(R("P4", "依好壞上色", st, obs, "；".join(bad_examples[:3])))
 
     # ---- 文字類檢查共用

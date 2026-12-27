@@ -17,7 +17,7 @@ tw-tourism/runs/bare-1/output.html  [one-pager / manager]  通過 19、未過 21
   ✗ P1  顏色都在調色盤：規範外 9 色：#1D2430, #5B6573, #2F6DB5, #1F4F87, #FDF0DC, #8A5A12  （#1D2430 在 css body color；#5B6573 在 css .meta color；#2F6DB5 在 css .kpi.main border-color；#1F4F87 在 css .ok color；#FDF0DC 在 css .warn background；#8A5A12 在 css .warn color）
   ✗ P2  唯一強調色：主色 #2F6DB5，另有 7 個彩色：accent, #1F4F87, #FDF0DC, #8A5A12
   ✗ P3  增減色：壞 #FBE3D3
-  ✗ P4  依好壞上色：沒有用好壞色標示的增減值
+  ✗ P4  依好壞上色：有 15 處增減值沒用好壞色標示  （+116%；−15%；+39%）
   ✓ F1  金額單位：億＋萬
   ✗ F2  百分比一位小數：0 位小數 43 個
   ✓ F3  千分位：缺千分位 0 處
