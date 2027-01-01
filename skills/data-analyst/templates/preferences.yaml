@@ -1,0 +1,26 @@
+# preferences.yaml: what the user chose to keep at checkpoint ⑤.
+# Put it in the working folder, next to the data. Write it only with the
+# user's yes, and only the items they agreed to keep. Next time, read it
+# first and ask only about what it doesn't cover or the new data contradicts.
+
+reader: 營運長              # ① the reader's actual job title
+reader_level: manager       # ① exec only for chair or CEO level
+doc_type: one-pager         # ① one-pager | decision-memo
+language: zh-TW             # zh-TW | en-US
+
+options:                    # ③
+  bilingual: false          # Traditional Chinese and English with a switch
+  dark: false               # dark theme
+  scenario_notation: true   # prior / plan / forecast marks (appearance.md §15)
+
+kpis:                       # ③ KPIs they usually want, with the formula agreed at step 3
+  - id: revenue
+    definition: 含稅，退貨算在退貨月
+
+headline_style: number-first  # ② number-first | direction-first
+memo_cases: true              # ② lay out likely, ambitious and worst cases (W4)
+
+learned_rules:              # ④ changes they made again and again, in their words
+  - 結論句 20 字以內
+
+updated: 2026-12-27
