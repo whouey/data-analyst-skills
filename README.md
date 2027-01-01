@@ -51,9 +51,9 @@ All runs below used the same Claude model through Claude Code subagents, each in
 
 | Scenario | Document | Without skill: checks passed | With skill | Checks that differ between the 2 runs (without / with) |
 |---|---|---|---|---|
-| Telco churn (IBM) | Decision memo | 59%, 53% | 100%, 100% | 6 / 2 |
+| Telco churn (IBM) | Decision memo | 61%, 55% | 100%, 100% | 6 / 2 |
 | Online Retail II (UCI) | One-pager for a CEO | 47%, 56% | 100%, 100% | 7 / 0 |
-| Bike Sharing (UCI) | Decision memo | 62%, 59% | 100%, 100% | 5 / 2 |
+| Bike Sharing (UCI) | Decision memo | 64%, 61% | 100%, 100% | 5 / 2 |
 | Taiwan tourism (data.gov.tw) | One-pager | 56%, 56% | 100%, 100% | 4 / 1 |
 
 For these with-skill runs the prompt also asked for the Chinese/English switch and the dark theme, so the examples show both options; without such a request the skill makes a single-language, light report. All 8 pass all 42–46 checks that apply in Chinese and English, light and dark. The percentages leave out 10 checks the task didn't ask for and an agent without the skill can't know about: 5 that test the spec's own markup, and the 5 bilingual and dark-theme checks. The remaining differences between with-skill runs are choices that both pass, such as whether to include a table.
