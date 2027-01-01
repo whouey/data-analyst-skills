@@ -2,7 +2,9 @@
 
 An agent skill that turns a data file into a **one-page summary** or a **decision memo**: a single HTML file where every number comes from computed facts, common data traps are checked before writing, and the look is the same every time you run it. Two optional features, added when you ask for them: **Traditional Chinese and English in one report** with a switch button, and a **dark theme** that follows the system. The examples and the showcase use both.
 
-[繁體中文說明](README.zh-TW.md) · [Before/after showcase](site/) · [Appearance spec](skills/data-analyst/reference/appearance.md) · [Evals](evals/)
+**Live showcase:** [whouey.github.io/data-analyst-skills](https://whouey.github.io/data-analyst-skills/). It shows reports made with and without the skill, side by side, in Chinese and English, light and dark.
+
+[繁體中文說明](README.zh-TW.md) · [Before/after showcase](https://whouey.github.io/data-analyst-skills/) · [Appearance spec](skills/data-analyst/reference/appearance.md) · [Evals](evals/)
 
 ## Why
 

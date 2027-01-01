@@ -2,7 +2,9 @@
 
 給 AI agent 用的技能：把一份資料檔變成**一頁式摘要**或**決策備忘錄**，輸出單一 HTML 檔。每個數字都來自算出來的事實，寫之前先檢查常見的資料陷阱，而且不管跑幾次，長相都一樣。另有兩個選用功能，要求時才加：**同一份報表放繁中和英文**、按鈕切換，以及跟著系統的**深色主題**。範例和展示頁兩個都有開。
 
-[English](README.md) · [前後對照展示頁](site/) · [外觀規範](skills/data-analyst/reference/appearance.md) · [評測](evals/)
+**線上展示頁：**[whouey.github.io/data-analyst-skills](https://whouey.github.io/data-analyst-skills/)，並排比較裝與不裝技能做出的報表，可切換中英文與深淺色。
+
+[English](README.md) · [前後對照展示頁](https://whouey.github.io/data-analyst-skills/) · [外觀規範](skills/data-analyst/reference/appearance.md) · [評測](evals/)
 
 ## 為什麼要做
 
