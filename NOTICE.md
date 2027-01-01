@@ -12,6 +12,10 @@
 
 Some rules in `skills/data-analyst/reference/` adapt ideas from the International Business Communication Standards, © IBCS Association, published under CC BY-SA 4.0 (https://www.ibcs.com). IBCS® is a registered trademark of the IBCS Association. This project is not affiliated with or endorsed by the IBCS Association.
 
+## Other sources
+
+The ONS Service Manual (Office for National Statistics, Open Government Licence v3.0) and the Royal Statistical Society's data visualisation guidance (CC BY 4.0) are also adapted in `skills/data-analyst/reference/`. Ideas restated from other books and guides are credited in `CREDITS.md`.
+
 ## Datasets
 
 | Dataset | Where | Licence | In this repo |

@@ -70,7 +70,9 @@ Message first, then comparison type, then chart.
 | W3 | Reading only the titles gives the whole argument; supporting points don't overlap | judge | warning |
 | A1 | One to three actions, each with a verb, an owner role and a time | auto | error |
 | A2 | Actions use the same facts as the conclusion; a memo has an explicit decision request | auto + judge | error |
+| N7 | Probabilities and risks are also given as natural frequencies ("3 in 10 customers", not only "30%"), and uncertainty is shown as a range, not a single point | judge | warning |
+| W4 | A decision memo shows each option's outcome in three cases: likely, ambitious and worst. The context section states the gap from where things are now to what is possible | judge | warning |
 
 ## Credits
 
-Some rules (same scale for same units, unified notation, titles that carry the message) adapt ideas from the International Business Communication Standards (IBCS®), © IBCS Association, published under CC BY-SA 4.0. Writing structure follows the pyramid principle (BLUF, SCQA). This file is licensed CC BY-SA 4.0.
+Some rules (same scale for same units, unified notation, titles that carry the message) adapt ideas from the International Business Communication Standards (IBCS®), © IBCS Association, published under CC BY-SA 4.0. Writing structure follows the pyramid principle (BLUF, SCQA). N7 restates research on communicating risk with natural frequencies (for example Franconeri et al., "The Science of Visual Data Communication", 2021). W4 restates ideas from Nancy Duarte (the gap between "what is" and "what could be", *Resonate*) and 劉奕酉. These are paraphrased ideas, not quotations; see `CREDITS.md`. This file is licensed CC BY-SA 4.0.

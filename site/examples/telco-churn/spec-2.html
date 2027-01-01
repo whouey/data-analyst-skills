@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW" data-doc="decision-memo" data-preset="zh-TW" data-langs="zh-TW en-US" data-reader="manager"
-      data-title-en="Recommend piloting the one-year offer on fiber month-to-month customers first">
+      data-title-en="Recommend piloting a one-year discount on 2,128 month-to-month fiber customers">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="audience" lang="zh-Hant-TW" content="行銷部副總">
 <meta name="audience" lang="en" content="VP of Marketing">
-<title>建議先對光纖月約客戶隨機試辦轉一年約優惠</title>
+<title>建議先對 2,128 位月約光纖客戶試行轉一年約折扣</title>
 <script>
 /* 語言與主題切換（不要改）：記住使用者的選擇；沒選過時，語言跟瀏覽器、主題跟系統。 */
 (function () {
@@ -36,9 +36,8 @@
 })();
 </script>
 <style>
-/* data-analyst 外觀 token v0.2（雙語 zh-TW + en-US、淺色與深色）。不要改這段；品牌值寫在 brand 區塊。 */
+/* data-analyst 外觀 token v0.2。不要改這段；品牌值寫在 brand 區塊。深色與雙語是選用的，見 options/。 */
 :root {
-  color-scheme: light dark;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --fs-kpi: 30px; --fs-h1: 26px; --fs-h2: 18px; --fs-body: 15px; --fs-small: 13px; --fs-tiny: 12px;
   --lh-body: 1.75; --lh-tight: 1.35;
@@ -52,35 +51,6 @@
   --up: #C8102E; --down: #277230; /* 只給行情圖（data-polarity="market"） */
   /* brand：品牌檔的淺色值寫在這裡，例如 --accent: #0B6E4F; */
 }
-/* 深色：跟系統（沒有手動選淺色時），或手動選深色。兩段的值要一樣。 */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
-    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
-    --series: #566070; --series-2: #3C4350;
-    --accent: #7DB3E8; --accent-soft: #1D2D3F;
-    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
-    --up: #FF7373; --down: #5CBF62;
-    /* brand-dark：品牌檔的深色值寫在這裡 */
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
-  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
-  --series: #566070; --series-2: #3C4350;
-  --accent: #7DB3E8; --accent-soft: #1D2D3F;
-  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
-  --up: #FF7373; --down: #5CBF62;
-  /* brand-dark：品牌檔的深色值寫在這裡 */
-}
-:root[data-theme="light"] { color-scheme: light; }
-/* 雙語：同一份文件放兩種語言，用 lang 標記成對；沒選英文時只顯示中文。 */
-html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
-html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
-nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
-[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
-nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
 * { box-sizing: border-box; }
 html { background: var(--surface); }
 body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body);
@@ -120,9 +90,18 @@ svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
 svg .s-key { fill: var(--accent); stroke: var(--accent); }
 svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
 svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+/* 情境記號（IBCS）：實際＝實心、去年＝淺實心、計畫＝空心外框、預測＝斜線 */
+svg .sc-prior { fill: var(--series-2); stroke: var(--series-2); }
+svg .sc-plan { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+svg .sc-forecast { fill: url(#sc-hatch); stroke: var(--series); stroke-width: 1; }
+svg .sc-hatch-bg { fill: var(--bg); }
+svg .sc-hatch-line { stroke: var(--series); stroke-width: 2; }
 svg .line { fill: none; stroke-width: 2; }
 svg .line-key { fill: none; stroke-width: 3; }
 .table-wrap { overflow-x: auto; }
+details.chart-data { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--ink-2); }
+details.chart-data summary { cursor: pointer; }
+details.chart-data table { margin-top: var(--sp-2); font-size: var(--fs-small); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
 th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
 td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
@@ -137,12 +116,6 @@ footer.notes { border-top: 1px solid var(--line); margin-top: var(--sp-5); paddi
 footer.notes p { margin: 0; }
 @page { size: A4 portrait; margin: 14mm; }
 @media print {
-  :root, :root[data-theme="dark"] {
-    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
-    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
-    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
-  }
-  nav.doc-tools { display: none; }
   html, body { background: var(--bg); }
   .page { margin: 0; padding: 0; max-width: none; }
   figure, .kpi, tr, .decision { break-inside: avoid; }
@@ -152,6 +125,44 @@ footer.notes p { margin: 0; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .charts { grid-template-columns: 1fr; }
 }
+/* 選用：深色主題。使用者要求深色時，把這段貼在 tokens.css 後面；值不要改。 */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+    --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+    --series: #566070; --series-2: #3C4350;
+    --accent: #7DB3E8; --accent-soft: #1D2D3F;
+    --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+    --up: #FF7373; --down: #5CBF62;
+    /* brand-dark：品牌檔的深色值寫在這裡 */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #E8EBF0; --ink-2: #B6BDC9; --muted: #8E97A7;
+  --line: #2D333C; --surface: #1E2229; --bg: #16191E;
+  --series: #566070; --series-2: #3C4350;
+  --accent: #7DB3E8; --accent-soft: #1D2D3F;
+  --good: #5CBF62; --bad: #FF7373; --neutral: #8E97A7;
+  --up: #FF7373; --down: #5CBF62;
+  /* brand-dark：品牌檔的深色值寫在這裡 */
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media print {
+  :root:not([data-theme="light"]), :root[data-theme] {
+    --ink: #1A1D23; --ink-2: #4A5160; --muted: #646C7B; --line: #E3E6EB; --surface: #F6F7F9; --bg: #FFFFFF;
+    --series: #B8C0CC; --series-2: #D5DAE1; --accent: #1F4E79; --accent-soft: #E8EEF5;
+    --good: #277230; --bad: #C8102E; --neutral: #646C7B; --up: #C8102E; --down: #277230;
+  }
+}
+/* 選用：同一份報表放繁中與英文。使用者要求雙語時，把這段貼在 tokens.css 後面，並加上 toggle-script.html 與 toggle-buttons.html。 */
+html:not([data-lang="en"]) [lang|="en"]:not(html) { display: none !important; }
+html[data-lang="en"] [lang|="zh"]:not(html) { display: none !important; }
+nav.doc-tools { display: flex; justify-content: flex-end; gap: var(--sp-2); max-width: var(--w-one-pager); margin: var(--sp-4) auto 0; padding: 0 var(--sp-4); }
+[data-doc="decision-memo"] nav.doc-tools { max-width: var(--w-memo); }
+nav.doc-tools button { font: inherit; font-size: var(--fs-small); color: var(--accent); background: var(--bg); border: 1px solid var(--line); padding: var(--sp-1) var(--sp-3); cursor: pointer; }
+@media print { nav.doc-tools { display: none; } }
 </style>
 </head>
 <body>
@@ -160,122 +171,158 @@ footer.notes p { margin: 0; }
   <button type="button" data-toggle="theme"><span lang="zh-Hant-TW">深色／淺色</span><span lang="en">Dark / light</span></button>
 </nav>
 <main class="page">
-<h1><span lang="zh-Hant-TW">建議先對光纖月約客戶隨機試辦轉一年約優惠</span><span lang="en">Recommend piloting the one-year offer on fiber month-to-month customers first</span></h1>
-<p class="lede"><span lang="zh-Hant-TW">月約客戶上月流失率 42.7%，是一年約（11.3%）的 3.8 倍；其中光纖月約客戶流失率 54.6%，占月約流失月費的 83.1%。但現有資料無法證明「轉約」本身能留住客戶，建議先對仍在網的 966 位光纖月約客戶隨機分組試辦，量出效果再決定是否全面推出。</span><span lang="en">Month-to-month customers churned at 42.7% last month, 3.8 times the one-year rate (11.3%). Fiber customers on month-to-month churned at 54.6% and account for 83.1% of the monthly charges lost from month-to-month churn. The data cannot show that switching contracts itself keeps customers, so we recommend a randomized pilot with the 966 active fiber month-to-month customers before any full launch.</span></p>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sc-hatch-bg" width="6" height="6"/><line class="sc-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern>
+</defs></svg>
+<h1><span lang="zh-Hant-TW">建議先對 2,128 位月約光纖客戶試行轉一年約折扣</span><span lang="en">Recommend piloting a one-year discount on 2,128 month-to-month fiber customers</span></h1>
+<p class="lede"><span lang="zh-Hant-TW">上個月月約客戶流失 42.7%，占全部流失客戶的 88.6%。其中月約光纖客戶每 100 位流失 55 位，占月約流失月費的 83.1%，應最先處理。但現有資料分不出流失落差有多少是合約本身造成的，所以建議先做 8 週隨機試行，再決定是否全面推出。</span><span lang="en">Last month 42.7% of month-to-month customers churned, and they make up 88.6% of all churners. Month-to-month fiber customers lose 55 in every 100 and account for 83.1% of month-to-month lost charges, so they come first. The data cannot show how much of the churn gap the contract itself causes, so we recommend an 8-week randomized pilot before any full rollout.</span></p>
 
 <section data-role="decision" class="decision">
-  <span lang="zh-Hant-TW">請行銷部副總在 2027 年 1 月 8 日前核准方案 B：把 966 位光纖月約客戶隨機分成兩組，其中 483 位收到轉一年約優惠，試辦 3 個月。</span><span lang="en">Please approve option B by Jan 8, 2027: split the 966 fiber month-to-month customers at random, send the one-year offer to 483 of them, and run for 3 months.</span>
+  <span lang="zh-Hant-TW">請行銷部副總在 2027 年 1 月 15 日前核准方案 B：對 2,128 位月約光纖客戶做 8 週隨機試行。</span><span lang="en">Please approve option B by Jan 15, 2027: an 8-week randomized pilot with 2,128 month-to-month fiber customers.</span>
 </section>
 
 <section data-role="context">
-  <h2><span lang="zh-Hant-TW">月約客戶占全部流失的 88.6%</span><span lang="en">Month-to-month customers make up 88.6% of all churn</span></h2>
-  <p><span lang="zh-Hant-TW">7,043 位客戶上月流失 1,869 位（26.5%），其中 1,655 位是月約客戶。流失客戶的月費合計 13.9 萬美元，占全部客戶月費的 30.5%。</span><span lang="en">Of 7,043 customers, 1,869 (26.5%) left last month, and 1,655 of them were on month-to-month plans. The churned customers paid US$139K a month in total, 30.5% of all monthly charges.</span></p>
-  <p><span lang="zh-Hant-TW">要回答的是：給月約客戶轉一年約的折扣，能不能真的降低流失？如果能，應該先給誰？</span><span lang="en">The questions: would a discount for switching to a one-year contract actually reduce churn, and if so, who should get it first?</span></p>
+  <h2><span lang="zh-Hant-TW">流失客戶有 88.6% 是月約客戶</span><span lang="en">88.6% of churners are on month-to-month plans</span></h2>
+  <p><span lang="zh-Hant-TW">全公司 7,043 位客戶，上個月流失 1,869 位（26.5%），每月少收 US$139,131 月費。月約客戶 3,875 位，流失率 42.7%；一年約只有 11.3%，兩年約 2.8%。</span><span lang="en">Of 7,043 customers, 1,869 (26.5%) churned last month, taking US$139K in monthly charges with them. The 3,875 month-to-month customers churned at 42.7%, against 11.3% on one-year and 2.8% on two-year contracts.</span></p>
+  <p><span lang="zh-Hant-TW">如果月約客戶能降到一年約的流失水準，每 100 位月約客戶每月可少流失約 31 位（落差 31.4 個百分點）。要回答的是：用折扣換一年約，能實現多少這個落差，折扣成本划不划算，以及先從誰開始。</span><span lang="en">If month-to-month customers churned like one-year customers, we would keep about 31 more in every 100 each month (a gap of 31.4 percentage points). The questions are how much of that gap a discounted one-year contract can close, whether the discount pays for itself, and whom to start with.</span></p>
 </section>
 
 <section data-role="options">
-  <h2><span lang="zh-Hant-TW">方案 B 發送量較少，而且能量出真實效果</span><span lang="en">Option B sends fewer offers and measures the real effect</span></h2>
+  <h2><span lang="zh-Hant-TW">方案 B 能用 8 週測出折扣的真正效果</span><span lang="en">Option B measures the real effect in 8 weeks</span></h2>
   <div class="table-wrap">
   <table>
-    <thead><tr><th><span lang="zh-Hant-TW">比較項目</span><span lang="en">Measure</span></th><th><span lang="zh-Hant-TW">A 全面推出</span><span lang="en">A: full launch</span></th><th class="recommended"><span lang="zh-Hant-TW">B 光纖月約隨機試辦</span><span lang="en">B: randomized fiber pilot</span></th><th><span lang="zh-Hant-TW">C 暫不推出</span><span lang="en">C: do nothing</span></th></tr></thead>
+    <thead><tr><th><span lang="zh-Hant-TW">比較項目</span><span lang="en">Measure</span></th><th><span lang="zh-Hant-TW">A 不推出</span><span lang="en">A: no offer</span></th><th class="recommended"><span lang="zh-Hant-TW">B 光纖月約試行</span><span lang="en">B: fiber pilot</span></th><th><span lang="zh-Hant-TW">C 全體月約推出</span><span lang="en">C: all month-to-month</span></th></tr></thead>
     <tbody>
-      <tr><td><span lang="zh-Hant-TW">收到優惠的客戶</span><span lang="en">Customers offered</span></td><td class="num"><span lang="zh-Hant-TW">2,220 位</span><span lang="en">2,220</span></td><td class="num recommended"><span lang="zh-Hant-TW">483 位（A 的 21.8%）</span><span lang="en">483 (21.8% of A)</span></td><td class="num"><span lang="zh-Hant-TW">無</span><span lang="en">None</span></td></tr>
-      <tr><td><span lang="zh-Hant-TW">涵蓋的月約流失月費</span><span lang="en">Share of month-to-month lost charges covered</span></td><td class="num"><span lang="zh-Hant-TW">全部</span><span lang="en">All</span></td><td class="num recommended">83.1%</td><td class="num"><span lang="zh-Hant-TW">無</span><span lang="en">None</span></td></tr>
-      <tr><td><span lang="zh-Hant-TW">能否量出優惠效果</span><span lang="en">Can we measure the effect?</span></td><td><span lang="zh-Hant-TW">不能，沒有對照組</span><span lang="en">No, there is no control group</span></td><td class="recommended"><span lang="zh-Hant-TW">能，可偵測約 9.0 個百分點的流失率差異</span><span lang="en">Yes, can detect a churn difference of about 9.0 percentage points</span></td><td><span lang="zh-Hant-TW">不能</span><span lang="en">No</span></td></tr>
-      <tr><td><span lang="zh-Hant-TW">主要缺點</span><span lang="en">Main drawback</span></td><td><span lang="zh-Hant-TW">折扣大量給到原本就不會走的人</span><span lang="en">Much of the discount goes to customers who would have stayed</span></td><td class="recommended"><span lang="zh-Hant-TW">全面推出延後約 3 個月</span><span lang="en">Full launch waits about 3 months</span></td><td><span lang="zh-Hant-TW">流失照舊，每月流失的月約月費約 12.1 萬美元</span><span lang="en">Churn continues; month-to-month churn costs about US$121K in monthly charges</span></td></tr>
+      <tr><td><span lang="zh-Hant-TW">對象人數</span><span lang="en">Customers targeted</span></td><td class="num">0</td><td class="num recommended"><span lang="zh-Hant-TW">2,128（一半給優惠）</span><span lang="en">2,128 (half get the offer)</span></td><td class="num">3,875</td></tr>
+      <tr><td><span lang="zh-Hant-TW">對象上月流失率</span><span lang="en">Target churn last month</span></td><td class="num">—</td><td class="num recommended">54.6%</td><td class="num">42.7%</td></tr>
+      <tr><td><span lang="zh-Hant-TW">對象上月流失月費</span><span lang="en">Target lost monthly charges</span></td><td class="num">—</td><td class="num recommended">US$100,482</td><td class="num">US$120,847</td></tr>
+      <tr data-polarity="higher-better"><td><span lang="zh-Hant-TW">每 100 位轉約者每月淨效果：樂觀</span><span lang="en">Net monthly effect per 100 converts: ambitious</span></td><td class="num">—</td><td class="num recommended good">▲ US$2,203</td><td class="num good">▲ US$1,424</td></tr>
+      <tr data-polarity="higher-better"><td><span lang="zh-Hant-TW">每 100 位轉約者每月淨效果：可能</span><span lang="en">Net monthly effect per 100 converts: likely</span></td><td class="num">—</td><td class="num recommended good">▲ US$666</td><td class="num good">▲ US$380</td></tr>
+      <tr data-polarity="higher-better"><td><span lang="zh-Hant-TW">每 100 位轉約者每月淨效果：最壞</span><span lang="en">Net monthly effect per 100 converts: worst</span></td><td class="num">—</td><td class="num recommended bad">▼ US$870</td><td class="num bad">▼ US$664</td></tr>
+      <tr><td><span lang="zh-Hant-TW">能否量出折扣真正效果</span><span lang="en">Measures the real effect</span></td><td><span lang="zh-Hant-TW">不能</span><span lang="en">No</span></td><td class="recommended"><span lang="zh-Hant-TW">能，可測出 6.0 個百分點以上的差異</span><span lang="en">Yes, detects a difference of 6.0 percentage points or more</span></td><td><span lang="zh-Hant-TW">不能，沒有對照組</span><span lang="en">No, there is no control group</span></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="table-unit"><span lang="zh-Hant-TW">金額單位：美元（月費）</span><span lang="en">Money unit: US$ (monthly charges)</span></p>
+  <p class="table-unit"><span lang="zh-Hant-TW">單位：美元；淨效果＝留住的月費減折扣成本，以折扣 10% 試算，合約效果分別假設為觀察落差的 100%、50%、0%。</span><span lang="en">Unit: US$; net effect = monthly charges kept minus discount cost, assuming a 10% discount and that the contract closes 100%, 50% or 0% of the observed gap.</span></p>
 </section>
 
 <section data-role="evidence">
-  <h2><span lang="zh-Hant-TW">同年資比較，月約流失率仍是一年約 2 倍以上</span><span lang="en">Month-to-month churns 2 times or more even at equal tenure</span></h2>
-  <p><span lang="zh-Hant-TW">月約客戶平均年資 18.0 個月，一年約 42.0 個月，年資越長本來就越不容易流失。但在同一年資段內比較，差距仍在：年資 13–24 個月的月約客戶流失率 37.7%，一年約只有 8.1%。光纖、DSL、無網路三類客戶裡，月約的流失率也都高於一年約。</span><span lang="en">Month-to-month customers average 18.0 months of tenure versus 42.0 for one-year, and longer-tenure customers churn less in general. Yet the gap holds within each tenure band: at 13–24 months, month-to-month churn is 37.7% against 8.1% for one-year. Month-to-month churn is also higher than one-year within fiber, DSL and no-internet customers.</span></p>
-  <figure class="chart" data-chart="bar">
-    <figcaption><span lang="zh-Hant-TW">各年資段的月約流失率都明顯高於一年約</span><span lang="en">Month-to-month churn is far higher than one-year in every tenure band</span>
-      <span class="unit" lang="zh-Hant-TW">單位：%（上月流失率）；* 一年約年資 0–6 個月僅 39 位，樣本小；資料期間：上個月快照</span><span class="unit" lang="en">Unit: % (last-month churn rate); * only 39 one-year customers at 0–6 months, small sample; period: last-month snapshot</span></figcaption>
-    <svg viewBox="0 0 700 270" role="img" aria-label="Churn rate by tenure band, month-to-month vs one-year">
-<line class="grid" x1="48" y1="220.0" x2="690" y2="220.0"/>
-<text x="42" y="224.0" text-anchor="end">0</text>
-<line class="grid" x1="48" y1="156.7" x2="690" y2="156.7"/>
-<text x="42" y="160.7" text-anchor="end">20</text>
-<line class="grid" x1="48" y1="93.3" x2="690" y2="93.3"/>
-<text x="42" y="97.3" text-anchor="end">40</text>
-<line class="grid" x1="48" y1="30.0" x2="690" y2="30.0"/>
-<text x="42" y="34.0" text-anchor="end">60</text>
-<line class="axis" x1="48" y1="220" x2="690" y2="220"/>
-<rect class="s-key" x="67.2" y="45.2" width="36" height="174.8"/>
-<text class="label-key" x="85.2" y="39.2" text-anchor="middle">55.2</text>
-<rect class="s-base" x="121.2" y="187.4" width="36" height="32.6"/>
-<text class="label" x="139.2" y="181.4" text-anchor="middle">10.3*</text>
-<text class="label" x="112.2" y="238" text-anchor="middle">0–6</text>
-<rect class="s-key" x="195.6" y="87.0" width="36" height="133.0"/>
-<text class="label-key" x="213.6" y="81.0" text-anchor="middle">42.0</text>
-<rect class="s-base" x="249.6" y="186.4" width="36" height="33.6"/>
-<text class="label" x="267.6" y="180.4" text-anchor="middle">10.6</text>
-<text class="label" x="240.6" y="238" text-anchor="middle">7–12</text>
-<rect class="s-key" x="324.0" y="100.6" width="36" height="119.4"/>
-<text class="label-key" x="342.0" y="94.6" text-anchor="middle">37.7</text>
-<rect class="s-base" x="378.0" y="194.3" width="36" height="25.6"/>
-<text class="label" x="396.0" y="188.3" text-anchor="middle">8.1</text>
-<text class="label" x="369.0" y="238" text-anchor="middle">13–24</text>
-<rect class="s-key" x="452.4" y="115.8" width="36" height="104.2"/>
-<text class="label-key" x="470.4" y="109.8" text-anchor="middle">32.9</text>
-<rect class="s-base" x="506.4" y="186.4" width="36" height="33.6"/>
-<text class="label" x="524.4" y="180.4" text-anchor="middle">10.6</text>
-<text class="label" x="497.4" y="238" text-anchor="middle">25–48</text>
-<rect class="s-key" x="580.8" y="137.7" width="36" height="82.3"/>
-<text class="label-key" x="598.8" y="131.7" text-anchor="middle">26.0</text>
-<rect class="s-base" x="634.8" y="179.2" width="36" height="40.9"/>
-<text class="label" x="652.8" y="173.2" text-anchor="middle">12.9</text>
-<text class="label" x="625.8" y="238" text-anchor="middle">49–72</text>
-<text class="label" x="369.0" y="260" text-anchor="middle" lang="zh-Hant-TW">年資（月）</text><text class="label" x="369.0" y="260" text-anchor="middle" lang="en">Tenure (months)</text>
-<rect class="s-key" x="440" y="8" width="12" height="12"/>
-<text class="label-key" x="458" y="18" lang="zh-Hant-TW">月約</text><text class="label-key" x="458" y="18" lang="en">Month-to-month</text>
-<rect class="s-base" x="580" y="8" width="12" height="12"/>
-<text class="label" x="598" y="18" lang="zh-Hant-TW">一年約</text><text class="label" x="598" y="18" lang="en">One-year</text>
-</svg>
+  <h2><span lang="zh-Hant-TW">月約流失率 42.7%，一年約只有 11.3%</span><span lang="en">Month-to-month churn is 42.7%, one-year only 11.3%</span></h2>
+  <figure class="chart" data-chart="bar-h">
+    <figcaption><span lang="zh-Hant-TW">月約客戶流失率比一年約高 31.4 個百分點</span><span lang="en">Month-to-month churn is 31.4 percentage points above one-year</span>
+      <span class="unit" lang="zh-Hant-TW">單位：%；資料期間：上個月</span><span class="unit" lang="en">Unit: % of customers; period: last month</span></figcaption>
+    <svg viewBox="0 0 440 138" role="img">
+      <title lang="zh-Hant-TW">各約期客戶上個月的流失率</title><title lang="en">Churn rate last month by contract type</title>
+      <desc lang="zh-Hant-TW">月約客戶流失率 42.7%，一年約 11.3%，兩年約 2.8%。</desc><desc lang="en">Month-to-month customers churned at 42.7%, one-year at 11.3% and two-year at 2.8%.</desc>
+      <line class="axis" x1="120" y1="10" x2="120" y2="130"/>
+      <text class="label" x="112" y="33" text-anchor="end" lang="zh-Hant-TW">月約</text><text class="label" x="112" y="33" text-anchor="end" lang="en">Month-to-month</text>
+      <rect class="s-key" x="120" y="18" width="256" height="22"/>
+      <text class="label-key" x="382" y="34">42.7</text>
+      <text class="label" x="112" y="73" text-anchor="end" lang="zh-Hant-TW">一年約</text><text class="label" x="112" y="73" text-anchor="end" lang="en">One year</text>
+      <rect class="s-base" x="120" y="58" width="68" height="22"/>
+      <text class="label" x="194" y="74">11.3</text>
+      <text class="label" x="112" y="113" text-anchor="end" lang="zh-Hant-TW">兩年約</text><text class="label" x="112" y="113" text-anchor="end" lang="en">Two year</text>
+      <rect class="s-base" x="120" y="98" width="17" height="22"/>
+      <text class="label" x="143" y="114">2.8</text>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">約期</span><span lang="en">Contract</span></th><th class="num"><span lang="zh-Hant-TW">客戶數</span><span lang="en">Customers</span></th><th class="num"><span lang="zh-Hant-TW">流失率</span><span lang="en">Churn rate</span></th></tr></thead><tbody><tr><td><span lang="zh-Hant-TW">月約</span><span lang="en">Month-to-month</span></td><td class="num">3,875</td><td class="num">42.7%</td></tr><tr><td><span lang="zh-Hant-TW">一年約</span><span lang="en">One year</span></td><td class="num">1,473</td><td class="num">11.3%</td></tr><tr><td><span lang="zh-Hant-TW">兩年約</span><span lang="en">Two year</span></td><td class="num">1,695</td><td class="num">2.8%</td></tr></tbody></table>
+    </details>
   </figure>
-  <h2><span lang="zh-Hant-TW">光纖月約客戶流失率 54.6%，應優先處理</span><span lang="en">Fiber month-to-month customers churn at 54.6% and come first</span></h2>
-  <p><span lang="zh-Hant-TW">月約客戶中，光纖用戶 2,128 位，上月流失率 54.6%，DSL 為 32.2%、無網路為 18.9%。光纖月約客戶流失的月費 10.0 萬美元，占月約流失月費的 83.1%；目前仍在網的 966 位，月費合計 8.47 萬美元。</span><span lang="en">Among month-to-month customers, 2,128 use fiber, and their churn last month was 54.6%, against 32.2% for DSL and 18.9% for no internet. Churned fiber month-to-month customers paid US$100K a month, 83.1% of month-to-month lost charges. The 966 still active pay US$84.7K a month.</span></p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th><span lang="zh-Hant-TW">網路類型</span><span lang="en">Internet service</span></th><th class="num"><span lang="zh-Hant-TW">月約流失率</span><span lang="en">Month-to-month churn</span></th><th class="num"><span lang="zh-Hant-TW">一年約流失率</span><span lang="en">One-year churn</span></th><th class="num"><span lang="zh-Hant-TW">月約高出</span><span lang="en">Month-to-month gap</span></th></tr></thead>
-    <tbody>
-      <tr data-polarity="lower-better"><td><span lang="zh-Hant-TW">光纖</span><span lang="en">Fiber optic</span></td><td class="num">54.6%</td><td class="num">19.3%</td><td class="num bad"><span lang="zh-Hant-TW">▲ 35.3 個百分點</span><span lang="en">▲ 35.3 pp</span></td></tr>
-      <tr data-polarity="lower-better"><td><span lang="zh-Hant-TW">DSL 寬頻</span><span lang="en">DSL</span></td><td class="num">32.2%</td><td class="num">9.3%</td><td class="num bad"><span lang="zh-Hant-TW">▲ 22.9 個百分點</span><span lang="en">▲ 22.9 pp</span></td></tr>
-      <tr data-polarity="lower-better"><td><span lang="zh-Hant-TW">無網路</span><span lang="en">No internet</span></td><td class="num">18.9%</td><td class="num">2.5%</td><td class="num bad"><span lang="zh-Hant-TW">▲ 16.4 個百分點</span><span lang="en">▲ 16.4 pp</span></td></tr>
-      <tr data-polarity="lower-better"><td><span lang="zh-Hant-TW">全部</span><span lang="en">All</span></td><td class="num">42.7%</td><td class="num">11.3%</td><td class="num bad"><span lang="zh-Hant-TW">▲ 31.4 個百分點</span><span lang="en">▲ 31.4 pp</span></td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="table-unit"><span lang="zh-Hant-TW">單位：%（上月流失率）；資料期間：上個月快照</span><span lang="en">Unit: % (last-month churn rate); period: last-month snapshot</span></p>
+</section>
+
+<section data-role="evidence">
+  <h2><span lang="zh-Hant-TW">同年資比較，差距仍有 13.1–44.9 個百分點</span><span lang="en">Within each tenure band the gap is still 13.1–44.9 points</span></h2>
+  <p><span lang="zh-Hant-TW">月約客戶多半比較新，所以把客戶依入網年資分 5 組再比。每一組的月約流失率都比一年約高，落差不只是年資造成的。但約期是客戶自己選的，選一年約的人可能本來就比較穩定，這一點現有資料分不出來。入網 0–6 個月的一年約客戶只有 39 位，該組差距僅供參考。</span><span lang="en">Month-to-month customers tend to be newer, so we compared within 5 tenure bands. Month-to-month churn is higher in every band, so tenure alone does not explain the gap. But customers choose their own contract, and those who pick one year may be more loyal to begin with; the data cannot separate the two. Only 39 one-year customers have 0–6 months of tenure, so that band is indicative only.</span></p>
+  <figure class="chart" data-chart="bar">
+    <figcaption><span lang="zh-Hant-TW">5 個年資組裡，月約流失率都高於一年約</span><span lang="en">Month-to-month churn is higher in all 5 tenure bands</span>
+      <span class="unit" lang="zh-Hant-TW">單位：%；依入網月數分組；資料期間：上個月</span><span class="unit" lang="en">Unit: % of customers, by months of tenure; period: last month</span></figcaption>
+    <svg viewBox="0 0 440 226" role="img">
+      <title lang="zh-Hant-TW">各入網年資組的月約與一年約流失率</title><title lang="en">Churn rate by tenure band, month-to-month versus one-year</title>
+      <desc lang="zh-Hant-TW">5 個年資組裡，月約流失率都高於一年約，差距從 49–72 個月的 13.1 個百分點到 0–6 個月的 44.9 個百分點。</desc><desc lang="en">In all 5 tenure bands month-to-month churn is higher than one-year churn, by 13.1 percentage points at 49–72 months up to 44.9 at 0–6 months.</desc>
+      <line class="grid" x1="40" y1="200.0" x2="430" y2="200.0"/><text x="34" y="204.0" text-anchor="end">0</text>
+      <line class="grid" x1="40" y1="150.0" x2="430" y2="150.0"/><text x="34" y="154.0" text-anchor="end">20</text>
+      <line class="grid" x1="40" y1="100.0" x2="430" y2="100.0"/><text x="34" y="104.0" text-anchor="end">40</text>
+      <line class="grid" x1="40" y1="50.0" x2="430" y2="50.0"/><text x="34" y="54.0" text-anchor="end">60</text>
+      <rect class="s-key" x="50" y="62.0" width="26" height="138.0"/><text class="label-key" x="63" y="58.0" text-anchor="middle">55.2</text>
+      <rect class="s-base" x="78" y="174.2" width="26" height="25.8"/><text class="label" x="91" y="170.2" text-anchor="middle">10.3</text>
+      <text x="77" y="216" text-anchor="middle" lang="zh-Hant-TW">0–6 個月</text><text x="77" y="216" text-anchor="middle" lang="en">0–6 mo</text>
+      <rect class="s-key" x="128" y="95.0" width="26" height="105.0"/><text class="label-key" x="141" y="91.0" text-anchor="middle">42.0</text>
+      <rect class="s-base" x="156" y="173.5" width="26" height="26.5"/><text class="label" x="169" y="169.5" text-anchor="middle">10.6</text>
+      <text x="155" y="216" text-anchor="middle" lang="zh-Hant-TW">7–12 個月</text><text x="155" y="216" text-anchor="middle" lang="en">7–12 mo</text>
+      <rect class="s-key" x="206" y="105.8" width="26" height="94.2"/><text class="label-key" x="219" y="101.8" text-anchor="middle">37.7</text>
+      <rect class="s-base" x="234" y="179.8" width="26" height="20.2"/><text class="label" x="247" y="175.8" text-anchor="middle">8.1</text>
+      <text x="233" y="216" text-anchor="middle" lang="zh-Hant-TW">13–24 個月</text><text x="233" y="216" text-anchor="middle" lang="en">13–24 mo</text>
+      <rect class="s-key" x="284" y="117.8" width="26" height="82.2"/><text class="label-key" x="297" y="113.8" text-anchor="middle">32.9</text>
+      <rect class="s-base" x="312" y="173.5" width="26" height="26.5"/><text class="label" x="325" y="169.5" text-anchor="middle">10.6</text>
+      <text x="311" y="216" text-anchor="middle" lang="zh-Hant-TW">25–48 個月</text><text x="311" y="216" text-anchor="middle" lang="en">25–48 mo</text>
+      <rect class="s-key" x="362" y="135.0" width="26" height="65.0"/><text class="label-key" x="375" y="131.0" text-anchor="middle">26.0</text>
+      <rect class="s-base" x="390" y="167.8" width="26" height="32.2"/><text class="label" x="403" y="163.8" text-anchor="middle">12.9</text>
+      <text x="389" y="216" text-anchor="middle" lang="zh-Hant-TW">49–72 個月</text><text x="389" y="216" text-anchor="middle" lang="en">49–72 mo</text>
+      <text class="label-key" x="181" y="60" lang="zh-Hant-TW">藍：月約</text><text class="label-key" x="181" y="60" lang="en">Blue: month-to-month</text>
+      <text class="label" x="181" y="78" lang="zh-Hant-TW">灰：一年約</text><text class="label" x="181" y="78" lang="en">Grey: one year</text>
+      <line class="axis" x1="40" y1="200" x2="430" y2="200"/>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">入網年資</span><span lang="en">Tenure</span></th><th class="num"><span lang="zh-Hant-TW">月約流失率</span><span lang="en">Month-to-month churn</span></th><th class="num"><span lang="zh-Hant-TW">一年約流失率</span><span lang="en">One-year churn</span></th><th class="num"><span lang="zh-Hant-TW">一年約人數</span><span lang="en">One-year customers</span></th></tr></thead><tbody><tr><td><span lang="zh-Hant-TW">0–6 個月</span><span lang="en">0–6 mo</span></td><td class="num">55.2%</td><td class="num">10.3%</td><td class="num">39</td></tr><tr><td><span lang="zh-Hant-TW">7–12 個月</span><span lang="en">7–12 mo</span></td><td class="num">42.0%</td><td class="num">10.6%</td><td class="num">85</td></tr><tr><td><span lang="zh-Hant-TW">13–24 個月</span><span lang="en">13–24 mo</span></td><td class="num">37.7%</td><td class="num">8.1%</td><td class="num">197</td></tr><tr><td><span lang="zh-Hant-TW">25–48 個月</span><span lang="en">25–48 mo</span></td><td class="num">32.9%</td><td class="num">10.6%</td><td class="num">518</td></tr><tr><td><span lang="zh-Hant-TW">49–72 個月</span><span lang="en">49–72 mo</span></td><td class="num">26.0%</td><td class="num">12.9%</td><td class="num">634</td></tr></tbody></table>
+    </details>
+  </figure>
+</section>
+
+<section data-role="evidence">
+  <h2><span lang="zh-Hant-TW">光纖客戶占月約流失月費的 83.1%</span><span lang="en">Fiber customers are 83.1% of month-to-month lost charges</span></h2>
+  <p><span lang="zh-Hant-TW">月約光纖客戶 2,128 位，流失率 54.6%，平均月費 US$87.02，都高於 DSL（32.2%）和無網路服務（18.9%）的客戶。其中入網 12 個月內的 916 位流失率 70.2%，每 100 位流失 70 位，試行時最先發送優惠。</span><span lang="en">The 2,128 month-to-month fiber customers churned at 54.6% and pay US$87.02 a month on average, both above DSL (32.2%) and no-internet customers (18.9%). The 916 of them with 12 months of tenure or less churned at 70.2%, 70 in every 100, so they get the offer first.</span></p>
+  <figure class="chart" data-chart="bar-h">
+    <figcaption><span lang="zh-Hant-TW">月約流失的月費八成以上來自光纖客戶</span><span lang="en">Most month-to-month lost charges come from fiber customers</span>
+      <span class="unit" lang="zh-Hant-TW">單位：占月約流失月費的 %；資料期間：上個月</span><span class="unit" lang="en">Unit: % of month-to-month lost monthly charges; period: last month</span></figcaption>
+    <svg viewBox="0 0 440 138" role="img">
+      <title lang="zh-Hant-TW">月約客戶流失月費依網路服務的占比</title><title lang="en">Share of month-to-month lost monthly charges by internet service</title>
+      <desc lang="zh-Hant-TW">月約流失月費中，光纖客戶占 83.1%，DSL 占 15.2%，無網路服務占 1.7%。</desc><desc lang="en">Of month-to-month lost monthly charges, fiber customers account for 83.1%, DSL for 15.2% and no-internet customers for 1.7%.</desc>
+      <line class="axis" x1="120" y1="10" x2="120" y2="130"/>
+      <text class="label" x="112" y="33" text-anchor="end" lang="zh-Hant-TW">光纖</text><text class="label" x="112" y="33" text-anchor="end" lang="en">Fiber optic</text>
+      <rect class="s-key" x="120" y="18" width="283" height="22"/>
+      <text class="label-key" x="409" y="34">83.1</text>
+      <text class="label" x="112" y="73" text-anchor="end">DSL</text>
+      <rect class="s-base" x="120" y="58" width="52" height="22"/>
+      <text class="label" x="178" y="74">15.2</text>
+      <text class="label" x="112" y="113" text-anchor="end" lang="zh-Hant-TW">無網路</text><text class="label" x="112" y="113" text-anchor="end" lang="en">No internet</text>
+      <rect class="s-base" x="120" y="98" width="6" height="22"/>
+      <text class="label" x="132" y="114">1.7</text>
+    </svg>
+    <details class="chart-data"><summary><span lang="zh-Hant-TW">圖表資料</span><span lang="en">Chart data</span></summary>
+      <table><thead><tr><th><span lang="zh-Hant-TW">網路服務</span><span lang="en">Internet service</span></th><th class="num"><span lang="zh-Hant-TW">月約客戶數</span><span lang="en">Customers</span></th><th class="num"><span lang="zh-Hant-TW">流失率</span><span lang="en">Churn rate</span></th><th class="num"><span lang="zh-Hant-TW">平均月費</span><span lang="en">Average monthly charge</span></th><th class="num"><span lang="zh-Hant-TW">流失月費占比</span><span lang="en">Share of lost charges</span></th></tr></thead><tbody><tr><td><span lang="zh-Hant-TW">光纖</span><span lang="en">Fiber optic</span></td><td class="num">2,128</td><td class="num">54.6%</td><td class="num">US$87.02</td><td class="num">83.1%</td></tr><tr><td>DSL</td><td class="num">1,223</td><td class="num">32.2%</td><td class="num">US$50.22</td><td class="num">15.2%</td></tr><tr><td><span lang="zh-Hant-TW">無網路</span><span lang="en">No internet</span></td><td class="num">524</td><td class="num">18.9%</td><td class="num">US$20.41</td><td class="num">1.7%</td></tr></tbody></table>
+    </details>
+  </figure>
+</section>
+
+<section data-role="evidence">
+  <h2><span lang="zh-Hant-TW">折扣 10% 時，合約效果達落差的 28.3% 就回本</span><span lang="en">At a 10% discount the offer pays at 28.3% of the gap</span></h2>
+  <p><span lang="zh-Hant-TW">光纖客戶中，月約流失率 54.6%、一年約 19.3%，落差 35.3 個百分點。以折扣 10% 試算，只要轉一年約真正降低的流失達到這個落差的 28.3%，留住的月費就超過折扣成本。試行的對照組就是用來量出這個比例。</span><span lang="en">Among fiber customers, month-to-month churn is 54.6% and one-year churn 19.3%, a gap of 35.3 percentage points. At a 10% discount, the monthly charges kept exceed the discount cost if moving to a one-year contract closes at least 28.3% of that gap. The pilot's control group is there to measure that share.</span></p>
 </section>
 
 <section data-role="risks">
-  <h2><span lang="zh-Hant-TW">轉約者可能本來就不打算走</span><span lang="en">Customers who switch may have stayed anyway</span></h2>
+  <h2><span lang="zh-Hant-TW">落差可能大半來自客戶自選，而非合約</span><span lang="en">Much of the gap may come from who chooses contracts</span></h2>
   <ul>
-    <li><span lang="zh-Hant-TW">自我選擇：選一年約的客戶原本就比較想留下。同年資比較只排除了年資的影響，排除不了客戶的意願，所以上面的差距是相關，不是轉約造成的效果。只看第一年月費，折扣給幾成，轉約者裡原本會流失的人就至少要占幾成，才不會虧。</span><span lang="en">Self-selection: customers who choose one-year contracts already wanted to stay. Comparing at the same tenure removes tenure, not intent, so the gap is an association, not the effect of switching. On first-year charges alone, the offer only breaks even if the share of takers who would otherwise have left is at least the discount rate.</span></li>
-    <li><span lang="zh-Hant-TW">另一種解釋：光纖一年約客戶流失率仍有 19.3%，高於 DSL 一年約的 9.3%。光纖可能有價格或品質問題，綁約不一定解決得了。</span><span lang="en">Alternative explanation: fiber customers on one-year contracts still churn at 19.3%, above 9.3% for DSL. Fiber may have a price or quality problem that a contract will not fix.</span></li>
-    <li><span lang="zh-Hant-TW">資料限制：只有一期快照。單月 42.7% 的月約流失率偏高，流失的計算期間需向資料提供單位確認；可偵測差異是假設試辦期流失率與上月相近而估算。</span><span lang="en">Data limits: this is a single snapshot. A 42.7% monthly churn rate is high, so the churn window should be confirmed with the data owner; the detectable difference assumes pilot-period churn resembles last month.</span></li>
+    <li><span lang="zh-Hant-TW">最壞情況下，折扣只送給原本就不會走的客戶，每 100 位轉約者每月少收 US$870。所以試行要比「發優惠組」與「對照組」的整組流失率，不能只看轉約的人。</span><span lang="en">In the worst case the discount only goes to customers who would have stayed anyway, costing US$870 a month per 100 converts. The pilot must therefore compare the whole offer group with the control group, not just the customers who switch.</span></li>
+    <li><span lang="zh-Hant-TW">另一種解釋：光纖客戶流失高，可能是網速、價格或服務品質的問題，折扣只能暫時留人；試行期間應同步查看光纖客訴與退租原因。</span><span lang="en">An alternative explanation: fiber churn may reflect speed, price or service quality, which a discount only delays. During the pilot we should also review fiber complaints and cancellation reasons.</span></li>
+    <li><span lang="zh-Hant-TW">資料只有一個月的快照、沒有日期，季節與競品活動的影響無法排除；試算裡的 10% 折扣是暫定值，要換成行銷部實際訂的折扣。</span><span lang="en">The data is a single-month snapshot with no dates, so seasonality and competitor activity cannot be ruled out. The 10% discount in the estimates is a placeholder until marketing sets the actual offer.</span></li>
   </ul>
 </section>
 
 <section data-role="actions">
-  <h2><span lang="zh-Hant-TW">核准後 3 個月內拿到試辦結果</span><span lang="en">Pilot results within 3 months of approval</span></h2>
+  <h2><span lang="zh-Hant-TW">核准後的下一步</span><span lang="en">Next steps after approval</span></h2>
   <ol>
-    <li><span lang="zh-Hant-TW">訂定折扣幅度與優惠條件 <span class="who">行銷部會同財務部，2027 年 1 月 15 日前</span></span><span lang="en">Set the discount and offer terms <span class="who">Marketing with Finance, by Jan 15, 2027</span></span></li>
-    <li><span lang="zh-Hant-TW">把 966 位光纖月約客戶隨機分兩組並發送優惠 <span class="who">資料分析組，1 月 22 日前</span></span><span lang="en">Randomize the 966 fiber month-to-month customers and send the offer <span class="who">Analytics, by Jan 22</span></span></li>
-    <li><span lang="zh-Hant-TW">每月比較兩組的流失率與轉約率，提出是否擴大到全部月約客戶的建議 <span class="who">資料分析組，2027 年 4 月 30 日前</span></span><span lang="en">Compare churn and take-up in both groups monthly and recommend whether to extend to all month-to-month customers <span class="who">Analytics, by Apr 30, 2027</span></span></li>
+    <li><span lang="zh-Hant-TW">訂定折扣幅度與一年約條款，並把 2,128 位客戶隨機分成兩組，各 1,064 位 <span class="who">行銷部，2027 年 1 月 22 日前</span></span><span lang="en">Set the discount and contract terms, and randomly split the 2,128 customers into two groups of 1,064 <span class="who">Marketing, by Jan 22, 2027</span></span></li>
+    <li><span lang="zh-Hant-TW">對優惠組發送轉約優惠，入網 12 個月內的客戶先發 <span class="who">客戶經營組，2027 年 1 月 29 日起</span></span><span lang="en">Send the offer to the offer group, customers with 12 months of tenure or less first <span class="who">Customer management, from Jan 29, 2027</span></span></li>
+    <li><span lang="zh-Hant-TW">每兩週比較兩組流失率，8 週後提出是否全面推出的建議 <span class="who">資料分析組，2027 年 3 月 26 日前</span></span><span lang="en">Compare churn in the two groups every two weeks and recommend for or against a full rollout after 8 weeks <span class="who">Analytics, by Mar 26, 2027</span></span></li>
   </ol>
 </section>
 
 <footer class="notes">
-  <p><span lang="zh-Hant-TW">資料來源：Telco-Customer-Churn.csv（7,043 位客戶，每位一列，客戶編號不重複，無重複列）</span><span lang="en">Source: Telco-Customer-Churn.csv (7,043 customers, one row each, unique customer IDs, no duplicate rows)</span></p>
-  <p><span lang="zh-Hant-TW">資料期間：單一快照，Churn 為上個月是否流失（檔案未註明月份）</span><span lang="en">Period: single snapshot; Churn marks whether the customer left last month (month not stated in the file)</span></p>
-  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 26 日</span><span lang="en">Generated: Dec 26, 2026</span></p>
-  <p><span lang="zh-Hant-TW">口徑說明：流失率＝上月流失客戶數÷該群客戶數；流失月費＝流失客戶的 MonthlyCharges 合計（美元）；仍在網＝Churn 為 No；年資＝tenure（月）。可偵測差異以每組 483 位、流失率 54.6%、雙尾顯著水準 5%、檢定力 80% 估算。TotalCharges 有 11 筆空白（皆為年資 0 個月），本分析未使用此欄。</span><span lang="en">Definitions: churn rate = customers who left last month ÷ customers in the group; lost charges = sum of churned customers' MonthlyCharges (US$); active = Churn is No; tenure in months. The detectable difference uses 483 per group, 54.6% churn, two-sided 5% significance and 80% power. TotalCharges has 11 blanks (all tenure 0) and is not used.</span></p>
+  <p><span lang="zh-Hant-TW">資料來源：Telco-Customer-Churn.csv，7,043 位客戶</span><span lang="en">Source: Telco-Customer-Churn.csv, 7,043 customers</span></p>
+  <p><span lang="zh-Hant-TW">資料期間：上個月（檔案未附日期；Churn = Yes 代表上個月流失）</span><span lang="en">Period: last month (the file has no dates; Churn = Yes means the customer left last month)</span></p>
+  <p><span lang="zh-Hant-TW">產出日期：2026 年 12 月 27 日</span><span lang="en">Generated: Dec 27, 2026</span></p>
+  <p><span lang="zh-Hant-TW">口徑說明：流失率＝該組 Churn = Yes 人數除以該組人數；流失月費＝流失客戶 MonthlyCharges 加總（美元／月）；淨效果以一個月計，未計入之後各月；可測出的差異以顯著水準 5%、檢定力 80%、每組 1,064 位計算。另有 11 位新客的 TotalCharges 空白，本文未使用該欄。</span><span lang="en">Definitions: churn rate = customers with Churn = Yes divided by customers in the group; lost monthly charges = sum of MonthlyCharges of churned customers (US$ per month); net effect covers one month only; the detectable difference assumes 5% significance, 80% power and 1,064 customers per group. TotalCharges is blank for 11 new customers and is not used.</span></p>
 </footer>
 </main>
 </body>

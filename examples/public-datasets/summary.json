@@ -8,8 +8,8 @@
    "bare": {
     "runs": [
      {
-      "pass": 17,
-      "applicable": 37,
+      "pass": 20,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -32,12 +32,12 @@
        "G3",
        "D2"
       ],
-      "visible_pass": 17,
-      "visible_applicable": 31
+      "visible_pass": 20,
+      "visible_applicable": 34
      },
      {
-      "pass": 16,
-      "applicable": 37,
+      "pass": 19,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -60,32 +60,32 @@
        "G2",
        "G3"
       ],
-      "visible_pass": 15,
-      "visible_applicable": 31
+      "visible_pass": 18,
+      "visible_applicable": 34
      }
     ],
     "differ": 6,
-    "total": 41
+    "total": 46
    },
    "spec": {
     "runs": [
      {
-      "pass": 38,
-      "applicable": 38,
+      "pass": 42,
+      "applicable": 42,
       "fails": [],
-      "visible_pass": 28,
-      "visible_applicable": 28
+      "visible_pass": 32,
+      "visible_applicable": 32
      },
      {
-      "pass": 38,
-      "applicable": 38,
+      "pass": 42,
+      "applicable": 42,
       "fails": [],
-      "visible_pass": 28,
-      "visible_applicable": 28
+      "visible_pass": 32,
+      "visible_applicable": 32
      }
     ],
-    "differ": 1,
-    "total": 41
+    "differ": 2,
+    "total": 46
    }
   }
  },
@@ -98,8 +98,8 @@
    "bare": {
     "runs": [
      {
-      "pass": 13,
-      "applicable": 37,
+      "pass": 16,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -126,12 +126,12 @@
        "G3",
        "D2"
       ],
-      "visible_pass": 13,
-      "visible_applicable": 31
+      "visible_pass": 16,
+      "visible_applicable": 34
      },
      {
-      "pass": 16,
-      "applicable": 37,
+      "pass": 19,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -155,32 +155,32 @@
        "G3",
        "D2"
       ],
-      "visible_pass": 16,
-      "visible_applicable": 31
+      "visible_pass": 19,
+      "visible_applicable": 34
      }
     ],
     "differ": 7,
-    "total": 41
+    "total": 46
    },
    "spec": {
     "runs": [
      {
-      "pass": 41,
-      "applicable": 41,
+      "pass": 46,
+      "applicable": 46,
       "fails": [],
-      "visible_pass": 31,
-      "visible_applicable": 31
+      "visible_pass": 36,
+      "visible_applicable": 36
      },
      {
-      "pass": 41,
-      "applicable": 41,
+      "pass": 46,
+      "applicable": 46,
       "fails": [],
-      "visible_pass": 31,
-      "visible_applicable": 31
+      "visible_pass": 36,
+      "visible_applicable": 36
      }
     ],
     "differ": 0,
-    "total": 41
+    "total": 46
    }
   }
  },
@@ -193,8 +193,8 @@
    "bare": {
     "runs": [
      {
-      "pass": 18,
-      "applicable": 37,
+      "pass": 21,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -216,12 +216,12 @@
        "G3",
        "D2"
       ],
-      "visible_pass": 18,
-      "visible_applicable": 31
+      "visible_pass": 21,
+      "visible_applicable": 34
      },
      {
-      "pass": 18,
-      "applicable": 37,
+      "pass": 21,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -243,32 +243,32 @@
        "G2",
        "G3"
       ],
-      "visible_pass": 17,
-      "visible_applicable": 31
+      "visible_pass": 20,
+      "visible_applicable": 34
      }
     ],
     "differ": 5,
-    "total": 41
+    "total": 46
    },
    "spec": {
     "runs": [
      {
-      "pass": 38,
-      "applicable": 38,
+      "pass": 42,
+      "applicable": 42,
       "fails": [],
-      "visible_pass": 28,
-      "visible_applicable": 28
+      "visible_pass": 32,
+      "visible_applicable": 32
      },
      {
-      "pass": 38,
-      "applicable": 38,
+      "pass": 42,
+      "applicable": 42,
       "fails": [],
-      "visible_pass": 28,
-      "visible_applicable": 28
+      "visible_pass": 32,
+      "visible_applicable": 32
      }
     ],
-    "differ": 1,
-    "total": 41
+    "differ": 2,
+    "total": 46
    }
   }
  },
@@ -281,8 +281,8 @@
    "bare": {
     "runs": [
      {
-      "pass": 16,
-      "applicable": 37,
+      "pass": 19,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -306,12 +306,12 @@
        "G3",
        "D2"
       ],
-      "visible_pass": 16,
-      "visible_applicable": 31
+      "visible_pass": 19,
+      "visible_applicable": 34
      },
      {
-      "pass": 16,
-      "applicable": 37,
+      "pass": 19,
+      "applicable": 40,
       "fails": [
        "M2",
        "M3",
@@ -335,32 +335,32 @@
        "G3",
        "D2"
       ],
-      "visible_pass": 16,
-      "visible_applicable": 31
+      "visible_pass": 19,
+      "visible_applicable": 34
      }
     ],
     "differ": 4,
-    "total": 41
+    "total": 46
    },
    "spec": {
     "runs": [
      {
-      "pass": 41,
-      "applicable": 41,
+      "pass": 45,
+      "applicable": 45,
       "fails": [],
-      "visible_pass": 31,
-      "visible_applicable": 31
+      "visible_pass": 35,
+      "visible_applicable": 35
      },
      {
-      "pass": 41,
-      "applicable": 41,
+      "pass": 45,
+      "applicable": 45,
       "fails": [],
-      "visible_pass": 31,
-      "visible_applicable": 31
+      "visible_pass": 35,
+      "visible_applicable": 35
      }
     ],
-    "differ": 2,
-    "total": 41
+    "differ": 1,
+    "total": 46
    }
   }
  }

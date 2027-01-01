@@ -289,6 +289,46 @@
       "cmp": "status"
     },
     {
+      "id": "G6",
+      "name": "直接標籤、不用圖例",
+      "status": "pass",
+      "observed": "沒有圖例",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "G7",
+      "name": "圖的文字說明與資料表",
+      "status": "na",
+      "observed": "沒有圖",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "G8",
+      "name": "折線、堆疊最多 4 個系列",
+      "status": "pass",
+      "observed": "都在 4 個以內",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "G9",
+      "name": "一兩個數字不畫圖",
+      "status": "pass",
+      "observed": "沒有",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
+      "id": "U1",
+      "name": "情境記號",
+      "status": "na",
+      "observed": "沒有比較情境",
+      "detail": "",
+      "cmp": "status"
+    },
+    {
       "id": "B1",
       "name": "雙語成對、沒有漏翻",
       "status": "na",

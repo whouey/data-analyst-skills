@@ -117,8 +117,28 @@ st = run(Path(f.name))["H1"]["status"]
 print(("ok  " if st == "fail" else "BAD ") + "英文 h1 是主題句應不通過 H1", st)
 ok &= st == "fail"
 
+# 視覺化規則：G6–G9、U1
+viz = {
+    "圖少了 desc 應不通過 G7": ("<desc>年增率從", "<x-desc>年增率從", "G7", "fail"),
+    "圖少了資料表應不通過 G7": ('<details class="chart-data">', '<details class="other">', "G7", "fail"),
+    "有圖例應提醒 G6": ('<line class="axis" x1="120" y1="20"', '<g class="legend"><text x="0" y="0">新客</text></g><line class="axis" x1="120" y1="20"', "G6", "warn"),
+    "折線 5 條應不通過 G8": ('data-chart="bar">', 'data-chart="line">' + "".join(f'<svg><polyline class="line" points="0,{i} 1,{i}"/></svg>' for i in range(5)), "G8", "fail"),
+    "長條只有 2 根應提醒 G9": ('<rect class="s-base" x="70" y="119" width="56" height="61"/>\n      <rect class="s-base" x="160" y="106" width="56" height="74"/>\n', "", "G9", "warn"),
+    "計畫用實心應不通過 U1": ('<rect class="s-key" x="340"', '<rect class="s-key" data-scenario="plan" x="340"', "U1", "fail"),
+    "計畫用空心外框應通過 U1": ('<rect class="s-key" x="340"', '<rect class="sc-plan" data-scenario="plan" x="340"', "U1", "pass"),
+    "預測用斜線應通過 U1": ('<rect class="s-key" x="340"', '<rect class="sc-forecast" data-scenario="forecast" x="340"', "U1", "pass"),
+    "圖說提到預算卻沒標情境應提醒 U1": ("年增率連續 4 季上升", "年增率連續 4 季高於預算", "U1", "warn"),
+}
+for name, (old, new, cid, want) in viz.items():
+    assert old in tpl, name
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+        f.write(tpl.replace(old, new, 1))
+    st = run(Path(f.name))[cid]["status"]
+    print(("ok  " if st == want else "BAD ") + name, st)
+    ok &= st == want
+
 # 單一語言的英文報表：從雙語範本拿掉中文，應全過
-h = re.sub(r'<(span|text|meta)[^>]*lang="zh-Hant-TW"[^>]*?(/>|>.*?</\1>)', "", bi)
+h = re.sub(r'<(span|text|meta|title|desc)[^>]*lang="zh-Hant-TW"[^>]*?(/>|>.*?</\1>)', "", bi)
 h = h.replace('lang="zh-Hant-TW" data-doc', 'lang="en-US" data-doc').replace('data-preset="zh-TW" data-langs="zh-TW en-US"', 'data-preset="en-US"')
 h = re.sub(r"<title>.*?</title>", "<title>Q3 online revenue NT$186M, up 12.4% YoY, nearly 70% from new customers</title>", h)
 with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:

@@ -19,7 +19,7 @@ This pack gives the agent a fixed document structure, a design spec with a templ
 | `skills/data-analyst/reference/presets/zh-TW.*`, `en-US.*` | Language presets for the two halves of each report: Taiwan wording, punctuation and 萬/億 units; English K/M/B units and dates |
 | `skills/data-analyst/reference/analysis-rules.md` | Data checks, fact types, chart choice and 22 content rules |
 | `skills/data-analyst/templates/` | One-pager and decision-memo templates with design tokens; `bilingual-dark/` shows both options, `options/` holds their CSS and switch buttons |
-| `skills/data-analyst/scripts/check_appearance.py` | Checker: up to 41 checks, standard library only, deterministic; for bilingual or dark reports it runs every rule for each language and theme and checks that the languages pair up with the same numbers; `compare` mode diffs two runs |
+| `skills/data-analyst/scripts/check_appearance.py` | Checker: up to 46 checks, standard library only, deterministic; for bilingual or dark reports it runs every rule for each language and theme and checks that the languages pair up with the same numbers; `compare` mode diffs two runs |
 | `evals/` | Trap datasets (Simpson's paradox, duplicate rows, partial period), answer keys and a scorer |
 | `examples/` | Raw agent outputs with and without the skill, checker reports, blind-judge verdicts |
 | `site/` | Static before/after showcase built from `examples/public-datasets` |
@@ -45,16 +45,16 @@ The pack is designed to sit next to Anthropic's official data plugin ([knowledge
 
 All runs below used the same Claude model through Claude Code subagents, each in a clean folder with the same prompt and data. "With skill" runs also had the `skills/data-analyst` folder.
 
-**Four public datasets** (`examples/public-datasets`, 2 runs per arm, spec v0.2):
+**Four public datasets** (`examples/public-datasets`, 2 runs per arm, spec v0.2, with-skill runs redone 2026-12-27 after the chart rules G6–G9 and U1 were added):
 
 | Scenario | Document | Without skill: checks passed | With skill | Checks that differ between the 2 runs (without / with) |
 |---|---|---|---|---|
-| Telco churn (IBM) | Decision memo | 55%, 48% | 100%, 100% | 6 / 1 |
-| Online Retail II (UCI) | One-pager for a CEO | 42%, 52% | 100%, 100% | 7 / 0 |
-| Bike Sharing (UCI) | Decision memo | 58%, 55% | 100%, 100% | 5 / 1 |
-| Taiwan tourism (data.gov.tw) | One-pager | 52%, 52% | 100%, 100% | 4 / 2 |
+| Telco churn (IBM) | Decision memo | 59%, 53% | 100%, 100% | 6 / 2 |
+| Online Retail II (UCI) | One-pager for a CEO | 47%, 56% | 100%, 100% | 7 / 0 |
+| Bike Sharing (UCI) | Decision memo | 62%, 59% | 100%, 100% | 5 / 2 |
+| Taiwan tourism (data.gov.tw) | One-pager | 56%, 56% | 100%, 100% | 4 / 1 |
 
-These with-skill runs had both options on (an earlier draft of v0.2 made them the default; with the current skill an agent adds them only when asked). All 8 pass all 38–41 checks in Chinese and English, light and dark. The percentages leave out 10 checks the task didn't ask for and an agent without the skill can't know about: 5 that test the spec's own markup, and the 5 bilingual and dark-theme checks. The remaining differences between with-skill runs are choices that both pass, such as whether to include a table.
+For these with-skill runs the prompt also asked for the Chinese/English switch and the dark theme, so the examples show both options; without such a request the skill makes a single-language, light report. All 8 pass all 42–46 checks that apply in Chinese and English, light and dark. The percentages leave out 10 checks the task didn't ask for and an agent without the skill can't know about: 5 that test the spec's own markup, and the 5 bilingual and dark-theme checks. The remaining differences between with-skill runs are choices that both pass, such as whether to include a table.
 
 **Five synthetic topics** (`examples/appearance-before-after`, 3 runs per arm, 30 runs, run with spec v0 before the bilingual and dark-theme rules): with the skill 15 of 15 outputs passed every check with 0 differences between runs; without it 44–58% of checks passed, with 6–11 differences. A blind judge preferred the skill's output in 12 of 15 pairs; the one topic it lost (an employee survey) led to two spec changes; after them the average scores were close (7.7 vs 7.3) but the skill won only 1 of 3 pairs.
 
@@ -65,7 +65,7 @@ These with-skill runs had both options on (an earlier draft of v0.2 made them th
 - The spec and the checker were written by the same author, so the "with skill" arm effectively had the answer key. The results show the spec can be followed reliably, not that it is the best-looking design.
 - The blind judge was the same model as the one being tested, and the shared template makes skill outputs easy to recognise. No human has rated the aesthetics yet, and there are no screenshots in this repo.
 - Only one model was tested. Smaller models may behave differently.
-- The spec controls appearance, not analysis. Two runs with the skill can still report different numbers (Online Retail II: 2.7% vs 2.9% growth).
+- The spec controls appearance, not analysis. Two runs with the skill can still report different numbers (Online Retail II: 3.0% vs 2.7% growth).
 - The checker can tell that the two languages pair up and carry the same numbers, but not whether the English reads well or says the same thing. No one has rendered the pages in a browser for this repo, so the dark theme has been checked by its colour values and contrast ratios, not by eye.
 - The content rules (N, C, I, W, A) are not machine-checked yet; the planned `profile.py`, `facts.py`, `render.py` and `lint.py` don't exist yet.
 - The comparison against the official data plugin, and the plugin plus this pack, hasn't been run.
@@ -82,5 +82,7 @@ These with-skill runs had both options on (an earlier draft of v0.2 made them th
 - Code, templates, evals, examples and the site: [MIT](LICENSE).
 - Rule documents in `skills/data-analyst/reference/`: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt), because some rules adapt the International Business Communication Standards (IBCS®).
 - Bundled datasets keep their own licences; see [NOTICE.md](NOTICE.md).
+
+The rules draw on IBCS, the ONS Service Manual, the Royal Statistical Society and the authors listed in [CREDITS.md](CREDITS.md).
 
 Contributions, especially new trap cases, are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).

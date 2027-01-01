@@ -60,9 +60,18 @@ svg .s-base-2 { fill: var(--series-2); stroke: var(--series-2); }
 svg .s-key { fill: var(--accent); stroke: var(--accent); }
 svg .s-good { fill: var(--good); } svg .s-bad { fill: var(--bad); }
 svg .s-up { fill: var(--up); } svg .s-down { fill: var(--down); }
+/* 情境記號（IBCS）：實際＝實心、去年＝淺實心、計畫＝空心外框、預測＝斜線 */
+svg .sc-prior { fill: var(--series-2); stroke: var(--series-2); }
+svg .sc-plan { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+svg .sc-forecast { fill: url(#sc-hatch); stroke: var(--series); stroke-width: 1; }
+svg .sc-hatch-bg { fill: var(--bg); }
+svg .sc-hatch-line { stroke: var(--series); stroke-width: 2; }
 svg .line { fill: none; stroke-width: 2; }
 svg .line-key { fill: none; stroke-width: 3; }
 .table-wrap { overflow-x: auto; }
+details.chart-data { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--ink-2); }
+details.chart-data summary { cursor: pointer; }
+details.chart-data table { margin-top: var(--sp-2); font-size: var(--fs-small); }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
 th { font-size: var(--fs-small); color: var(--ink-2); font-weight: 700; text-align: left; border-bottom: 2px solid var(--ink); padding: var(--sp-2); }
 td { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
@@ -90,6 +99,9 @@ footer.notes p { margin: 0; }
 </head>
 <body>
 <main class="page">
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <pattern id="sc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sc-hatch-bg" width="6" height="6"/><line class="sc-hatch-line" x1="0" y1="0" x2="0" y2="6"/></pattern>
+</defs></svg>
 <!-- 範本：只換文字、數字和 SVG 的資料，不改 CSS 與結構。範例內容是虛構的電商資料，註解可刪。 -->
 <h1>建議把免運門檻從 990 元調高到 1,200 元</h1>
 <p class="lede">試算每月運費補貼可省 420 萬元，訂單數預估減少 2.1%，扣除流失後每月淨增約 180 萬元毛利。</p>
@@ -122,7 +134,9 @@ footer.notes p { margin: 0; }
   <figure class="chart" data-chart="bar-h">
     <figcaption>調高門檻只影響 14.3% 的訂單
       <span class="unit">單位：%；訂單金額分布，資料期間：2026/07–2026/09</span></figcaption>
-    <svg viewBox="0 0 440 190" role="img" aria-label="各訂單金額區間的訂單占比">
+    <svg viewBox="0 0 440 190" role="img">
+      <title>各訂單金額區間的訂單占比</title>
+      <desc>990 到 1,199 元的訂單占 14.3%，是 4 個區間裡最少的；990 元以下占 41.2%。</desc>
       <line class="axis" x1="120" y1="10" x2="120" y2="180"/>
       <text class="label" x="112" y="33" text-anchor="end">990 元以下</text>
       <rect class="s-base" x="120" y="18" width="250" height="22"/>
@@ -137,6 +151,9 @@ footer.notes p { margin: 0; }
       <rect class="s-base" x="120" y="138" width="157" height="22"/>
       <text class="label" x="283" y="154">25.9</text>
     </svg>
+    <details class="chart-data"><summary>圖表資料</summary>
+      <table><thead><tr><th>訂單金額</th><th class="num">訂單占比</th></tr></thead><tbody><tr><td>990 元以下</td><td class="num">41.2%</td></tr><tr><td>990–1,199 元</td><td class="num">14.3%</td></tr><tr><td>1,200–1,499 元</td><td class="num">18.6%</td></tr><tr><td>1,500 元以上</td><td class="num">25.9%</td></tr></tbody></table>
+    </details>
   </figure>
 </section>
 

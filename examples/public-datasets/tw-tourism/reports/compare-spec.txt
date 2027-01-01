@@ -1,13 +1,13 @@
-2 份檔案，41 項檢查中 2 項不一致
+2 份檔案，46 項檢查中 1 項不一致
   = M1  lang 屬性：✓ zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US ｜ ✓ zh-TW·淺：zh-Hant-TW｜en-US·淺：en-US
   = M2  viewport 與 title＝h1：✓ viewport=有，title＝h1 ｜ ✓ viewport=有，title＝h1
   = M3  html 參數：✓ 齊全 ｜ ✓ 齊全
   = M4  單檔、無外部資源：✓ 無 ｜ ✓ 無
-  = M6  讀者職稱與 data-reader：✓ zh-TW·淺：國內旅遊組組長 → manager｜en-US·淺：Director, Domestic Tourism Division → manager ｜ ✓ zh-TW·淺：觀光署國內旅遊組組長 → manager｜en-US·淺：Director, Domestic Tourism Division → manager
+  = M6  讀者職稱與 data-reader：✓ zh-TW·淺：國內旅遊組組長 → manager｜en-US·淺：Director, Domestic Tourism Division → manager ｜ ✓ zh-TW·淺：交通部觀光署國內旅遊組組長 → manager｜en-US·淺：Head of the Domestic Tourism Division, Tourism Administration → manager
   = M5  頁尾 notes 四項：✓ zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions ｜ ✓ zh-TW·淺：footer.notes：資料來源、資料期間、產出日期、口徑｜en-US·淺：footer.notes：Source、Period、Generated、Definitions
-  ≠ L1  區塊順序：✓ kpis → charts → caveats → actions ｜ ✓ kpis → charts → table → caveats → actions
-  = L2  數量上限：✓ KPI 4、圖 2、表 0（0 列）、行動 3 ｜ ✓ KPI 4、圖 2、表 1（8 列）、行動 3
-  = L3  正文字數：✓ zh-TW·淺：457 字（上限 600）｜en-US·淺：297 字（上限 380） ｜ ✓ zh-TW·淺：478 字（上限 600）｜en-US·淺：329 字（上限 380）
+  = L1  區塊順序：✓ kpis → charts → table → caveats → actions ｜ ✓ kpis → charts → table → caveats → actions
+  = L2  數量上限：✓ KPI 4、圖 2、表 1（4 列）、行動 2 ｜ ✓ KPI 4、圖 2、表 1（8 列）、行動 3
+  = L3  正文字數：✓ zh-TW·淺：458 字（上限 600）｜en-US·淺：299 字（上限 380） ｜ ✓ zh-TW·淺：429 字（上限 600）｜en-US·淺：267 字（上限 380）
   = Y1  字體堆疊：✓ "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif ｜ ✓ "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif
   = Y2  正文行高：✓ 1.75 ｜ ✓ 1.75
   = Y3  字級只用 6 級：✓ 6 種字級 ｜ ✓ 6 種字級
@@ -16,9 +16,9 @@
   = P1  顏色都在調色盤：✓ 規範外 0 色 ｜ ✓ 規範外 0 色
   = P2  唯一強調色：✓ zh-TW·淺：主色 #1F4E79｜zh-TW·深：主色 #7DB3E8 ｜ ✓ zh-TW·淺：主色 #1F4E79｜zh-TW·深：主色 #7DB3E8
   = P3  增減色：✓ zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62 ｜ ✓ zh-TW·淺：好 #277230、壞 #C8102E、漲 #C8102E、跌 #277230｜zh-TW·深：好 #5CBF62、壞 #FF7373、漲 #FF7373、跌 #5CBF62
-  = P4  依好壞上色：✓ 增減值 8 個，未宣告極性 0、上色不符 0 ｜ ✓ 增減值 24 個，未宣告極性 0、上色不符 0
-  ≠ F1  金額單位：✓ zh-TW·淺：億＋萬｜en-US·淺：K/M/B ｜ ✓ zh-TW·淺：億＋萬｜en-US·淺：K/M/B＋million/billion
-  = F2  百分比一位小數：✓ zh-TW·淺：1 位小數 8 個｜en-US·淺：1 位小數 7 個 ｜ ✓ zh-TW·淺：1 位小數 30 個｜en-US·淺：1 位小數 29 個
+  = P4  依好壞上色：✓ 增減值 16 個，未宣告極性 0、上色不符 0 ｜ ✓ 增減值 16 個，未宣告極性 0、上色不符 0
+  ≠ F1  金額單位：✓ zh-TW·淺：億＋萬｜en-US·淺：K/M/B＋million/billion ｜ ✓ zh-TW·淺：億＋萬｜en-US·淺：K/M/B
+  = F2  百分比一位小數：✓ zh-TW·淺：1 位小數 25 個｜en-US·淺：1 位小數 26 個 ｜ ✓ zh-TW·淺：1 位小數 33 個｜en-US·淺：1 位小數 34 個
   = F3  千分位：✓ 缺千分位 0 處 ｜ ✓ 缺千分位 0 處
   = F4  KPI 增減符號：✓ ▲▼ ｜ ✓ ▲▼
   = F5  年份格式：✓ zh-TW·淺：西元｜en-US·淺：（無年份） ｜ ✓ zh-TW·淺：西元｜en-US·淺：（無年份）
@@ -33,10 +33,15 @@
   = K1  KPI 數量：✓ 4 張 ｜ ✓ 4 張
   = K2  KPI 有比較基準：✓ 4/4 ｜ ✓ 4/4
   = G1  內嵌 SVG 圖：✓ SVG ｜ ✓ SVG
-  = G2  figure＋圖說含單位：✓ 2/2 ｜ ✓ 2/2
+  = G2  figure＋圖說含單位：✓ 2/3 ｜ ✓ 2/3
   = G3  每圖最多一個強調色：✓ 最多 1 個 ｜ ✓ 最多 1 個
-  = B1  雙語成對、沒有漏翻：✓ 56 組成對、單邊 0、語言錯置 0、未翻譯文字 0 ｜ ✓ 75 組成對、單邊 0、語言錯置 0、未翻譯文字 0
-  = B2  兩種語言的數字一致：✓ 56/56 組數字相同 ｜ ✓ 75/75 組數字相同
+  = G6  直接標籤、不用圖例：✓ 沒有圖例 ｜ ✓ 沒有圖例
+  = G7  圖的文字說明與資料表：✓ 2/2 張齊全 ｜ ✓ 2/2 張齊全
+  = G8  折線、堆疊最多 4 個系列：✓ 都在 4 個以內 ｜ ✓ 都在 4 個以內
+  = G9  一兩個數字不畫圖：✓ 沒有 ｜ ✓ 沒有
+  = U1  情境記號：– 沒有比較情境 ｜ – 沒有比較情境
+  = B1  雙語成對、沒有漏翻：✓ 99 組成對、單邊 0、語言錯置 0、未翻譯文字 0 ｜ ✓ 116 組成對、單邊 0、語言錯置 0、未翻譯文字 0
+  = B2  兩種語言的數字一致：✓ 99/99 組數字相同 ｜ ✓ 116/116 組數字相同
   = B3  語言切換：✓ 齊全 ｜ ✓ 齊全
   = D1  深色主題 token：✓ 齊全 ｜ ✓ 齊全
   = D2  文字對比度 ≥ 4.5：✓ 最低 4.53（淺 muted/accent_soft） ｜ ✓ 最低 4.53（淺 muted/accent_soft）
