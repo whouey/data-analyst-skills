@@ -1,5 +1,5 @@
 
-bike-sharing/runs/bare-1/output.html  [one-pager / manager]  通過 21、未過 19、提醒 0
+bike-sharing/runs/bare-1/output.html  [one-pager / manager]  通過 21、未過 18、提醒 0
   ✓ M1  lang 屬性：zh-Hant-TW
   ✗ M2  viewport 與 title＝h1：viewport=有，title≠h1
   ✗ M3  html 參數：缺 data-doc、data-preset、data-reader
@@ -17,7 +17,7 @@ bike-sharing/runs/bare-1/output.html  [one-pager / manager]  通過 21、未過 
   ✗ P1  顏色都在調色盤：規範外 8 色：#2E7D4F, #F3E1DA, #8A3B1E, #C9D6E3, #F7E9E4, #C0782A  （#2E7D4F 在 css .bluf border-left；#F3E1DA 在 css .tag.no background；#8A3B1E 在 css .tag.no color；#C9D6E3 在 css .ask border；#F7E9E4 在 <rect fill>；#C0782A 在 <polyline stroke>）
   ✗ P2  唯一強調色：主色 #1F4E79，另有 5 個彩色：#2E7D4F, #8A3B1E, #C0782A, #9FCDB0
   ✗ P3  增減色：未定義增減色
-  ✗ P4  依好壞上色：沒有用好壞色標示的增減值
+  – P4  依好壞上色：報表沒有增減值
   ✓ F1  金額單位：（無）
   ✗ F2  百分比一位小數：1 位小數 1 個、2 位小數 4 個
   ✓ F3  千分位：缺千分位 0 處

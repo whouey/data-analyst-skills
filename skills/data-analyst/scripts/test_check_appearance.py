@@ -64,6 +64,18 @@ for name, (old, new, want, extra) in p4.items():
     print(("ok  " if st == want else "BAD ") + name, st)
     ok &= st == want
 
+# P4：沒有上色的增減值。文字裡也找不到增減值就是不適用，找得到就是沒上色
+def strip_colour(h):
+    return re.sub(r'(class="[^"]*?)\b(good|bad|neutral|up|down|flat)\b', r"\1", h)
+no_class = strip_colour(tpl)
+no_delta = re.sub(r"[▲▼△▽]\s*[\d.,]+\s*(%|個百分點)?|[+＋−-]\s?\d[\d,.]*\s*(%|個百分點)", "", no_class)
+for name, h, want in [("增減值沒上色應不通過 P4", no_class, "fail"), ("完全沒有增減值應為不適用 P4", no_delta, "na")]:
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
+        f.write(h)
+    st = run(Path(f.name))["P4"]["status"]
+    print(("ok  " if st == want else "BAD ") + name, st)
+    ok &= st == want
+
 # 讀者職稱（M6）
 m6 = {
     "人資長用 exec 應不通過": [('content="電商事業部主管"', 'content="人資長"'), ('data-reader="manager"', 'data-reader="exec"')],
